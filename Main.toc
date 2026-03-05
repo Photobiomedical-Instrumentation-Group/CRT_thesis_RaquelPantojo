@@ -1,0 +1,110 @@
+\changetocdepth {4}
+\babel@toc {brazil}{}\relax 
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
+\contentsline {chapter}{\chapternumberline {1}\MakeTextUppercase []{Contextualização e Objetivos}}{31}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Objetivos}{32}{section.1.1}%
+\contentsline {subsection}{\numberline {1.1.1}Objetivos gerais}{32}{subsection.1.1.1}%
+\contentsline {subsection}{\numberline {1.1.2}Objetivos específicos}{33}{subsection.1.1.2}%
+\contentsline {section}{\numberline {1.2}Organização da Tese}{33}{section.1.2}%
+\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
+\contentsline {chapter}{\chapternumberline {2}\MakeTextUppercase []{Tempo de Enchimento Capilar}}{35}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Introdução}{35}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Técnicas de aquisição do CRT}{38}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}Regiões do corpo utilizadas para avaliação do CRT}{38}{subsection.2.1.2}%
+\contentsline {subsection}{\numberline {2.1.3}Impacto do Fototipo na Análise de Sinais RGB}{39}{subsection.2.1.3}%
+\contentsline {subsection}{\numberline {2.1.4}Curva Característica do CRT}{44}{subsection.2.1.4}%
+\contentsline {subsection}{\numberline {2.1.5}Modelo Microflúidico para descrever o CRT}{45}{subsection.2.1.5}%
+\contentsline {subsubsection}{\numberline {2.1.5.1}Dinâmica da densidade óptica da pele no CRT}{50}{subsubsection.2.1.5.1}%
+\contentsline {subsubsection}{\numberline {2.1.5.2}Estimativa da constante de tempo de CRT}{52}{subsubsection.2.1.5.2}%
+\contentsline {subsubsection}{\numberline {2.1.5.3}Modelo óptico e fenomenológico da curva resposta ao CRT}{55}{subsubsection.2.1.5.3}%
+\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
+\contentsline {chapter}{\chapternumberline {3}\MakeTextUppercase []{Análise Quantitativa da Curva Característica do CRT}}{60}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Introdução}{60}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Metodologia}{61}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Aquisição das imagens}{61}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Modelos matemáticos para determinação do CRT}{64}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Análise estatística}{67}{subsection.3.2.3}%
+\contentsline {subsection}{\numberline {3.2.4}Diferentes espaços de cor}{68}{subsection.3.2.4}%
+\contentsline {subsection}{\numberline {3.2.5}Aquisição das imagens para o estudo da amplitude do sinal}{69}{subsection.3.2.5}%
+\contentsline {section}{\numberline {3.3}Resultados e Discussão}{71}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Avaliação dos diferentes modelos matemáticos para quantificação do CRT}{71}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Resultados em diferentes espaços de cor}{79}{subsection.3.3.2}%
+\contentsline {subsection}{\numberline {3.3.3}Análises das amplitudes da curva característica do CRT}{83}{subsection.3.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.3.1}Avaliação da amplitude em diferentes fototipos}{83}{subsubsection.3.3.3.1}%
+\contentsline {subsubsection}{\numberline {3.3.3.2}Efeito da oclusão nos valores de CRT}{84}{subsubsection.3.3.3.2}%
+\contentsline {subsubsection}{\numberline {3.3.3.3}Quantificação da Densidade óptica da Hemoglobina total e Melanina na presença de oclusão}{85}{subsubsection.3.3.3.3}%
+\contentsline {subsection}{\numberline {3.3.4}Quantificação dos fototipos por CRT}{87}{subsection.3.3.4}%
+\contentsline {section}{\numberline {3.4}Conclusões Parciais}{89}{section.3.4}%
+\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
+\contentsline {chapter}{\chapternumberline {4}\MakeTextUppercase []{Fatores de Aquisição e Processamento de Vídeo que Afetam a Quantificação do CRT}}{91}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Introdução}{91}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Metodologia}{93}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Compressão dos vídeos}{93}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Escolha do tamanho da ROI}{95}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Calibração da cor com a correção gama ($\gamma $)}{96}{subsection.4.2.3}%
+\contentsline {subsubsection}{\numberline {4.2.3.1}Análise de gama em diferentes fototipos}{99}{subsubsection.4.2.3.1}%
+\contentsline {subsection}{\numberline {4.2.4}Impacto das Condições de Iluminação e Ajustes da Câmera nos Valores de CRT}{101}{subsection.4.2.4}%
+\contentsline {section}{\numberline {4.3}Resultados e Discussão}{102}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Compressão dos vídeos adquiridos durante o teste do CRT}{102}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Resultado da comparação do tamanho da ROI}{103}{subsection.4.3.2}%
+\contentsline {subsection}{\numberline {4.3.3}Resultados da variação de gama em diferentes fototipos}{105}{subsection.4.3.3}%
+\contentsline {subsection}{\numberline {4.3.4}Análise da exposição e do balanço de branco}{106}{subsection.4.3.4}%
+\contentsline {section}{\numberline {4.4}Conclusões Parciais}{112}{section.4.4}%
+\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
+\contentsline {chapter}{\chapternumberline {5}\MakeTextUppercase []{Desenvolvimento de interface para processamento}}{113}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Introdução}{113}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Metodologia}{114}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Desenvolvimento do Aplicativo Android}{114}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Pré-processamento para aquisição do CRT}{121}{subsection.5.2.2}%
+\contentsline {subsubsection}{\numberline {5.2.2.1}Etapa 1: Detecção de regiões de pele na imagem}{122}{subsubsection.5.2.2.1}%
+\contentsline {subsubsection}{\numberline {5.2.2.2}Etapa 2: Detecção da ponta do dedo}{123}{subsubsection.5.2.2.2}%
+\contentsline {subsubsection}{\numberline {5.2.2.3}Etapa 3: Validação }{124}{subsubsection.5.2.2.3}%
+\contentsline {subsubsection}{\numberline {5.2.2.4}Etapa 4: Quantificação do CRT}{125}{subsubsection.5.2.2.4}%
+\contentsline {section}{\numberline {5.3}Resultados e Discussão}{126}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Resultados da detecção da pele }{126}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}Resultados da detecção da ponta do dedo}{126}{subsection.5.3.2}%
+\contentsline {subsection}{\numberline {5.3.3}Otimização do algoritmo de processamento}{130}{subsection.5.3.3}%
+\contentsline {section}{\numberline {5.4}Conclusões Parciais}{133}{section.5.4}%
+\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
+\contentsline {chapter}{\chapternumberline {6}\MakeTextUppercase []{Conclusões}}{134}{chapter.6}%
+\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
+\contentsline {appendix}{\chapternumberline {A}\MakeTextUppercase []{Apêndice}}{137}{appendix.A}%
+\contentsline {section}{\numberline {A.1}Medição Quantitativa do CRT no Pé}{137}{section.A.1}%
+\contentsline {subsection}{\numberline {A.1.1}Introdução}{137}{subsection.A.1.1}%
+\contentsline {subsection}{\numberline {A.1.2}Metodologia}{139}{subsection.A.1.2}%
+\contentsline {subsection}{\numberline {A.1.3}Resultados e Discussão}{141}{subsection.A.1.3}%
+\contentsline {subsection}{\numberline {A.1.4}Conclusões Parciais}{144}{subsection.A.1.4}%
+\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
+\contentsline {appendix}{\chapternumberline {B}\MakeTextUppercase []{Estudo dos Efeitos da Compressão na pele}}{145}{appendix.B}%
+\contentsline {section}{\numberline {B.1}Introdução}{145}{section.B.1}%
+\contentsline {section}{\numberline {B.2}Metodologia}{146}{section.B.2}%
+\contentsline {subsection}{\numberline {B.2.1}Aquisição das imagens }{146}{subsection.B.2.1}%
+\contentsline {subsection}{\numberline {B.2.2}Análise Espectral da Pele sob Compressão}{151}{subsection.B.2.2}%
+\contentsline {section}{\numberline {B.3}Resultados e Discussão}{153}{section.B.3}%
+\contentsline {subsection}{\numberline {B.3.1}Resultados do estudo OCT}{153}{subsection.B.3.1}%
+\contentsline {subsection}{\numberline {B.3.2}Resultado da análise espectral}{156}{subsection.B.3.2}%
+\contentsline {section}{\numberline {B.4}Conclusões parciais}{159}{section.B.4}%
+\contentsline {section}{\numberline {B.5}Teoria dos diferentes espaços de Cor}{160}{section.B.5}%
+\contentsline {subsubsection}{\numberline {B.5.0.1}Espaço de cor RGB}{160}{subsubsection.B.5.0.1}%
+\contentsline {subsubsection}{\numberline {B.5.0.2}Escala de Cinza}{161}{subsubsection.B.5.0.2}%
+\contentsline {subsubsection}{\numberline {B.5.0.3}Espaço de cor HSV}{162}{subsubsection.B.5.0.3}%
+\contentsline {subsubsection}{\numberline {B.5.0.4}Espaço de cor YCbCr}{163}{subsubsection.B.5.0.4}%
+\contentsline {subsection}{\numberline {B.5.1}Mapa de Hemoglobina}{164}{subsection.B.5.1}%
+\contentsline {subsection}{\numberline {B.5.2}Espaço de cor XYZ}{167}{subsection.B.5.2}%
+\contentsline {subsection}{\numberline {B.5.3}Espaço de cor CIELAB (\(L^*a^*b^*\))}{167}{subsection.B.5.3}%
+\contentsline {subsection}{\numberline {B.5.4}Espaço de cor LUV}{170}{subsection.B.5.4}%
+\contentsline {subsection}{\numberline {B.5.5}Espaço de cor YUV}{170}{subsection.B.5.5}%
+\contentsline {section}{\numberline {B.6}Estimativa de fluxo óptico com o método de Lucas-Kanade}{171}{section.B.6}%
+\contentsline {section}{\numberline {B.7}Configuração Computacional}{173}{section.B.7}%
+\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
+\contentsline {appendix}{\chapternumberline {C}\MakeTextUppercase []{Anexo}}{174}{appendix.C}%
+\contentsline {section}{\numberline {C.1}Anexo 1}{174}{section.C.1}%
+\contentsline {subsection}{\numberline {C.1.1}Cópia do Termo de Consentimento Livre e Esclarecido (TCLE)}{174}{subsection.C.1.1}%
+\contentsline {section}{\numberline {C.2}Anexo 2}{177}{section.C.2}%
+\contentsline {subsection}{\numberline {C.2.1}Ficha Técnica do Espectrômetro Delta Vista}{177}{subsection.C.2.1}%
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\contentsline {chapter}{\normalfont \huge \bfseries Referências}{178}{appendix*.77}%
+\vspace {\cftbeforechapterskip }

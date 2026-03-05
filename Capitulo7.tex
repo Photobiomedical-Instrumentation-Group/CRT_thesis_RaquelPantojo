@@ -1,0 +1,406 @@
+\chapter{Desenvolvimento de interface para processamento}
+\label{ch:cap7}
+
+Neste capítulo, apresenta-se o desenvolvimento de dois sistemas computacionais voltados à quantificação do CRT: um aplicativo móvel desenvolvido em Flutter e uma interface gráfica computacional, implementada em Python com compatibilidade para o sistema operacional Windows. 
+Ambos os sistemas foram projetados para processar imagens da pele capturadas durante o teste de CRT. 
+Serão também descritas as etapas de pré-processamento aplicadas às imagens adquiridas pelo aplicativo móvel, fundamentais para a extração precisa e confiável dos parâmetros relacionados ao CRT.
+
+
+\section{Introdução}
+Nos últimos anos, tem-se observado um aumento significativo no desenvolvimento de aplicativos móveis que empregam técnicas de processamento de imagens para o monitoramento e a avaliação de condições de saúde. 
+Essa abordagem tem possibilitado o avanço de métodos de autodiagnóstico preliminar sem contato e, portanto, não invasivos, além de favorecer o automonitoramento em contextos de telemedicina, inseridos no conceito mais amplo de \textit{eHealth}~\cite{Sheridan2021,Sheridan2020}.
+
+Dentre os exemplos já existentes, destacam-se aplicativos voltados à estimativa da frequência cardíaca \cite{Kwon2012, Lovisotto2020}, frequência respiratória, exames oftalmológicos \cite{Mohammadpour2017}, avaliação de feridas e detecção de câncer de pele \cite{Dugonik2020}.
+Apesar da ampla disponibilidade de ferramentas digitais voltadas ao monitoramento da saúde, estudos como o de Nejati et al. \cite{Nejati2016} apontam que ainda existem desafios relevantes a serem superados para que esses recursos se consolidem como instrumentos eficazes no cuidado cotidiano.
+
+Entre as lacunas identificadas na literatura, destaca-se a escassez de abordagens específicas voltadas à aquisição e análise do CRT, um importante parâmetro clínico utilizado na avaliação da perfusão periférica. Esse cenário reforça a necessidade de desenvolver ferramentas dedicadas à captura e processamento do CRT, com foco em acessibilidade, precisão e aplicabilidade em diferentes contextos clínicos.
+
+Neste trabalho, propomos o desenvolvimento de um aplicativo móvel para processamento automático do CRT. A interface do usuário foi construída com a plataforma Flutter, enquanto a comunicação com o servidor é realizada por meio de uma API desenvolvida em Python, utilizando o \textit{framework} Flask e hospedada via ngrok (versão gratuita). Para o armazenamento dos dados, utilizou-se a infraestrutura do Firebase. Complementarmente, foi criada uma interface de uso em computadores, desenvolvida com a biblioteca Tkinter do Python, visando facilitar testes e validações em ambiente de pesquisa.
+
+
+\section{Metodologia}
+Nessa seção será mostrado as etapas de desenvolvimento do aplicativo e as etapas de pré-processamento das imagens para posterior aquisição do CRT. 
+
+\subsection{Desenvolvimento do Aplicativo Android} 
+Com o objetivo de viabilizar o envio e o processamento das imagens necessárias para o cálculo automatizado do CRT, desenvolveu-se um aplicativo multiplataforma para dispositivos móveis e uma interface complementar para uso em computadores.
+O aplicativo, denominado \textit{CamSkin}, foi desenvolvido para ser disponibilizado para o sistema \textit{Android}, com versão em língua portuguesa. 
+Apresenta um logotipo simples, no qual o símbolo é representado por um quadrado preto e verde que remete a uma câmera. 
+A tipografia foi formada pela junção das palavras "Câmera" e "Skin" o que denota o principal objetivo da aplicação que é uma análise da pele via imagens adquiridas por câmera (Figura \ref{fig:fluxo_app} ).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figures/FigCap7/FiguraFluxograma.png}
+    \caption{Fluxograma do aplicativo \textit{CamSkin} e tela inicial do aplicativo.
+    Fonte: Autoria Própria. }
+    \label{fig:fluxo_app}
+\end{figure}
+
+
+Adotou-se a arquitetura cliente-servidor para o aplicativo mobile, sendo o \textit{front-end} desenvolvido em Flutter, enquanto o \textit{back-end} foi estruturado como uma API em Python, com comunicação viabilizada utilizando o serviço NGROK. 
+O código-fonte completo da aplicação encontra-se disponível publicamente no repositório GitHub: \url{https://github.com/Photobiomedical-Instrumentation-Group/camskin_pcrt}. 
+Para a versão computacional, foi adotada a biblioteca \textit{Tkinter}, permitindo a criação de uma interface gráfica de simples utilização.
+A Figura \ref{fig:arquitetura}, mostra a arquitetura do sistema \textit{CamSkin}.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figures/FigCap7/FiguraArquitetura.png}
+    \caption{Arquitetura do aplicativo \textit{CamSkin}. 
+O aplicativo mobile desenvolvido em Flutter, comunica-se com o servidor Python via Flask, que coordena as etapas do pré-processamento dos vídeos para posteriormente processamento via pyCRT e subsequente armazenamento dos dados no Firebase, como a autenticação e armazenamento das informações dos participantes que registram as informações solicitadas no formulário. 
+Fonte: Autoria Própria.
+    }
+    \label{fig:arquitetura}
+\end{figure}
+
+
+
+Na tela de login (Figura~\ref{fig:tela_login}), o usuário insere suas credenciais previamente cadastradas (e-mail e senha) para acessar o sistema. A interface conta com recursos adicionais para aprimorar a usabilidade, como a visualização opcional da senha digitada e a funcionalidade de recuperação de senha, a qual, mediante solicitação, envia um e-mail automático no email cadastrado para ser possível a redefinição da senha.  
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.3\textwidth]{Figures/FigCap7/FiguraLogin.png}
+    \caption{Tela de login do aplicativo \textit{CamSkin}.
+     Fonte: Autoria Própria.
+    }
+    \label{fig:tela_login}
+\end{figure}
+
+
+A autenticação dos usuários é gerenciada por meio da plataforma \textit{Firebase Authentication}, que realiza o controle seguro de sessões e armazenamento das credenciais. Além das funcionalidades de autenticação, a tela de login também disponibiliza um hiperlink que direciona o usuário a uma seção informativa contendo detalhes sobre o projeto e os objetivos da pesquisa, promovendo transparência e engajamento por parte dos participantes.
+
+Na tela de cadastro (Figura~\ref{fig:tela_cadastro}), o usuário é solicitado a fornecer um nome, um endereço de e-mail e uma senha. O campo de e-mail exige, como critério mínimo de formatação, a presença de um domínio, por exemplo: \textit{@exemplo.com}.
+Caso o usuário não insira um e-mail contendo o domínio, uma mensagem de erro é exibida no canto inferior da tela, informando que o e-mail é inválido, conforme mostrado na Figura~\ref{fig:tela_cadastro}.b. 
+Nesta etapa, não há verificação da validade do endereço informado. Dessa forma, o uso de e-mails inválidos não impede a realização do cadastro, mas pode inviabilizar a recuperação de senha posteriormente, uma vez que o sistema envia o link de redefinição exclusivamente para o e-mail registrado.
+
+Para o campo de senha, foi implementado um mecanismo de visualização opcional, por meio de um botão que permite ao usuário exibir ou ocultar os caracteres digitados. 
+A senha deve conter, no mínimo, seis caracteres. 
+Caso essa condição não seja atendida, uma mensagem de erro é automaticamente exibida na tela (Figura~\ref{fig:tela_cadastro}.b). 
+Além disso, o sistema requer a confirmação da senha, a qual deve coincidir com a senha principal. Em caso de divergência, uma notificação de erro é apresentada na parte inferior da interface, com a mensagem: "As senhas não coincidem" ~(Figura~\ref{fig:tela_cadastro}.c).
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figures/FigCap7/FiguraCadastro.png}
+    \caption{Tela de cadastro do aplicativo \textit{CamSkin}. 
+    	a) Interface inicial exibida ao usuário para inserção de nome, e-mail e senha. 
+    	b) Exemplo de validação de senha incorreta, com exibição de mensagem de erro indicando que a senha não atende ao número mínimo de caracteres. 
+    	c) Validação de formato de e-mail e verificação de senhas exemplo, com senhas que não coincidem.
+     Fonte: Autoria Própria.}
+    \label{fig:tela_cadastro}
+\end{figure}
+
+
+
+Após a autenticação, o participante é direcionado à tela de aceite do Termo de Consentimento Livre e Esclarecido (TCLE) (Figura~\ref{fig:tela_tcle}), etapa obrigatória para continuidade do uso do sistema.
+Nesta interface, a concordância com os termos é registrada mediante a seleção de uma caixa de verificação e o clique no botão \textit{"Aceitar"}, indicando ciência e aceite das condições descritas no documento (Figura~\ref{fig:tela_tcle}.a). 
+A navegação para as etapas subsequentes somente é habilitada após essa confirmação explícita. 
+
+Tentativas de prosseguir sem o aceite resultam na exibição de uma mensagem de alerta no canto inferior da tela (Figura~\ref{fig:tela_tcle}.b): \textit{``Por favor, assine a declaração para continuar''}.
+Em caso de recusa, é exibida uma caixa de diálogo solicitando confirmação da decisão: \textit{"Tem certeza que quer recusar? Ao recusar, você sairá do aplicativo e precisará fazer login novamente"} (Figura~\ref{fig:tela_tcle}.c). 
+Caso o usuário cancele a recusa, ele é redirecionado de volta à tela inicial do Termo. Caso o usuário confirme a recusa, o sistema o redireciona para a tela de login, acompanhada da mensagem: \textit{``Você recusou o termo TCLE. Faça um novo login''} (Figura~\ref{fig:tela_tcle}.d).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figures/FigCap7/FiguraTelaTCLE.png}
+    \caption{Tela de aceite do Termo de Consentimento Livre e Esclarecido (TCLE). a) Exibição do termo com opção de aceite via caixa de seleção. b) Mensagem de alerta quando o usuário tenta prosseguir sem aceitar o termo. c) Diálogo de confirmação de recusa. d) Redirecionamento para tela de login após recusa do termo.
+     Fonte: Autoria Própria.}
+    \label{fig:tela_tcle}
+\end{figure}
+
+
+Foi implementado uma tela de formulário (Figura~\ref{fig:tela_formulario}) no aplicativo, na qual o usuário deve inserir informações como nome, idade, altura, peso, pressão arterial sistólica e diastólica, sexo e fototipo cutâneo. Os dados são salvos automaticamente no \textit{Firebase} e o preenchimento deste formulário é obrigatório, sendo apresentado logo após o aceite do Termo de Consentimento Livre e Esclarecido (TCLE).
+Como aplicativo foi desenvolvido para fins de pesquisa, as informações de nome, idade, sexo e fototipo são fundamentais para a discretização e categorização dos participantes, sendo, portanto, consideradas indispensáveis. 
+Foram adicionados exemplos de valores esperados para os campos de altura (em metros) e pressão arterial. 
+Ao deslizar o dedo sobre as imagens dos fototipos, é exibido um texto explicativo, orientando o usuário a realizar a avaliação do fototipo na região exata onde o teste será aplicado, promovendo maior precisão na coleta desse dado.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Figures/FigCap7/FiguraFormulario.png}
+    \caption{Tela do Formulário.
+    Os retângulos mostram exemplos de como preencher o formulário em diferentes campos. 
+    Ao passar o dedo na escolha dos fototipos, o usuário é informado com uma mensagem dizendo que ele deve medir o fototipo na região que será realizado o teste.
+     Fonte: Autoria Própria.}
+    \label{fig:tela_formulario}
+\end{figure}
+
+Após o envio do formulário, o usuário é direcionado para a tela principal (Figura~\ref{fig:tela_principal}). 
+Na parte superior, encontra-se um botão para realizar a medição do CRT ("\textit{Medir agora}").
+Antes de iniciar o teste, o usuário deve indicar a região anatômica onde a medição será realizada (perna, pé, antebraço ou rosto). 
+Também nessa tela, há alguns outros \textit{cards} que direcionam o usuário para artigos e textos científicos sobre o CRT. 
+Também foi adicionado um texto explicativo para auxiliar o usuário a realizar a medição de forma correta.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.3\textwidth]{Figures/FigCap7/FiguraTelaPrincipal.png}
+    \caption{Tela principal do aplicativo, com opções para medição do CRT, seleção da região anatômica e acesso a links de artigos científicos relacionados ao CRT.  
+    Fonte: Autoria Própria.}
+    \label{fig:tela_principal}
+\end{figure}
+
+
+\subsection{Pré-processamento para aquisição do CRT}
+
+
+Para que um vídeo seja considerado válido para a extração do tempo de enchimento capilar (CRT), foram implementadas quatro etapas de pré-processamento. 
+A primeira etapa consiste na verificação da presença de regiões de pele nos quadros (frames) do vídeo, utilizando segmentação baseada em cor. 
+A segunda etapa envolve a identificação automática da região de interesse (ROI) a partir da detecção da ponta do dedo indicador,  responsável por aplicar a compressão, utilizando um modelo de rede neural convolucional (YOLOv5s). 
+A terceira etapa consiste em uma validação manual interativa da ROI previamente detectada. 
+Caso a ROI seja confirmada pelo usuário, o processamento prossegue para a quarta etapa, na qual realiza a quantificação do CRT utilizando a região validada. 
+O valor do CRT é então apresentado ao usuário, acompanhado de sua incerteza associada. 
+As etapas descritas anteriormente estão apresentadas na Figura~\ref{figcap7:fig1}.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{Figures/FigCap7/Figura48EtapasPrePro.png} 
+    \caption{Etapas desenvolvidas para o pré-processamento das imagens.
+    Fonte: Autoria Própria.}
+    \label{figcap7:fig1}
+\end{figure}
+
+\subsubsection{Etapa 1: Detecção de regiões de pele na imagem}
+
+Para garantir que os quadros (frames) extraídos dos vídeos contenham efetivamente regiões de pele, foi implementada uma etapa de verificação baseada na segmentação por cor, utilizando os espaços de cor HSV e YCbCr \cite{Dahmani2020}. O espaço HSV, abordado no capítulo~3, é amplamente utilizado na detecção de pele devido à sua compatibilidade com a coloração da pele \cite{ChavesGonzlez2010, Sobottka1996}.
+
+A combinação dos espaços HSV e YCbCr apresenta desempenho comparável à classificação baseada em textura e cor, conforme evidenciado por estudos realizados com o banco de dados HGR (\textit{Hand Gesture Recognition Database}) \cite{Dahmani2020, Kolkur2017}. A escolha desses espaços cromáticos justifica-se por sua robustez na identificação de tons de pele sob diferentes condições de iluminação e variações de tonalidade, sendo amplamente empregados em aplicações de processamento de imagem na área biomédica.
+
+Foi desenvolvido um método que realiza a leitura sequencial dos frames do vídeo, convertendo cada imagem para os espaços de cor HSV e YCbCr. Para cada um desses domínios, foram definidos intervalos específicos de valores que caracterizam os tons de pele. 
+No espaço HSV, utilizaram-se os limites $[0, 20, 80]$ a $[255, 255, 255]$ \cite{Hassan2023}, enquanto no espaço YCbCr os limites adotados foram $[0, 136, 0]$ a $[255, 173, 127]$. 
+Esses intervalos foram definidos de forma a abranger os diversos fototipos de pele \cite{Krishnapriya2022}.
+
+Para cada frame do vídeo, as máscaras resultantes de cada espaço de cor são combinadas por meio de uma operação lógica de interseção. 
+O resultado é uma máscara binária que isola de forma mais precisa as regiões de pele, reduzindo significativamente a ocorrência de falsos positivos causados por artefatos de compressão ou elementos do fundo.
+A função retorna um valor booleano, indicando a presença ou ausência de regiões compatíveis com pele nos frames do vídeo. 
+Quando nenhuma região é detectada, a máscara apresenta apenas pixels com valor zero (preto); caso contrário, ao menos parte dos pixels será considerada como pertencente à pele.
+Essa etapa é essencial para assegurar que apenas vídeos com conteúdo relevante sejam encaminhados para as fases posteriores de processamento. Caso o algoritmo detecte a ausência de regiões de pele, o usuário é informado e solicitado a reenviar uma nova imagem ou vídeo adequado.
+
+
+\subsubsection{Etapa 2: Detecção da ponta do dedo}
+
+Foram adquiridas imagens do dedo indicador de 10 participantes com diferentes fototipos (escala de Fitzpatrick: tipos I a VI). Os participantes assinaram um Termo de Consentimento Livre e Esclarecido (protocolo aprovado pelo Comitê de Ética: CAAE 70882223.0.0000.5407). 
+As imagens foram capturadas utilizando uma \textit{webcam} (modelo \textit{Logitech} C525) acoplada a um suporte fixo, sob diferentes condições de iluminação: incandescente, luz LED e luz LED polarizada (com polarização ortogonal na câmera).
+As imagens foram obtidas dos dedos indicadores direito e esquerdo durante a realização do teste de CRT, totalizando 50 imagens, foram incluídas imagens de participantes com e sem esmalte nas unhas.
+
+
+A anotação das seleção das caixas delimitadoras chamada de \textit{Bounding Box}, que é um retângulo que especifica a posição das unhas da imagens adquiridas durante o teste do CRT foi realizada por meio da ferramenta Roboflow (https://docs.roboflow.com/) utilizando a conta gratuita. 
+A escolha do Roboflow se deve ao fato de ser uma plataforma \textit{open source} amplamente utilizada para anotação dos objetos, e possui rápida curva de aprendizado.
+
+Para mitigar \textit{overfitting} e aumentar a capacidade de generalização do modelo, aplicou-se \textit{data augmentation} utilizando Roboflow, o que aumentou o número de imagens para 103. 
+As transformações aplicadas incluíram:
+rotações angulares ($-45^\circ$ e $45^\circ$), 
+simulando variações na posição do dedo; inversão horizontal (\textit{flip}); variação de saturação ($-69\%$ e $+69\%$);
+ajuste de exposição ($-20\%$ a $+20\%$); 
+modulação de matiz (\textit{Hue}) no intervalo de $-25^\circ$ a $+25^\circ$.
+A divisão do conjunto de imagens ficou definida da seguinte forma: 90 imagens para treinamento (87{,}3\%), 9 para validação (8{,}7\%) e 4 para teste (3{,}9\%).
+As imagens foram indexadas e segmentadas na plataforma Roboflow com a seleção manual das ROIs correspondentes às unhas. 
+
+Após a anotação das imagens, foi realizado o treinamento utilizando o modelo \textit{YOLO} (acrônimo de \textit{You Only Look Once}), proposto por Redmon et al.~\cite{RedmonYOLO}, foi o primeiro modelo de detecção a aplicar uma única rede neural convolucional sobre uma imagem completa. 
+Diferentemente de abordagens anteriores, o YOLO trata a detecção de objetos como um problema de regressão, prevendo diretamente as coordenadas das \textit{bounding boxes} e as probabilidades das classes para cada objeto presente na imagem.
+Essa abordagem permite que o modelo analise a imagem como um todo durante as fases de treinamento e inferência, capturando informações contextuais relevantes sobre os objetos e suas aparências, e aprendendo representações mais generalizadas.
+
+Nos últimos anos, diversas versões do YOLO foram desenvolvidas. 
+Neste trabalho, optou-se pela versão YOLOv5s~\cite{yolov5,jocher2020yolov5}, por apresentar melhor equilíbrio entre desempenho e velocidade. 
+De acordo com a documentação oficial (\url{https://docs.ultralytics.com/pt/models/yolov5/}), o YOLOv5s se destaca por sua maior velocidade de processamento, especialmente ao utilizar uma GPU V100 com 16\,GB de memória. 
+Além disso, quando avaliado pela métrica muito utilizada \textit{mAP@0.5:0.95} (\textit{Mean Average Precision}), apresenta um excelente custo-benefício dentro da família de modelos da versão 5.
+O treinamento do modelo foi realizado com os seguintes hiperparâmetros:tamanho do \textit{batch}: 16;
+taxa de aprendizado inicial (\textit{lr0}): 0{,}001;
+\textit{momentum}: 0{,}937;
+número de épocas (\textit{epochs}): 300.
+
+
+Ao final do treinamento, foi gerado um arquivo contendo os pesos e parâmetros ajustados da rede, otimizados para maximizar a precisão na detecção das regiões de interesse. 
+Esses pesos foram então utilizados pelo YOLOv5s para realizar a detecção do posicionamento da ponta do dedo, frame a frame, nos vídeos capturados da região do antebraço durante o teste do CRT. 
+
+
+
+\subsubsection{Etapa 3: Validação }
+
+Com o objetivo de garantir a precisão na seleção da ROI responsável pela compressão, foi implementada uma etapa de validação interativa (Figura \ref{figcap7:fig3}). 
+Essa etapa está presente somente na versão para computador, foi utilizada a biblioteca \textit{Tkinter} do Python para a construção de uma interface gráfica (UI), permitindo que o usuário visualize a ROI detectada e tome uma decisão sobre sua validade.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Figures/FigCap7/FiguraValidacao.png} 
+    \caption{Etapa de validação na versão para computador. 
+Após a etapa de validação, com a ROI definida é calculado o CRT pelo modelo matemático pCRT (descrito no capítulo 3). 
+Fonte: Autoria Própria. 
+}
+    \label{figcap7:fig3}
+\end{figure}
+
+
+Durante a fase de validação, o sistema apresenta ao usuário a imagem da ROI detectada automaticamente, permitindo que o usuário aceite ou a rejeite a ROI. 
+Em caso de rejeição, o algoritmo seleciona a próxima ROI válida previamente identificada na etapa de detecção realizada pelo YOLOv5s, repetindo o processo até que uma ROI seja confirmada. Após a aceitação da ROI, o algoritmo calcula o CRT.
+Esse procedimento garante uma validação supervisionada, assegurando que o ponto de análise selecionado represente corretamente o dedo responsável pela aplicação da compressão, e na posição correta.
+ 
+ 
+\subsubsection{Etapa 4: Quantificação do CRT}
+Após a validação da ROI, o sistema envia suas coordenadas e dimensões para uma API desenvolvida em Flask e hospedada temporariamente via NGROK. 
+O processamento subsequente é realizado pelo modelo matemático pCRT, implementado em uma biblioteca de código aberto desenvolvida neste trabalho. 
+Baseada nos estudos prévios apresentados no Capítulo 3 (Seção~\ref{sec:moldCRT}), a biblioteca está disponível no repositório oficial: \url{https://github.com/Photobiomedical-Instrumentation-Group/pyCRT}, com documentação em \url{https://pycrt.readthedocs.io/en/stable/}. 
+Desenvolvida em Python 3.10, a ferramenta tem como objetivo principal a estimativa precisa do tempo de enchimento capilar (CRT) e sua respectiva incerteza.
+ 
+
+
+\section{Resultados e Discussão}
+
+
+\subsection{Resultados da detecção da pele }
+
+Com o objetivo de reduzir erros na quantificação do CRT, foi implementada uma etapa de verificação da validade dos vídeos submetidos. Essa verificação é realizada por meio da aplicação combinada de máscaras nos espaços de cor HSV e YCbCr.
+Se nenhuma região compatível com pele for detectada em qualquer frame do vídeo, este é automaticamente classificado como inválido, e uma mensagem é enviada ao usuário solicitando um novo envio.
+ Dessa forma, o sistema é capaz de bloquear vídeos inadequados, promovendo a padronização das condições de aquisição e contribuindo para a confiabilidade da análise.
+
+Além disso, essa verificação automática também atua como uma medida de segurança, prevenindo possíveis tentativas mal-intencionadas.
+A Figura~\ref{figcap7:figmaskHSVYCbCr} apresenta imagens extraídas de um mesmo frame de vídeos adquiridos durante o teste de CRT. São mostrados três exemplos com participantes de diferentes fototipos de pele e um caso controle utilizando um phantom, no qual não há presença de pele. Nesse último caso, o algoritmo retorna \textit{False} e uma mensagem é exibida ao usuário indicando que o vídeo é inválido.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Figures/FigCap7/Figura2.png} 
+    \caption{
+     Exemplos de imagens extraídas de vídeos durante a aplicação do teste de CRT em três participantes com diferentes fototipos de pele, além de um exemplo com phantom, sem presença do antebraço.
+     A combinação das máscaras nos espaços de cor HSV e YCbCr permite segmentar com maior precisão as regiões de pele, promovendo uma remoção mais eficaz do fundo, independentemente do fototipo.
+    }
+    \label{figcap7:figmaskHSVYCbCr}
+\end{figure}
+
+
+\subsection{Resultados da detecção da ponta do dedo}
+Durante o teste, o usuário realiza a compressão da pele com a ponta do dedo indicador, sendo justamente essa é a região que deve ser identificada.
+Para aprimorar a detecção da ROI, foi treinado um modelo  para identificar a posição da ponta do dedo que faz a compressão para o esvaziamento capilar. 
+
+Durante a detecção da ponta do dedo, região importante para definição da ROI para a quantificação do CRT, observou-se que, em alguns casos, outros dedos que não participam diretamente da compressão também eram incluídos nos frames (Figura \ref{figcap7:fig4}). 
+Em determinadas situações, essas ROIs falsas apresentavam valores de confiança superiores aos das ROIs verdadeiras, como mostra a Figura \ref{figcap7:fig4}.b.
+Para evitar a detecção equivocada da ROI, foi implementado um método de rastreamento com o objetivo de identificar corretamente o dedo responsável pela compressão. 
+O método adotado foi o fluxo óptico de Lucas-Kanade, conforme descrito no Apêndice \ref{ap:apendiceD}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Figures/FigCap7/Figura4.png}
+    \caption{Imagens durante o teste do CRT mostrando a detecção errônea.
+    a) Dedo detectado e a parte da dobra do outro dedo, detectados simultaneamente, sendo que um deles não é o dedo que aplica a compressão (confianças: 0,86 e 0,82), 
+    b) Dois dedos detectados simultaneamente, sendo que um deles não é o dedo que aplica a compressão o grau de confiança para o dedo errado é maior (confiança: 0,85) que o do dedo correto (confiança: 0,84).
+     Fonte: Autoria Própria.}
+    \label{figcap7:fig4}
+\end{figure}
+
+Foi desenvolvido um mecanismo para a seleção da ROI com menor movimentação ao longo do vídeo, utilizando o método de Lucas-Kanade (apresentado no Apêndice \ref{ap:apendiceD}). 
+Essa etapa foi necessária pois utilizar somente a etapa de treinamento como o YOLOv5 da detecção do dedo não foi suficiente em casos em que múltiplos dedos apareciam na imagem. 
+Por exemplo, quando o usuário posiciona o antebraço e filma a mão, outros dedos podem surgir com alta confiança na detecção, mas não necessariamente representam ROIs válidas.
+A escolha do YOLOv5 e subsequente o uso do método Lucas-Kanade justifica-se por sua reconhecida capacidade de detecção rápida e precisa dos movimentos e da localização do dedo aplicador.
+
+Utilizando a função \textit{cv2.calcOpticalFlowPyrLK()} da biblioteca \textit{OpenCV}, foi implementado o método de Lucas-Kanade, individualmente a cada uma das ROIs candidatas detectadas pelo YOLOv5. 
+A ROI com maior sinal de intensidade de movimento, especialmente na janela temporal associada à remoção da compressão, é selecionada como a ROI válida.
+Essa estratégia não apenas torna a identificação da região de interesse mais robusta, como também oferece uma vantagem adicional: a possibilidade de estimar com precisão o frame no qual o dedo se encontra em repouso antes remoção da compressão, informação crucial para a quantificação precisa do CRT.
+
+A magnitude do movimento obtida pelo método de Lucas-Kanade durante o teste do CRT revela duas regiões distintas em que o sinal de movimento se intensifica: uma correspondente à aplicação da compressão e outra à remoção do dedo (Figura \ref{figcap7:fig5}). 
+Em todos os casos analisados, foi observado um aumento pronunciado na intensidade do movimento no momento da remoção da compressão. 
+Essa característica recorrente permitiu estabelecer critérios para a identificação da ROI válida, ou seja, aquela correspondente ao dedo indicador responsável pela compressão.
+
+
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{Figures/FigCap7/Figura5.png}
+    \caption{ Sinais de intensidade de movimento obtidos pelo método de Lucas-Kanade (linha preta) e do canal verde da imagem (linha verde) ao longo do teste de CRT. 
+    O ponto em azul indica o frame selecionado pelo método Lucas-Kanade como referência, e o ponto vermelho indica um frame estático (aonde o dedo esta parado, aplicando a compressão).
+    Os números destacam momentos específicos do teste: 
+    (1) Início, com o antebraço em repouso mostrando 400 pontos(círculos em vermelho) que foram utilizados como marcadores; 
+    (2) Aplicação da compressão; e 
+    (3) Retirada da compressão. 
+     Fonte: Autoria própria.
+    }
+    \label{figcap7:fig5}
+\end{figure}
+
+
+A identificação do frame de repouso é essencial para a etapa de validação subsequente (descrita na próxima seção), em que uma imagem representativa é exibida ao usuário para confirmação visual.
+A estratégia adotada consiste em localizar o pico de intensidade de movimento na curva correspondente à ROI válida e, a partir desse ponto, retroceder cerca de 30 frames. 
+Essa janela temporal garante a seleção de um frame no qual o dedo está sobre a pele exercendo compressão, fornecendo assim uma imagem de referência confiável para o processo de validação.
+
+
+A aplicação isolada do método de Lucas-Kanade não se mostra suficientemente eficaz para o processamento completo das imagens, sendo indispensável a utilização do algoritmo de detecção de objetos YOLOv5s ou outro método de detecção.
+A detecção pelo YOLOv5s desempenha um papel fundamental na otimização, ao restringir a análise apenas nas ROIs previamente identificadas e validadas.
+Essa etapa de pré-processamento possibilita uma redução significativa no custo computacional associado à estimativa do fluxo óptico, uma vez que o método de Lucas-Kanade é aplicado exclusivamente sobre as áreas relevantes da imagem.
+
+Na ausência da etapa de detecção com o YOLO, seria necessário aplicar o algoritmo de Lucas-Kanade de maneira exaustiva sobre uma ROI fixa ao longo de todo o vídeo, realizando uma varredura integral à procura de regiões com elevada intensidade de movimento. 
+Tal abordagem resultaria em um aumento expressivo do tempo de processamento e comprometeria a eficiência do sistema, especialmente em vídeos de alta resolução ou com longa duração. Dessa forma, a utilização do YOLO como etapa inicial atua como um filtro, no qual permite delimitar com precisão as ROIs potencialmente relevantes, direcionando a aplicação do método de Lucas-Kanade de maneira mais objetiva.
+É crucial ressaltar que a principal limitação do modelo de detecção é o tamanho reduzido do conjunto de dados de treinamento. 
+Embora suficiente para uma prova de conceito, um modelo robusto para uso clínico exigiria um banco de dados significativamente maior.
+
+
+\subsection{Otimização do algoritmo de processamento}
+
+Com o objetivo de mitigar o custo de processamento computacional associado a esse processo, foram implementadas três estratégias de otimização: reformulação do código para usar a biblioteca \textit{Decord} ao invés do OpenCV; redução da resolução espacial dos frames (\textit{Downscaling 30\%}); e a redução na amostragem temporal dos frames (\textit{Amostragem 1:10}). 
+As duas últimas estratégias foram aplicadas tanto na etapa de detecção da ponta do dedo com o Yolov5 quanto no método de rastreamento de Lucas-Kanade. Essas estratégias resultaram em uma redução significativa no tempo de processamento das etapas de pré-processamento descritas anteriormente.
+A codificação dos vídeos foi realizada utilizando o codec \texttt{libx264}, buscando um equilíbrio entre velocidade e qualidade de compressão. Quando disponível, foi empregada aceleração por hardware com o encoder \texttt{h264\_nvenc}. Além disso, a biblioteca \textit{Decord} foi utilizada para leitura dos vídeos em substituição ao OpenCV, reduzindo a latência de entrada/saída (I/O) e evitando conversões redundantes entre os formatos RGB e BGR.
+
+A transformação geométrica dos frames foi realizada reescalando \textit{Downscale} cada frame para 30\% de suas dimensões originais em largura ($f_x$) e altura ($f_y$). Chamamos essa etapa de \textit{Downscale 30\%}. 
+Para um frame com resolução original $W \times H$, a nova resolução $W' \times H'$ é definida por:
+\(
+W' = \lfloor W \times 0{,}3 \rfloor,  H' = \lfloor H \times 0{,}3 \rfloor
+\).
+Por exemplo, um frame com resolução $1920 \times 1080$ é redimensionado para $576 \times 324$ pixels. 
+Essa operação foi realizada com interpolação bilinear, assegurando a preservação de características morfológicas relevantes enquanto reduz a carga computacional em aproximadamente 90\% (de $2{,}1 \times 10^6$ para $1{,}9 \times 10^5$ pixels por frame).
+Na sequência, reduzimos a amostragem temporal, implementada com o uso do framework \texttt{ffmpeg}. Chamamos essa etapa de \textit{Amostragem 1:10}
+Foram descartados $N-10$ frames consecutivos, mantendo-se apenas um a cada $N$ frames, caracterizando uma amostragem temporal 1:10.
+
+
+Foi calculada a redução percentual do tempo total de processamento em relação à implementação original, sem otimizações. A combinação \texttt{ffmpeg} + \textit{Downscale 30\%} apresentou maior eficiência no pré-processamento (3 s versus 5 s), resultando em um ganho acumulado de 87,5\% no tempo total. 
+A Tabela~\ref{tab:tempo_processamento} resume os tempos de processamento e os ganhos obtidos com a combinação das estratégias de \textit{downscale} e uso do \texttt{ffmpeg}, que resultaram em uma redução do tempo total de pré-processamento de 83 segundos para apenas 13 segundos, correspondendo a um ganho de desempenho de 84{,}3\%.
+Essas estratégias não influenciaram o tempo de processamento da etapa de validação nem o cálculo do CRT. 
+A etapa de validação depende do tempo de reação e execução do usuário para clicar na aceitação ou não da ROI escolhida, o que a torna naturalmente variável. 
+Já o cálculo do CRT manteve o mesmo para todas as implementações ( \(\approx 3 ~s\)) , pois não foram implementadas otimizações específicas nessa etapa.
+
+\begin{table}[H]
+    \centering
+    \caption{
+    	Tempos de execução (em segundos) por etapa de processamento e ganho percentual. 
+    	 A notação \textit{A 1:10} refere-se à amostragem do vídeo, adquirindo apenas 1 frame a cada 10, reduzindo o número final de frames e, consequentemente, o tempo de processamento.
+    	 }
+    \label{tab:tempo_processamento}
+    \begin{tabular}{@{}lcccc@{}} % Using @{} for cleaner edges
+        \toprule
+        \textbf{\makecell{Etapas}} &
+        \textbf{\makecell{Sem \\ otimização}} &
+        \textbf{\makecell{A 1:10}} &
+        \textbf{\makecell{\textit{Downscale} 30\% + \\  A 1:10}} &
+        \textbf{\makecell{\texttt{ffmpeg} + \\ \textit{Downscale} 30\% + \\ A 1:10}} \\
+        \midrule
+        Pré-processamento (s) & -    & 6  & 5    & 3    \\
+        YOLOv5 (s)            & 61   & 5  & 4    & 4    \\
+        Lucas-Kanade (s)      & 16   & 2  & 0.05 & 0.06 \\
+        Validação (s)         & 3    & 3  & 3    & 3    \\
+        \midrule % Using \midrule for the section break
+        Tempo total (s)       & 83   & 19 & 15   & 13   \\
+        \midrule % Using \midrule for the section break
+        Ganho (\%)            & 0\%  & 77\% & 82\% & 84\% \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+
+Como limitação, destaca-se a dependência de condições controladas de iluminação para a segmentação por cor, além da necessidade de validação manual em cenários complexos com múltiplos dedos. 
+Futuros trabalhos incluirão a expansão do banco de dados de treinamento para melhorar a generalização do YOLOv5 e a implementação de algoritmos de segmentação adaptativos a variações de fototipo.
+
+
+Uma limitação fundamental da interface do aplicativo proposto, em seu estado atual, é a ausência de controle sobre a pressão de compressão aplicada pelo usuário.
+Enquanto os modelos foram desenvolvidos e validados sob condições de pressão controlada (7 kPa), a aplicação manual com o dedo introduz uma variabilidade significativa que pode afetar a acurácia dos valores de CRT.
+Trabalhamos num modelo para estimativa da pressão exercida pelo dedo do voluntário \cite{Takumi2024}, mas não incorporamos a técnica no algoritmo proposto por precisar coletar um amplo banco de dados com voluntários. Trabalhos futuros devem investigar métodos para estimar ou padronizar a pressão aplicada para mitigar esta importante fonte de erro.
+
+Adotamos dois critérios complementares para dirigir ajustes no \textit{pipeline}: 
+(i) \textit{Best fit}: que prioriza o ajuste quantitativo ótimo às curvas (erro mínimo, estabilidade da estimação \textit{eCRT}/\textit{pCRT}, e incerteza menor); 
+(ii) \textit{First That Works}: que prioriza viabilidade operacional (detecção robusta em diversos cenários, custo computacional e latência), ainda que com leve perda de ajuste. 
+As decisões reportadas nesta seção seguem, quando não indicado o contrário, o critério \textit{Best fit}; em módulos de pré-processamento críticos para latência, preferimos o critério \textit{First That Works}.
+
+
+
+
+\section{Conclusões Parciais}
+
+Este capítulo apresentou o desenvolvimento de uma solução integrada para aquisição e processamento de vídeos destinados à medição automatizada do CRT.
+A interface multiplataforma, composta por um aplicativo móvel em Flutter e uma ferramenta computacional em Python (Tkinter), demonstrou viabilidade técnica e eficácia na coleta de dados biomédicos, alinhando-se às demandas de telemedicina e autodiagnóstico não invasivo.
+A metodologia adotada combinou técnicas avançadas de visão computacional, como a detecção de regiões de interesse (ROIs) via YOLOv5 e o rastreamento de movimento com fluxo óptico de Lucas-Kanade, garantindo precisão na identificação da área de compressão cutânea. A etapa de validação interativa, integrada à interface desktop, assegurou confiabilidade na seleção da ROI, mitigando falsos positivos.
+As estratégias de otimização, redução de resolução espacial (30\%), amostragem temporal (1:10) e uso do FFmpeg, resultaram em uma redução de 84,3\% no tempo total de processamento (de 83 s para 13 s), viabilizando a aplicação em dispositivos com recursos limitados. 
+Em síntese, a solução desenvolvida representa um avanço significativo na automatização do CRT, oferecendo uma ferramenta acessível para monitoramento remoto de saúde, com potencial aplicação em ambientes clínicos e domiciliares.
+

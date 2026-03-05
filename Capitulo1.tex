@@ -1,0 +1,76 @@
+\chapter{Contextualização e Objetivos}
+\label{ch:cap1}
+\captionsetup{format=plain, justification=justified, singlelinecheck=false, width=\textwidth}
+
+
+O reconhecimento precoce da hipoperfusão periférica é de suma importância para a tomada de decisão da equipe clínica em diversas patologias \cite{Sheridan2021}. 
+Uma das formas de quantificar o estado de perfusão periférica é por meio do teste do Tempo de Enchimento Capilar (do inglês \textit{Capillary Refill Time}, CRT) \cite{Lewin2008}
+e também conhecido pela sigla TEC em português. 
+O teste baseia-se na aplicação e posterior liberação de uma leve compressão sobre a superfície da pele. 
+O CRT mede o tempo necessário para que a coloração da pele retorne ao seu estado normal após a retirada da compressão \cite{Pickard2011}.
+Essa compressão modifica as propriedades ópticas do tecido \cite{Chan2006, Wu2007}, causando o branqueamento da pele. 
+Após a remoção da compressão, o tecido pressionado volta a exibir sua cor normal em um tempo de recuperação que se relaciona com a quantidade de perfusão do leito capilar \cite{Clough1999}. 
+O CRT tem sido sugerido como um parâmetro de perfusão sanguínea, associado ao grau de severidade do COVID-19 \cite{Yormaz2021} e também muito importante na triagem de adultos \cite{Sansone2017}, em casos de suspeita de dengue \cite{Gupta2020}, na avaliação do estado de hidratação em crianças com diarreia \cite{Brandt2015, Sunderland2017}.
+
+
+Tradicionalmente, o CRT é avaliado por meio da observação visual da mudança da cor da pele após a liberação da compressão~\cite{Pickard2011,Kattan2022}. 
+No entanto, essa abordagem está sujeita à experiência do observador~\cite{Shinozaki2019, ValenzuelaEspinoza2014}, comprometendo a confiabilidade dos resultados \cite{Pickard2011, Tibby1999, Shinozaki2019, Shinozaki2019pointofcare}. Outros fatores que contribuem para a alta variabilidade das medidas incluem: temperatura ambiente~\cite{Gorelick1993, Shinozaki2019Low}, iluminação do ambiente~\cite{Brown1994, Champion1980}, fototipo de pele~\cite{Bourcier2016}, intensidade da compressão~\cite{Kawaguchi2019} e região do corpo avaliada~\cite{Pickard2011,ValenzuelaEspinoza2014,Gorelick1993,Fleming2016, Strozik1998}.
+
+
+Diversas abordagens têm sido propostas para reduzir a subjetividade na quantificação do CRT. Entre elas, destacam-se os sistemas de captura de imagens durante o teste, que permitem a medição automática do CRT em diferentes regiões do corpo por meio de um único sistema. Nos últimos anos, observou-se um aumento significativo no uso de câmeras para a avaliação da perfusão sanguínea periférica \cite{Xu2024,Huang2024,Fernndez-Sarmiento2024}. 
+Entretanto, ainda persistem desafios relacionados à aquisição e processamento das imagens para a quantificação precisa do CRT \cite{Huang2024Perspectives}. 
+Apesar de sua ampla utilização clínica, não existe, até o momento, uma solução portátil, objetiva e de fácil acesso capaz de quantificar o CRT em contextos de telemedicina, mantendo a padronização necessária para aplicação rotineira.
+
+
+Este trabalho tem caráter exploratório e busca testar a viabilidade de um método para quantificação do CRT por câmeras em condições controladas. 
+Não pré-especificamos critérios numéricos fixos de desempenho; em vez disso, mapeamos limitações, parâmetros sensíveis e fronteiras de operação do sistema como estudo de escopo e entendimento 
+Visamos o desenvolvimento de um aplicativo de celular que permita a realização do teste de maneira prática e acessível, aplicável na maioria dos ambientes.
+Com o desenvolvimento deste aplicativo, pretendemos oferecer um método robusto e confiável, para ser utilizado em ambiente clínico ou remoto.
+Neste estudo, a principal hipótese testada foi a viabilidade de mensurar o CRT de forma quantitativa, utilizando câmeras RGB convencionais. 
+Avaliamos se as informações cromáticas adquiridas em diferentes situações descrevem com precisão a dinâmica do retorno sanguíneo após a liberação da compressão.
+Adicionalmente, investigamos a relação entre a amplitude do sinal obtido na curva de decaimento (que representa a variação de intensidade do sinal subsequente à liberação da compressão) e a contribuição relativa dos principais cromóforos da pele: a melanina e a hemoglobina.
+Além disso, propomos o desenvolvimento de um dispositivo e um método para a quantificação do CRT na região do pé.
+
+\section{Objetivos}
+
+\subsection{Objetivos gerais}
+
+\begin{itemize}
+	\item Desenvolver uma metodologia robusta para o cálculo do tempo de enchimento capilar por meio de técnicas de imagens ópticas com câmeras RGB.
+	\item Estabelecer uma base sólida para a continuidade da pesquisa em imageamento de pele na avaliação vascular, visando aprimorar a metodologia e validar sua aplicabilidade.
+	\item Contribuir para o avanço no campo da avaliação da perfusão periférica, fornecendo uma alternativa acessível e segura para a medição do CRT em situações que exigem distanciamento social ou monitorização remota.
+\end{itemize}
+
+\subsection{Objetivos específicos}
+
+\begin{itemize}
+	\item Investigar o CRT quantificado com imageamento, utilizando polarização co-circular entre iluminador e câmera, por meio da aquisição de imagens do antebraço com diferentes configurações de fonte de luz e câmera.
+	\item Identificar potenciais fatores que afetem o teste de CRT especialmente quando realizado de forma autônoma (com compressão aplicada pelo participante).
+	\item Desenvolver um método e um aplicativo que permitam aos usuários realizar o teste de CRT de forma autônoma, incluindo o cadastro dos participantes, aquisição e processamento das imagens, e exibição dos valores de CRT.
+\end{itemize}
+
+\section{Organização da Tese}
+
+Esta tese está dividida em seis capítulos.
+O fluxograma apresentado na Figura~\ref{figcap1:fig1} ilustra, de forma esquemática, a organização dos capítulos deste trabalho.
+O capítulo~1 apresenta a contextualização do tema relacionado ao CRT.  
+O capítulo~2 fornece uma revisão sobre o CRT e introduz uma modelagem do fenômeno físico envolvido, além de uma análise fenomenológica da curva típica associada ao CRT.  
+No capítulo~3, são explorados os principais modelos matemáticos utilizados para a quantificação do CRT, com a comparação entre diferentes espaços de cor derivados do espaço RGB.  
+O capítulo~4 aborda fatores que influenciam a medição do CRT.  
+O capítulo~5 descreve o desenvolvimento de um aplicativo para aquisição do CRT, detalhando sua implementação, funcionalidades e validação experimental.  
+O capítulo~6 apresenta as principais conclusões do estudo, bem como sugestões para trabalhos futuros.
+No Apêndice~\ref{ap:apendiceA}, é descrito o desenvolvimento de um aparato instrumental para a aquisição do CRT na região do pé. Este dispositivo foi submetido à Agência USP de Inovação e encontra-se em processo de patenteamento.  
+O Apêndice~\ref{ap:apendiceB} apresenta um estudo paralelo com imagens de OCT, com o objetivo de investigar como a compressão na região do antebraço modifica as propriedades ópticas do tecido.  
+O Apêndice~\ref{ap:apendiceC} descreve os diferentes espaços de cor utilizados na análise.  
+Por fim, o Apêndice~\ref{ap:apendiceD} apresenta as equações empregadas no método de estimativa do fluxo óptico.
+
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=\linewidth]{Figures/FigCap1/Figura1Fluxograma.png} 
+	\\
+	\caption {Fluxograma esquemático com a separação dos capítulos.
+		As linhas conectam os capítulos de forma sequencial.
+		Fonte: Autoria Própria.}
+	\label{figcap1:fig1}
+\end{figure}

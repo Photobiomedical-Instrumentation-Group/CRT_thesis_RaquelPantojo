@@ -1,0 +1,742 @@
+\chapter{Tempo de Enchimento Capilar}
+\label{ch:cap2}
+\captionsetup{format=plain, justification=justified, singlelinecheck=false, width=\textwidth}
+Neste capítulo, aprofundaremos os fundamentos físicos durante o teste do CRT.
+Também apresentaremos os modelos desenvolvidos para conceito do cálculo do CRT, e serão discutidos os fundamentos físicos e fenomenológicos da curva resposta dos canais RGB durante o teste do CRT. 
+
+
+\section{Introdução}
+O tempo de enchimento capilar é um indicador amplamente utilizado para a avaliação do estado circulatório, o qual mensura o tempo necessário para a recuperação da coloração da pele após a aplicação de compressão necessária para o branqueamento da pele (mudança de cor causada pela compressão) \cite{Fleming2016}.
+Trata-se de um exame simples, que pode ser realizado à beira do leito, uma vez que requer apenas da compressão mecânica e a observação do tempo necessário para o retorno da cor da pele \cite{Pickard2011,Champion1980}.
+O CRT representa, portanto, uma medida temporal da dinâmica de retorno do fluxo sanguíneo capilar, refletida na restauração da cor da pele.
+
+Uma das primeiras descrições do CRT na literatura científica foi quando Guedel et al. introduziram o conceito de tempo de enchimento capilar arteriolar (sigla ACR do inglês \textit{Arteriolar Capillary Refill Time}) um marcador do estado circulatório durante a anestesia \cite{Guedel1940}. Posteriormente, em 1947, Beecher et al. \cite{Beecher1947} estabeleceram a relação entre o CRT e a presença e gravidade do choque, classificando-o em normal, desacelerado e muito lento.
+Em 1981, Champion et al. incorporaram o CRT na avaliação da gravidade do trauma através do \textit{Trauma Score}, consolidando sua relevância na triagem de emergências \cite{Champion1980}. 
+
+Atualmente, o CRT permanece como um parâmetro essencial no suporte avançado de vida, sendo utilizado como critério de avaliação circulatória em protocolos de triagem \cite{Sansone2017,Brasil.MinisteriodaSaude.2007}. 
+Além disso, o CRT é amplamente empregado na avaliação pediátrica, sendo considerado um dos indicadores mais sensíveis para a identificação de desidratação \cite{Sunderland2017,Saavedra1991,Kieser2015}. 
+Seu uso como marcador de perfusão tem sido proposto não apenas na triagem de adultos em situações de emergência \cite{Sansone2017}, mas também na avaliação de casos de choque séptico, tanto em populações pediátricas \cite{Fonseca2011} quanto em adultos \cite{Kattan2022}.
+No Brasil, a avaliação do CRT é fortemente recomendada e inclusa nos protocolos clínicos para o manejo em crianças e adultos com suspeita de dengue \cite{dengueBrasil} e estudos relatam o prolongamento do CRT em casos de dengue \cite{Gupta2020,Ahmed2001}.
+Recentemente, foi observado aumento do CRT em pacientes com quadros graves de COVID-19 \cite{Yormaz2021}.
+
+
+O teste do CRT é convencionalmente realizado de forma visual, onde o observador cronometra o tempo de retorno da cor da pele após a compressão exercida com o dedo indicador.
+Contudo, esse método é suscetível a fatores que podem interferir nos resultados \cite{Sheridan2017}.
+Essa limitação, no entanto, é raramente considerada pelos profissionais que realizam o teste do CRT \cite{ValenzuelaEspinoza2014}. 
+Nos últimos anos, alguns estudos relataram fatores que afetam a confiabilidade do teste realizado visualmente \cite{Pickard2011,Shinozaki2020,Tibby1999}, como: temperatura e iluminação da sala \cite{Gorelick1993,Shinozaki2019Low}; idade e sexo; fototipo \cite{Bourcier2016}; intensidade e a região da pressão aplicada \cite{Pickard2011}; desempenho do observador e do cuidado na realização da medição \cite{ValenzuelaEspinoza2014}. 
+
+
+A mudança da cor da pele pode fornecer informações sobre a oxigenação tecidual, o estado nutricional \cite{Everett2012}, principalmente na gestão de pacientes em estado crítico \cite{Lamprea2022}.
+Enquanto a hipotensão é um marcador clássico de comprometimento macrocirculatório, a alteração da perfusão tecidual é um indício precoce de choque. 
+O lactato sérico é frequentemente utilizado como biomarcador da perfusão microcirculatória \cite{Bakker1991, Prez2024}, mas apresenta limitações, tais como o tempo prolongado necessário para sua normalização e a influência de outros fatores metabólicos \cite{Lamprea2022}. 
+Nesse contexto, o CRT emerge como um método rápido, acessível e potencialmente eficaz para a avaliação de alterações microcirculatórias de forma independente das variações macrocirculatórias \cite{Lamprea2022}.
+
+
+Para que o CRT quantitativo seja uma ferramenta confiável, deve apresentar alta precisão (reprodutibilidade e repetibilidade) e alta veracidade (proximidade do valor real) \cite{ValenzuelaEspinoza2014,Shinozaki2020}. 
+A veracidade é limitada tanto pela precisão da medição quanto pela escolha do padrão de referência, que ainda é motivo de debate, uma vez que os testes tradicionais de CRT são qualitativos \cite{Sheridan2021,Jacquet-Lagrze2022,Shinozaki2020}. 
+Para melhorar a precisão e a veracidade, é necessário identificar leituras incorretas.
+Portanto, o uso de modelos matemáticos adaptativos (isto é, modelos que ajustam dinamicamente a janela de dados utilizada para a regressão exponencial com base na qualidade do sinal) tem sido desenvolvido para otimizar a seleção da região de regressão exponencial, aumentando a robustez da medição \cite{Bachour2023}. 
+Essa estratégia aprimora a qualidade das regressões e a repetibilidade das leituras, enquanto medições não confiáveis podem ser sinalizadas com base na incerteza da regressão, indicando a necessidade de repetição do teste.
+
+Dentre as formas qualitativas de avaliação do CRT, destaca-se a utilização de uma classificação simplificada, categorizando-o como "rápido", "normal"~ou "lento" \cite{King2014,Fernndez-Sarmiento2024}. 
+Contudo, a conversão de uma variável naturalmente contínua (tempo) em categorias discretas acarreta perda de informação. 
+Considerando que o CRT é conhecido por apresentar elevada variabilidade e incerteza, essa categorização pode introduzir ruído de quantização e aumentar a probabilidade de erros de classificação \cite{Sheridan2021}.
+A quantificação contínua do CRT, por sua vez, apresenta uma abordagem mais robusta e informativa \cite{Sheridan2021}.
+Medições quantitativas instrumentadas \cite{Kawaguchi2019}, que fornecem tanto o valor médio quanto a incerteza associada, possibilitam o monitoramento mais preciso da evolução dos pacientes e a identificação de diferenças estatisticamente significativas entre avaliações, com ou sem relevância fisiológica. 
+Em comparação com a avaliação visual, a abordagem quantitativa permite contornar ou atenuar desafios conhecidos, como a precisão na medição do tempo e a influência do fototipo. 
+
+
+Em resumo, a literatura recente reforça a importância da quantificação do CRT. 
+Além disso, destaca-se a necessidade de pesquisas que padronizem a execução e interpretação do teste, visando aumentar a confiabilidade dos valores obtidos \cite{Xia2024}, dado que há diversos modelos matemáticos para quantificação do CRT propostos na literatura. 
+Jacquet-Lagrèze, Matthias et al. demonstraram que o CRT é frequentemente avaliado por meio de uma única medição, realizada de forma não padronizada e sem a devida consideração da confiabilidade dos resultados \cite{Jacquet-Lagrze2022}. 
+Essa limitação compromete a reprodutibilidade dos achados e dificulta a comparação entre estudos. 
+
+
+
+\subsection{Técnicas de aquisição do CRT}
+\label{sec:tecnicas_aquisicao_CRT}
+
+Atualmente, diferentes técnicas são empregadas para aquisição do CRT. A técnica comumente utilizada se baseia na observação visual da alteração na cor da pele após a liberação da compressão. No entanto, essa abordagem está sujeita à subjetividade do observador, comprometendo a confiabilidade das medidas \cite{Pickard2011,Tibby1999,Shinozaki2019}. 
+Para minimizar a subjetividade, diversas metodologias instrumentais foram propostas. Sensores como um fotodiodo 
+\cite{Kviesis-Kipge2010,Shinozaki2018,Shinozaki2019pointofcare} e oxímetros de dedo \cite{Shinozaki2018,JoanneLMesserges2006} foram empregados para registrar a mudança na coloração da pele. 
+A fotopletismografia (sigla PPG, do inglês \textit{Photopletismograph}) foi utilizada para aferir o CRT na ponta dos dedos \cite{Liu2020} e na planta dos pés \cite{Ballaji2021}, enquanto sensores de fibra de Bragg foram empregados para mensurar a pressão aplicada \cite{Morgan2019}. 
+Outras abordagens incluem o uso de sistemas robóticos para controle da compressão em conjunto com câmeras RGB \cite{Kerr2018robotic,Kerr2018Sensor} e sensores adesivos não invasivos com atuadores pneumáticos para aquisição multiespectral na região do antebraço \cite{Blaxter2015}. 
+
+Ruste et al. investigaram a aplicação de um dispositivo comercial DiCART $^{\text{TM}}$ (Davézieux, França), que utiliza um êmbolo para aplicar a pressão e uma câmera RGB para registrar a recuperação da cor. No entanto, dificuldades operacionais e baixa precisão comprometeram sua aplicação clínica \cite{Ruste2021}. 
+Estudos recentes também exploraram o uso de câmera de celular para aquisição do CRT \cite{Tsunomura2021}, bem como abordagens baseadas na variação da oxigenação tecidual pós-compressão \cite{John2018Acoolresponse,TollJohn2019,Henricson2017}. 
+A aquisição de imagens durante o teste de CRT apresenta vantagens significativas em relação aos métodos tradicionais de medição manual,
+pois além de permitir a qualificação remota do CRT em diversas regiões do corpo com um único sistema, possibilita o monitoramento doméstico e autocuidado avaliativo da perfusão periférica.
+Essa abordagem contribui para o diagnóstico de pacientes com mobilidade reduzida, proporcionando maior acessibilidade e precisão na avaliação.
+
+
+\subsection{Regiões do corpo utilizadas para avaliação do CRT}
+
+Para diferentes regiões anatômicas, o CRT muda consideravelmente \cite{John2018}. 
+As regiões do corpo, incluem a testa \cite{Kerr2018robotic,John2018, McNamara2010}, o esterno \cite{King2014}, ponta do dedo das mãos \cite{Nickel2020} e dos pés \cite{Ballaji2021} e antebraço \cite{Bachour2023,Blaxter2015}.
+Neste estudo, optamos por avaliar o CRT no antebraço, e realizamos um estudo exploratório do CRT na sola do pé (Apêndice \ref{ap:apendiceA}).
+
+A escolha da região do antebraço em vez da ponta do dedo, região amplamente estudada na literatura, ocorre por dois motivos principais.
+Primeiramente, considerando o objetivo principal do presente estudo, que se concentrou em investigar a robustez da técnica, reconhecemos que a ponta do dedo, por sua alta suscetibilidade a variações de temperatura periférica, poderia introduzir uma variabilidade adicional nos resultados \cite{Shinozaki2019, John2018Acoolresponse}. 
+Além disso, o antebraço apresenta-se como uma região menos suscetível a essas variações térmicas \cite{John2018Acoolresponse} o que pode contribuir para maior estabilidade nas medições.
+Segundo, ao incorporar avaliações no antebraço, pretendemos complementar os estudos na literatura existente, avançando assim a compreensão geral e a aplicação prática do CRT no antebraço.
+
+Em um estudo exploratório paralelo, investigamos o CRT na região da sola do pé, com o objetivo de identificar possíveis limitações implícitas na medição. 
+A sola do pé é uma região com potencial relevância clínica, especialmente em pacientes com diabetes, que frequentemente apresentam baixa perfusão periférica \cite{Kruse2006}.
+
+
+
+\subsection{Impacto do Fototipo na Análise de Sinais RGB}
+\label{ch:cap2-melanin}
+
+A melanina desempenha um papel fundamental na absorção e espalhamento da luz nos tecidos biológicos, influenciando diretamente a profundidade óptica efetiva em estudos de espectrofotometria e imagem biomédica \cite{Anderson1981}.
+Devido à sua ampla faixa de absorção no espectro visível e infravermelho próximo, a presença de melanina pode reduzir significativamente a penetração da luz em tecidos altamente pigmentados \cite{fitzpatrick1988}. 
+
+No teste do CRT, o estudo das alterações na cor da pele é de fundamental importância.
+A combinação da mudança de cor induzida pela compressão somado à cor intrínseca do indivíduo (concentração de melanina), contribui para o aumento da variabilidade nos coeficientes de absorção e espalhamento óptico.
+Uma das formas tradicionais de quantificação da cor da pele é a escala de Fitzpatrick, desenvolvida em 1975 pelo dermatologista Thomas B. Fitzpatrick com o objetivo de orientar a dosimetria de radiação ultravioleta (UV) para o tratamento de doenças dermatológicas, como a psoríase. 
+A classificação é baseada na resposta da pele à exposição à luz UV, considerando o grau de bronzeamento ou queimadura, e categoriza os indivíduos em seis diferentes fototipos de pele (I - VI) \cite{Setchfield2024}.
+Embora amplamente utilizada, a escala de Fitzpatrick apresenta limitações em indivíduos com peles mais escuras.
+Apesar de estar relacionada à quantidade de melanina na epiderme, a escala não quantifica diretamente as concentrações de melanina, comprometendo sua precisão nesses casos \cite{Tian2024}.
+Diversas outras escalas foram propostas para suprir essas limitações; entretanto, a escala de Fitzpatrick permanece amplamente empregada na prática clínica e é reconhecida como o padrão ouro para a classificação dos tipos de pele \cite{Sachdeva2009}.
+Neste trabalho, os indivíduos foram agrupados de acordo com seus fototipos classificados pela escala de Fitzpatrick.
+
+
+O coeficiente de absorção óptico da melanina diminui com o comprimento de onda entre 400 e 700 nm \cite{bashkatov2005,jacques2013}, conforme mostra na Figura \ref{figcap2:figcoefext}.
+Em indivíduos com baixa concentração de melanina, a oxihemoglobina \((HbO_2)\) e a desoxihemoglobina (HbR) são os principais cromóforos da pele \cite{Matas2001,jacques2013,prahl_omlc_personal}. 
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{Figures/FigCap2/FiguraExemplomelan.png}
+\caption{Coeficiente de extinção espectral dos principais cromóforos presentes na pele: hemoglobina oxigenada, hemoglobina desoxigenada e melanina. 
+	Dados adaptados de
+	\textit{Oregon Medical Laser Center (OMLC)} de Scott Prahl.
+	Coeficientes de extinção da melanina ampliados por um fator 40 apenas para visualização, mantendo as proporções.
+	Fonte: Adaptada de Prahl et al. [73].}
+\label{figcap2:figcoefext}
+\end{figure}
+
+
+As estruturas moleculares distintas dessas duas formas de hemoglobina resultam em diferentes padrões de absorção óptica, permitindo, em princípio, a estimativa de suas concentrações a partir da medição do espectro de absorção da pele. 
+Entretanto, em medições \textit{in vivo}, essa estimativa é dificultada por dois principais fatores: a presença de melanina e o espalhamento da luz ao atravessar os tecidos biológicos. 
+Em pessoas com alta concentração de melanina, a elevada presença de melanossomas na epiderme potencializa a absorção de luz, tornando a melanina a principal espécie absorvente tanto na faixa visível quanto no infravermelho próximo.
+Esse efeito, combinado ao espalhamento óptico intrínseco dos tecidos, reduz significativamente a intensidade do sinal retroespalhado \cite{Matas2001,zonios2001}.  
+
+Em indivíduos com fototipos mais claros (grupo de fototipo I–III), a luz visível penetra mais profundamente antes de ser absorvida. 
+Por outro lado, em peles mais pigmentadas, a absorção superficial é dominante, limitando a profundidade de análise \cite{Setchfield2024}.
+Segundo Cruz Junior et al. \cite{Junior2023}, o coeficiente de absorção óptica é inversamente proporcional à cor da pele, uma relação avaliada por meio do parâmetro ITAº (\textit{Individual Typology Angle}). 
+Nesse estudo, os autores mostraram que na faixa de 500 a 600 nm ocorre uma discrepância evidente nos valores do coeficiente de absorção: enquanto peles claras apresentam baixa absorção nessa faixa espectral, peles escuras exibem valores significativamente mais altos. 
+Em contrapartida, o coeficiente de espalhamento óptico demonstrou não depender da cor da pele, mantendo-se constante entre os diferentes fototipos avaliados.
+Além disso, os resultados apresentados por Cruz Junior et al. \cite{Junior2023} indicaram que a penetração óptica é consideravelmente maior em peles de fototipos claros (grupo de fototipo de I–IV), enquanto em tecidos com maior concentração de melanina (fototipos V-VI), a penetração da luz é reduzida, esses resultados corroboram com os mostrados por Setchfield et al. \cite{Setchfield2024}. 
+Essas diferenças realçam a importância de considerar as propriedades ópticas intrínsecas de cada fototipo em estudos que envolvem técnicas espectroscópicas ou de imagem biomédica.  
+
+As curvas típicas de CRT para os canais R,G e B e fototipos dos grupos I-II, III-IV e V-VI são mostrados na Figura \ref{figcap2:fig2}.
+O sinal do CRT no canal vermelho (R) apresenta elevado nível de ruído (\(SNR \approx 23\)).
+Como pode ser visto na Figura \ref{figcap2:fig3} para o grupo de todos os participantes. 
+Este comportamento pode ser atribuído ao baixo coeficiente de extinção da hemoglobina no vermelho, fazendo com que o retorno do sangue não proporcione boa relação sinal-ruído.
+O canal azul apresenta um sinal que compete com a absorção da melanina especialmente nos fototipos V-VI (Figura \ref{figcap2:fig3}).
+
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{Figures/FigCap2/Figura2.png} 
+\caption{
+	Tendência típica observada dos canais RGB extraídos de vídeos adquiridos pela câmera \textit{webcam} (Logitech C525, imagem adquirida com controle de exposição e balanço de branco), durante o teste de CRT, após a retirada compressão (Região 3 - Figura \ref {fig:crt_curve} em três participantes representativos de cada grupo de fototipo (I-II, III-IV e V-VI).
+	A primeira coluna apresenta a imagem da ROI no antebraço de cada participante, enquanto a segunda coluna exibe o gráfico da intensidade média dos canais R, G e B ao longo do tempo. 
+	Note que, em todos os grupos de fototipo, os canais vermelho e azul apresentam maior nível de ruído, enquanto o canal verde demonstra maior estabilidade em comparação com os canais vermelho e azul.
+	O canal verde foi escolhido devido à melhor relação sinal ruído na curva experimental dos vídeos adquiridos durante o teste do CRT.
+	Detalhes no capítulo \ref{ch:cap3}.
+	Fonte: Autoria Própria. }
+\label{figcap2:fig2}
+\end{figure}
+
+
+O canal verde apresenta a maior relação sinal-ruído (SNR) entre todos os grupos analisados, conforme mostrado nas Figuras ~\ref{figcap2:fig2} e \ref{figcap2:fig3}. 
+Essa elevada SNR está relacionada a maior absorção pela hemoglobina em comparação à luz vermelha e menor absorção pela melanina em relação à luz azul. 
+Essa combinação favorece a detecção das alterações de retroreflexão associadas à reperfusão tecidual após a liberação da compressão aplicada à superfície da pele.
+Para os participantes com fototipos I e II, o canal azul SNR intermediário (\(SNR \approx 27\)) ; entretanto, em indivíduos com fototipos V e VI, a elevada concentração de melanina aumenta significativamente o ruído nesse canal, o que causa redução no SNR (\(SNR < 20\)), inviabilizando a quantificação do tempo de enchimento capilar.
+Essas variações refletem as diferenças nos mecanismos de absorção e espalhamento óptico da pele, diretamente influenciados pelos níveis de melanina e hemoglobina presentes, na resposta fisiológica à retirada da compressão.
+
+
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\linewidth]{Figures/FigCap2/FiguraSNR.png} 
+\caption {
+	Dados representativos da relação sinal-ruído (SNR) dos canais RGB extraídos de vídeos adquiridos durante o teste do CRT em 32 participantes. 
+	Os vídeos foram adquiridos por uma câmera \textit{webcam} (Logitech C525, imagem adquirida com controle de exposição e balanço de branco) em diferentes grupos de fototipos (os detalhes experimentais estão mostrados no capítulo \ref{ch:cap3}).  
+	No boxplot, a caixa representa a faixa interquartil (25\%-75\%), a linha interna é a mediana. Note que o canal verde apresenta maior valor de SNR para os 3 grupos estudados.
+	Fonte: Autoria Própria.}
+\label{figcap2:fig3}
+\end{figure}
+
+
+
+
+\subsection{Curva Característica do CRT}
+
+Independente da técnica empregada na aquisição do CRT \cite{Nickel2020,Blaxter2015,Kviesis-Kipge2010,Shinozaki2018,Liu2020,Kerr2018Sensor,Pershing2008}, o comportamento da curva de decaimento do CRT mantém mesmo padrão qualitativo (como mostrado na Figura~\ref{fig:crt_curve}). 
+No caso de sinais adquiridos por câmeras RGB de 8 bits (cujos valores de intensidade de cor variam entre 0 e 255) intensidade média dos pixels na região de interesse (ROI) de cada canal cromático é extraído e interpretado como um sinal de reflexão. 
+
+\begin{figure}[h]
+\includegraphics[width=\linewidth]{Figures/FigCap2/Figura1Comprimida.png} 
+\caption{
+	Sinal típico observado no teste do CRT.
+	A região 1 mostra a intensidade do sinal adquirida na região do antebraço (ROI) no início do teste, onde a intensidade do sinal é quase constante devido ao estado de repouso do participante. A região 2 mostra uma queda brusca do sinal, causada pelo aparato de compressão que bloqueia a ROI, e a região 3 mostra um pico característico seguido pelo retorno ao nível basal, consequência da liberação da compressão.
+	Fonte: Autoria Própria.}
+\label{fig:crt_curve}
+\end{figure}
+
+Da intensidade média do canal verde da ROI, inicialmente é adquirido o sinal basal de reflexão da pele (Figura~\ref{fig:crt_curve} - Região 1). 
+Em seguida, a compressão é aplicada por alguns segundos, resultando em uma redução significativa do sinal (Região 2), pois o dispositivo de compressão bloqueia totalmente a ROI. 
+Após liberação da compressão, observa-se a característica curva de decaimento do CRT (Região 3), onde a intensidade do sinal cai de forma similar a uma exponencial até atingir novamente o nível basal.
+
+Após a remoção da compressão durante o teste do CRT, observa-se uma elevação pronunciada na intensidade do sinal em relação ao nível basal (Figura \ref{fig:crt_curve}, Região 3).
+O comportamento espectral dos canais RGB varia entre grupos de fototipos, a amplitude da elevação depende do fototipo do participante (iremos discutir esse efeito com mais detalhes no capítulo  \ref{ch:cap3}).
+Durante a compressão, ocorre redução da concentração de hemoglobina e da absorção de luz, aumentando a luz refletida (retroespalhada) à medida que o sangue retorna na região da ROI.
+A Luz refletida diminui pois a absorção aumenta de acordo com a Lei de Beer-Lambert \cite{oshina2021} (como mostra a Figura \ref{fig:crt_curve}). 
+
+
+
+\subsection{Modelo Microflúidico para descrever o CRT}
+\label{cap2:modelmicro}
+Propomos um modelo teórico para a quantificação de um tempo característico natural do fenômeno fisiológico do CRT. 
+Utilizamos a expressão analítica obtida para o tempo característico do CRT e investigamos a influência de diversos parâmetros fisiológicos e ópticos sobre o valor do CRT. 
+Por fim, discutimos a plausibilidade da aplicação de um modelo de regressão exponencial para descrever a dinâmica da intensidade da luz retroespalhada pela pele durante o processo de enchimento capilar.
+
+O fluxo sanguíneo em capilares pode ser modelado pelo fluxo de Poiseuille, uma relação deduzida experimentalmente para a lei de resistência laminar em tubos circulares \cite{YoungDonaldF1997,Strobel2022}. Para compreender o modelo proposto para o CRT, supõe-se a existência de um primeiro capilar adjacente à área de compressão. 
+Este capilar, cilíndrico e reto, com raio $r$ fixo, está preenchido com sangue e conectado ao sistema circulatório por um comprimento $L_0$. 
+Ele se conecta e alimenta um segundo capilar, de mesmo raio, que foi esvaziado pelo processo de CRT, conforme ilustrado na Figura \ref{figcap2:modelilustrativo}. 
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{Figures/FigCap2/FiguraModeloIlustrativo.png} 
+\caption {
+	Ilustração esquemática do modelo proposto para descrever o enchimento capilar após a liberação da compressão. 
+	Na parte superior da figura, apresenta-se a anatomia da região do capilar, ROI escolhida para análise. 
+	O destaque ilustra a estrutura conceitual do modelo, enfatizando o comportamento do fluxo sanguíneo em três momentos distintos: 
+	(i) capilar esvaziado, sem fluxo; 
+	(ii) início do retorno do fluxo, com enchimento progressivo; e 
+	(iii) restabelecimento completo do fluxo, com o capilar totalmente preenchido. 
+	Ao lado, estão representadas as expressões que descrevem a evolução da densidade óptica do tecido ao longo dessas etapas, à medida que o volume de sangue perfundido aumenta. 
+	Neste modelo, a densidade óptica não considera a concentração de melanina, ou seja, está sendo modelado o comportamento do capilar isoladamente, sem a contribuição óptica da epiderme.  
+	Essa variação influencia diretamente a intensidade da luz retroespalhada pela pele, que é monitorada no processo de medição do CRT.
+	Note que esse modelo descreve somente um capilar, para estudos práticos, devemos extrapolar esse modelo em um sistema de múltiplos capilares.
+	Fonte: Adaptada de Adaptada de Strobel et al. [79]. 
+}
+\label{figcap2:modelilustrativo}
+\end{figure}
+
+A variação de pressão (\( \Delta P \)) que força o escoamento sanguíneo para o capilar vazio, supostamente será mantida constante por homeostase \cite{Guyton2017} e independe da pressão arterial central.
+O comprimento preenchido do capilar vazio aumenta com o tempo, 
+de tal forma que o comprimento do tubo total será: \(L_0 + L(t)\).
+Devido a viscosidade, à medida que o capilar vazio é preenchido, a vazão diminui.
+A densidade óptica (\(D_{\lambda}(t)\)) do tecido de pele irrigado pelo capilar vazio aumenta com o volume de sangue perfundido.  
+Quando o capilar vazio é completamente preenchido, o fluxo se torna estacionário e não haverá aumento da densidade óptica, pois o tecido estará com a quantidade máxima de sangue. 
+Pequenos efeitos gerados pela pulsação são desprezíveis para fins de análise do CRT. 
+Com isso, calcularemos o volume fracionário \(v(t) = V(t)/V_0\) de sangue na repleção do capilar inicialmente vazio. 
+Um aumento na fração do capilar que esta sendo preenchido, proporcionará um aumento da densidade óptica do tecido,
+reduzindo a intensidade da luz retroespalhada detectada na superfície da pele.
+
+Vamos assumir um tubo de comprimento $L(t)$ e raio $r$ sob diferença de pressão constante $\Delta P$, e o fluxo $Q(t)$ laminar de um fluido no tempo, com viscosidade $\eta$, de forma que o sistema obedeça a lei de Poiseuille \cite{YoungDonaldF1997} pela Equação \ref{eqn:Poise} : 
+\begin{equation}
+Q(t) =\frac{dV}{dt}= \frac{\pi r^4 \Delta P}{8 \eta L(t)},
+\label{eqn:Poise}  
+\end{equation}
+onde, no contexto do nosso problema, as ordens de grandeza das variáveis de interesse são:
+\begin{itemize} 
+\item $\eta$: Viscosidade do sangue, $3\times10^{-3}~kg/(m\cdot s)$ \cite{nader2019blood}. 
+\item $\Delta P$: Diferença de pressão que força o fluxo laminar, para $15~cm~H_2 O$ ($1,5~kPa$) \cite{levick1978effects}. 
+\item L: Comprimento do vaso capilar comunicante, $\sim500~\mu m$. O sistema: arteríola mais capilar e vênula tem cerca de $1500-2000 ~\mu m$ \cite{Pappano2013}. 
+\item r : Raio típico de ambos os capilares, $2~\mu m$ (micrômetros) \cite{braverman2000cutaneous}. O capilar arterial tem um diâmetro externo de $10-12~\mu m$ e um diâmetro interno do tubo endotelial de $4-6~\mu m$ \cite{braverman2000cutaneous}. 
+\end{itemize}
+
+
+O fluxo sanguíneo terá que se opor a força de resistência viscosa devido ao comprimento total do capilar com sangue. 
+Isso inclui o comprimento do primeiro capilar $L_o$, somado com o comprimento preenchido do segundo capilar (inicialmente zero) que aumenta com o tempo à medida que o volume $V(t)$ escoado aumenta. 
+O comprimento total $L(t)$ preenchido aumenta com o tempo, pois o sangue percorre no segundo capilar uma distância dada pelo volume \(V(t)\) dividida pela seção transversal \(\pi r^2\) (área da seção transversal) do capilar.
+O comprimento total dos dois capilares é descrito pela Equação \ref{eq:tamanhoCapilar}:
+\begin{equation}
+L(t) = L_0 + \frac{V(t)}{\pi r^2} .
+\label{eq:tamanhoCapilar}
+\end{equation}
+
+Substituindo na equação de Poiseuille (\ref{eqn:Poise}):
+\begin{equation}
+Q(t) = \frac{\pi r^4 \Delta P}{8 \eta \left( L_0 + \frac{V(t)}{\pi r^2} \right)}.
+\label{eqn:integro-diferencial} 
+\end{equation}
+
+A Equação \ref{eqn:integro-diferencial} pode ser simplificada, 
+usando variáveis de normalização por escalas características naturais do problema:
+\begin{subequations}
+\begin{align}
+	V_0 &= \pi r^2 L_0 \quad \text{, volume inicial do capilar comunicante} \label{eq:vol} \\
+	Q_0 &=  \frac{\pi r^4 \Delta P}{8 \eta L_0} \quad \text{, vazão inicial} \label{eq:Qo}\\
+	t_0 &= \frac{V_0}{Q_0} = 8 \cdot \frac{\eta}{\Delta P} \left(\frac{L_0}{r}\right)^2 \quad \text{, tempo característico} 
+	\label{eq:time}
+\end{align}
+\end{subequations}
+
+Reorganizando a Equação \ref{eqn:integro-diferencial} em termos de $Q(t) = dV/dt$, obtemos a Equação \ref{eq:divVt}:
+\begin{equation}
+\frac{dV}{dt} = \frac{Q_0 L_0}{L_0 + \dfrac{V(t)}{\pi r^2}}.
+\label{eq:divVt}
+\end{equation}
+
+Multiplicando o numerador e o denominador por \( \pi r^2 \), obtemos:
+\begin{equation}
+\frac{dV}{dt} = \frac{Q_0 \pi r^2 L_0}{\pi r^2 L_0 + V(t)} .
+\end{equation}
+
+Como \( V_0 = \pi r^2 L_0 \), reescrevemos a equação:
+\begin{equation}
+\frac{dV}{dt} = \frac{Q_0 V_0}{V_0 + V(t)} .
+\label{eq:dVdt}
+\end{equation}
+
+
+Integrando a Equação \ref{eq:dVdt} e separando as variáveis de volume e de tempo, obtem-se as Equações \ref{eq:2.8} e \ref{eq:2.9}:
+\begin{equation}
+\int_{0}^{V} (V_0 + V) \, dV = \int_{0}^{t} Q_0 V_0 \, dt  , 
+\label{eq:2.8}
+\end{equation}
+
+\begin{equation}
+V_0 V + \frac{V^2}{2} = Q_0 V_0 t  .
+\label{eq:2.9} 
+\end{equation}
+
+Resolvendo a equação do segundo grau em V(t):
+\begin{equation}
+V(t) = \sqrt{V_0^2 + 2 Q_0 V_0 t} - V_0.
+\label{eq:volume}
+\end{equation}
+
+
+Utilizando a Equação \ref{eq:time}, reescrevemos a solução do volume preenchido (equação \ref{eq:volume}) em função do tempo característico ($t_0$) da seguinte maneira: 
+
+\begin{equation}
+V(t) = \sqrt{V_0^2 + \frac{2 V_0^2}{t_0} t} - V_0.
+\label{eq:Vt}
+\end{equation}
+
+Podemos reescrever \( V(t) \) em função do volume inicial \( V_0 \) do capilar comunicante, a fim de expressar o volume preenchido no capilar inicialmente esvaziado. Para isso, definimos o volume fracionário de sangue que preenche o capilar anteriormente vazio \( v(t) = \frac{V(t)}{V_0} \) e
+substituindo a expressão de \( V(t) \) (Equação \ref{eq:Vt}) obtemos:
+\begin{equation}
+v(t) =  \sqrt{1 + \dfrac{2t}{t_0}} - 1 .
+\label{eq:vtraiz}
+\end{equation}
+
+
+No limite em que $t << t_0$, até segunda ordem em $t$, a expressão da Equação \ref{eq:vtraiz}, será:
+\begin{equation}
+v(t)  =  \dfrac{t}{t_0} - \dfrac{1}{2}\left(\dfrac{t}{t_0}\right)^{\!\!2}.
+\label{eqcap2:vtfinal}
+\end{equation}
+
+Na Equação \ref{eqcap2:vtfinal}, o primeiro termo linear em \( t \), pode ser utilizado em modelos simplificados, com o objetivo de entender o comportamento dos tempos de enchimento. 
+Entretanto, essa expansão só é válida no regime assintótico de tempos muito pequenos, ou seja, quando \( t \ll t_0 \) (Figura \ref{figcap2:figteoria1}).
+Na prática, o tempo de observação (\( t \)) está relacionado ao tempo em que o sangue leva para atravessar uma determinada distância no capilar, enquanto o tempo característico \( t_0 \) dá a ordem de grandeza do tempo total de enchimento capilar.
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+	\begin{axis}[
+		width=15cm,
+		height=9cm,
+		grid=both,
+		xlabel={$t/t_0$},
+		ylabel={$v(t)$},
+		legend pos=north west,
+		domain=0:4,
+		legend style={/tikz/every even column/.append style={column sep=1.2cm}}, 
+		legend cell align={left},
+		samples=200,
+		thick
+		]
+		% Curva v(t)
+		\addplot[
+		blue,
+		]
+		{sqrt(1 + 2*x) - 1};
+		\addlegendentry{$v(t) = \sqrt{1 + \dfrac{2t}{t_0}} - 1$}
+		
+		% Reta t/t0 (tracejada)
+		\addplot[
+		dashed,
+		black
+		]
+		{x};
+		\addlegendentry{$v(t) = t/t_0 $}
+		
+	\end{axis}
+\end{tikzpicture}
+\caption{
+	Comparação entre a evolução da função $v(t) = \sqrt{1 + \dfrac{2t}{t_0}} - 1$ (linha azul) e a aproximação linear $t/t_0$ (linha tracejada preta), no intervalo $0 \leq t \leq 4t_0$. 
+	A gráfico evidencia que, embora a aproximação linear seja aceitável para valores pequenos de $t/t_0$, se torna rapidamente inadequada à medida que a razão $t/t_0$ aumenta. 
+	Fonte: Autoria Própria.	
+}
+\label{figcap2:figteoria1}
+\end{figure}
+
+Calculando o tempo característico (pela Equação \ref{eq:time}) com os valores típicos fornecidos na Equação \ref{eqn:Poise} obtém-se \( t_0 = 1\,\text{s} \). 
+Esse valor indica que o fenômeno ocorre na ordem de segundos, o que reforça a plausibilidade do modelo, mesmo que simplificado.
+Apesar de \( t_0\) ser extremamente sensível à razão $L_0/r$, o valor $t_0$ obtido é compatível com a velocidade do sangue de aproximadamente 1 mm/s \cite{Secomb2017,nader2019blood}, conforme também relatado por outros estudos \cite{Pappano2013,Fagrell1980,Nossal1981}. 
+A vantagem de obter uma forma funcional para $t_0$ esta a possibilidade de observar a dependência de $t_0$ com os parâmetros mais importantes do problema.
+
+A nossa hipótese de que o raio do capilar é constante, e que o capilar não colapsa é uma hipótese forte, mas plausível porque as hemácias entram no capilar uma a uma \cite{Secomb2017}. 
+O diâmetro das hemácias é da ordem do diâmetro do capilar esvaziado. 
+Se os capilares forem colapsados as hemácias não conseguiriam fluir pelo capilar, desprezamos a possível dinâmica de fluidos intersticiais que possivelmente são transportados através das paredes dos capilares, pois ocorrem em escalas de tempo menores que o tempo de enchimento capilar. 
+A presença de tais fluidos penetrando através das paredes dos capilares diminuiria o tempo de enchimento do capilar.
+
+
+
+
+A escolha por um capilar esvaziado de comprimento indeterminado evita a necessidade de definir uma relação específica entre os comprimentos do capilar comunicante e do capilar esvaziado. 
+Tal definição introduziria uma segunda variável de comprimento no problema, cuja proporção relativa seria desconhecida em relação ao comprimento do capilar comunicante.
+Para os propósitos da modelagem do enchimento capilar, adotar um capilar esvaziado com comprimento indefinido é suficiente para compreender a dinâmica do processo.
+
+
+
+\subsubsection{Dinâmica da densidade óptica da pele no CRT}
+
+A Lei de Beer-Lambert descreve a absorção da luz ao atravessar um meio absorvente ou translúcido.
+No processo do CRT, após a luz interagir com cromóforos internos da pele, a intensidade retroespalhada é reduzida proporcionalmente a concentração desses cromóforos.
+Na aplicação específica ao CRT, a pele é um meio translúcido onde a densidade óptica é proporcional à presença de sangue e melanina. 
+A intensidade $I(\lambda,t)$ da luz retroespalhada pela pele pode ser modelada pela Lei de Beer-Lambert, pela equação \ref{eqcap2:beerlambert}:
+\begin{equation}
+I(\lambda, t) =I_0\cdot 10^{-D(\lambda)} = I_0\cdot \exp(-\ln(10)\cdot D(\lambda)),
+\label{eqcap2:beerlambert}
+\end{equation}
+onde $I_0$ é a intensidade da luz incidente na superfície da pele, e $D(\lambda)$ é a densidade óptica $D$ para o comprimento de onda $\lambda$. 
+A densidade óptica ($D$), é chamada de absorbância ($A$), somente em casos onde não há espalhamento. 
+A densidade óptica ($D$) pode ser escrita como:
+\begin{equation}
+{D}(\lambda) = \varepsilon(\lambda) \cdot \ell(\lambda) \cdot C(\lambda),
+\label{eq:absorbancia}
+\end{equation}
+onde $\varepsilon(\lambda)$ é o coeficiente de absorção molar (ou coeficiente de extinção molar efetivo), com unidades de L·mol\textsuperscript{−1}·cm\textsuperscript{−1}; $\ell(\lambda)$ representa o caminho óptico (ou distância de absorção), medido em centímetros (cm); e $C(\lambda)$ é a concentração da espécie absorvedora, expressa em mol/L.
+
+
+A densidade óptica efetiva para a luz retroespalhada pode depender de forma não trivial do espalhamento óptico, função da inomogeneidade do índice de refração da pele.
+A inomogeneidade do tecido pode ser modificada quando a pele é pressionada. 
+A contribuição do sangue para o espalhamento de luz, por outro lado, é desprezível porque o volume sanguíneo em tecido é menor que $4\%$ do total \cite{Nossal1981}. 
+Sob compressão, é plausível que o índice de refração da pele fique mais homogêneo, diminuindo não só o espalhamento, mas também o retro espalhamento. 
+Para os nossos propósitos, isso é equivalente a aumentar a densidade óptica
+(Ver estudo OCT e compressão de pele no Apêndice \ref{ap:apendiceB}).
+Porém, quando a compressão é removida, a pele retorna a condição normal em dezenas de milissegundos. 
+
+
+Assumindo que a densidade óptica máxima da pele devido a presença de sangue no tecido é $D^{max}_{\lambda}$, e que esse valor diminui com os capilares esvaziados, podemos escrever que $D^{}_{\lambda}(t)$ aumenta no tempo de acordo com o modelo descrito anteriormente para o volume de sangue preenchido no capilar (Equação \ref{eq:vtraiz}):
+\begin{equation}
+D^{}_{\lambda}(t)= D^{max}_{\lambda}\cdot 
+\left( \sqrt{1 + \dfrac{2t}{t_0}} - 1 \right), t \leq t_0.
+\end{equation}
+
+
+E a intensidade da luz retroespalhada pela pele fica:
+\begin{equation}
+I(\lambda,t) = I_o\cdot \exp\left(-\ln(10)\cdot D^{max}_{\lambda}\cdot ( \sqrt{1 + \dfrac{2t}{t_0}} - 1 \right) , t \leq t_0.
+\label{eq:BL_com_raiz}
+\end{equation}
+
+Aproximando a equação \ref{eq:BL_com_raiz} para \(t<<t_0\) temos:
+\begin{equation}
+I(\lambda,t) = I_o\cdot \exp\left(-\ln(10)\cdot D^{max}_{\lambda}\cdot \dfrac{t}{t_0}\right), t \leq t_0.
+\label{eq:BL_taylor}
+\end{equation}
+
+A dinâmica da intensidade da luz retroespalhada pela pele após a liberação da compressão, com base no modelo capilar descrito anteriormente é ilustrada na Figura \ref{fig:fig2Model}.
+A curva azul representa a solução completa da Equação \ref{eq:BL_com_raiz}, válida para todo o intervalo temporal, enquanto a curva vermelha tracejada mostra a aproximação linear da Equação \ref{eq:BL_taylor}, válida para tempos muito menores que $t_0$. 
+Observa-se que, em tempos iniciais, ambas as expressões produzem resultados semelhantes, ou seja, um decaimento exponencial simples. 
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+	width=13cm,
+	height=8cm,
+	xlabel={Tempo ($t/t_0$)},
+	ylabel={Intensidade retrorefletida pela pele ($I/I_0$)},
+	xmin=0, xmax=3,
+	ymin=0, ymax=1,
+	grid=both,
+	legend style={
+		at={(0.95,0.95)},
+		anchor=north east,
+		%font=\textsize,
+		draw=black,             % Border color
+		fill=white,            % Opaque white background
+		fill opacity=1,        % Fully opaque
+		text opacity=1,        % Fully opaque text
+		rounded corners=2pt,  % Slightly rounded corners
+		cells={anchor=west}
+	},
+	]
+	
+	% Parameters
+	\def\Dmax{1}  % D^max_lambda = 1 (unitary)
+	\def\lnTen{2.302585} % ln(10)
+	
+	% Plot the first equation: sqrt(1 + 2t) - 1
+	\addplot[blue, thick, domain=0:3, samples=100]
+	{exp(-\lnTen*\Dmax*(sqrt(1 + 2*x) - 1)};
+	\addlegendentry{$I_0 \exp(-\ln(10) D^{max}_\lambda \left(\sqrt{1 + 2t/t_0} - 1\right)$}
+	
+	% Plot the second equation: linear t
+	\addplot[red, thick, domain=0:3, samples=100, dashed]
+	{exp(-\lnTen*\Dmax*x)};
+	\addlegendentry{$I_0 \exp(-\ln(10) D^{max}_\lambda (t/t_0))$}
+\end{axis}
+\end{tikzpicture}
+\caption{Predição do decaimento no sinal refletido a partir do modelo de fluxo capilar. Fonte: Autoria Própria.}
+\label{fig:fig2Model}
+\end{figure}
+
+\subsubsection{Estimativa da constante de tempo de CRT}
+
+Partindo da expressão aproximada para a intensidade retroespalhada (Equação~\ref{eq:BL_taylor}), reconhece-se que esta apresenta a forma característica de um decaimento exponencial do tipo $e^{-t/\tau}$, onde $\tau$ representa a constante de tempo associada ao processo de enchimento capilar ($\tau_{CRT}$). 
+Por comparação direta, identifica-se:
+\begin{equation}
+\frac{1}{\tau_{\text{CRT}}} = \ln(10) \cdot D^{\text{max}}_{\lambda} \cdot \frac{1}{t_0}.
+\label{eq:tau_intermediario}
+\end{equation}
+
+Substituindo a expressão de $t_0$ conforme apresentada na Equação~\ref{eq:time}, obtém-se:
+\begin{equation}
+\frac{1}{\tau_{\text{CRT}}} = \ln(10) \cdot D^{\text{max}}_{\lambda} \cdot \frac{r^2 \Delta P}{8 \eta L_0^2}.
+\end{equation}
+
+Ao substituir a densidade óptica máxima $D^{\text{max}}_{\lambda}$ pela sua definição em termos densidade ótica (Equação~\ref{eq:absorbancia}), chega-se a:
+\begin{equation}
+\frac{1}{\tau_{\text{CRT}}} = \ln(10) \cdot \varepsilon(\lambda) \cdot \ell(\lambda) \cdot C(\lambda) \cdot \frac{r^2 \Delta P}{8 \eta L_0^2}.
+\end{equation}
+
+Isolando $\tau_{\text{CRT}}$, obtém-se uma expressão do tempo de enchimento capilar:
+\begin{equation}
+\tau_{\text{CRT}} \sim \frac{8 \eta}{\varepsilon(\lambda) \cdot \ell(\lambda) \cdot C(\lambda) \cdot \Delta P} \left( \frac{L_0}{r} \right)^2 .
+\label{eq:CRT_caracteristico}
+\end{equation}
+
+
+
+A relação funcional expressa na Equação \ref{eq:CRT_caracteristico}, permite identificar os principais fatores fisiológicos e ópticos que modulam o tempo de enchimento capilar ($\tau_{CRT}$). 
+Analisando os termos:
+\begin{itemize}[leftmargin=3.5cm, labelsep=0.5cm, align=left]
+\item[$\eta$:] Coeficiente de viscosidade do sangue, que aumenta com desidratação, por exemplo.                     
+\item[$L_0$:] Comprimento do capilar que se comunica do sistema circulatório até o capilar esvaziado. Esse comprimento pode ser muito sensível ao local da ROI onde o CRT é executado, pois $L_0$ é ao quadrado.
+\item[$\varepsilon(\lambda)$:] Coeficiente de absorção molar, que depende da composição do sangue.                   
+\item[$\ell(\lambda)$:] Caminho médio efetivo de ida e volta da luz que penetra no tecido. 
+Neste modelo simplificado, $l(\lambda)$ deve ser interpretado não como uma profundidade, mas como um valor médio do comprimento total da trajetória dos fótons no tecido, agregando os efeitos dos múltiplos espalhamento dentro do tecido.     
+\item[$C(\lambda)$:] Concentração de cromóforos com absorção em $\lambda$ no sangue. $C(\lambda)$ não inclui cromóforos que independem do esvaziamento capilar tais como a melanina.  
+\item[$r$:] Raio dos vasos capilares. Note que não varia com a quarta potência como na lei de Poiseuille. Porém, varia com o quadrado, indicando que o diâmetro típico dos vasos na ROI contribui fortemente para a determinação do $\tau_{CRT}$.
+\item[$\Delta P$:] Pressão nos capilares, que em condições normais é aproximadamente constante independentemente da pressão arterial.
+\end{itemize}
+
+A relação $\tau_{\text{CRT}} \propto 1/[\varepsilon(\lambda)\ell(\lambda)C(\lambda)]$ implica que medições em diferentes comprimentos de onda podem revelar aspectos distintos da fisiologia vascular. Comprimentos onde $\varepsilon$ é máximo (ex: 540-580 nm para HbO$_2$) potencialmente oferecem maior sensibilidade para a hemoglobina.
+Já \( \tau_{CRT}\) diminui com o inverso do quadrado do raio do capilar, é uma consequência direta da Lei de Poiseuille, que descreve o fluxo na geometria do capilar esvaziado (que determina como o volume afeta o comprimento efetivo de resistência). 
+
+
+No caso de uma regressão exponencial para determinar $\tau_{CRT}$ de dados experimentais, fica evidente a necessidade de fazer a regressão exponencial apenas para tempos menores que \(t_0\). 
+Porque em \(t \approx t_0\) o capilar fica totalmente preenchido e o decaimento exponencial para.
+Isso exige um corte nos dados em torno de \(t_0\) antes de fazer a regressão.
+No capítulo \ref{ch:cap3} vamos descrever com mais detalhes alguns modelos matemáticos para calcular o $\tau_{CRT}$. 
+Dentre os modelos matemáticos utilizados para a quantificação do CRT, alguns, determinam o instante \( t_c\) (tempo de corte) onde para o decaimento exponencial. 
+
+
+Este modelo apresenta algumas limitações decorrentes de suas simplificações. 
+Ele considera capilares de raio constante, com o mesmo diâmetro para os capilares alimentadores e alimentados, e negligencia a compressibilidade capilar, assumindo um retorno imediato do vaso ao raio inicial após a remoção da compressão.
+Além disso, o modelo pressupõe uma pressão capilar (\(\Delta P\)) estritamente constante durante o CRT, o que pode não ser válido em contextos clínicos de disfunção vascular. 
+O processo de reabsorção capilar e a drenagem linfática também são desconsiderados; contudo, o desprezo do fluxo transmural pode ser justificado, pois sua escala de tempo (dezenas de segundos \cite{Carlson2008,Pries2005}) é curta em relação aos tempos característicos do CRT (segundos), nos quais o fluxo axial é dominante.
+
+A modelagem do sistema vascular como um único vaso, fundamentada no escoamento de Poiseuille, constitui uma simplificação útil, mas reducionista. 
+Essa abordagem desconsidera os acoplamentos entre capilares adjacentes, os efeitos de rede (como autorregulação e redistribuição de fluxo), e os processos relevantes na parede capilar, incluindo trocas transmurais e interações sinalizadoras na interface endotelial. 
+Apesar da estrutura tecidual cutânea ser perfundida por uma rede densa de capilares com variações morfológicas e funcionais significativas, o modelo assume que a dinâmica do enchimento de um único capilar é representativa do comportamento médio da Região de Interesse (ROI).
+
+O sinal observado durante a medição do CRT é resultante da luz que penetra no tecido e é retroespalhada após interagir com os cromóforos presentes na pele. 
+A Lei de Beer-Lambert de absorção quantifica como a luz é absorvida no caminho de ida e volta da luz dentro do tecido, a anisotropia do tecido é fundamental para o retroespalhamento da luz.
+Essa anisotropia é definida pelo é o fator de anisotropia \(g\), que designa o valor médio do cosseno do ângulo de espalhamento. 
+Esse fator indica a direção preferencial de propagação após o espalhamento: valores próximos de \(g = 1\) indicam que a luz tende a ser fortemente direcionada para frente, enquanto valores menores indicam maior probabilidade de espalhamento lateral ou retrógrado. 
+No caso específico da pele, o fator de anisotropia para luz visível situa-se tipicamente no intervalo \(0{,}8 < g < 0{,}9\), o que implica que apenas cerca de 10\% a 20\% dos fótons incidentes são efetivamente retroespalhados em direção ao detector~\cite{Tuchin2016}.
+Sem retroespalhamento dentro do tecido não há sinal de CRT (amplitude \( I_{RLX}\) da Figura \ref{figcap2:figACDC}).
+
+
+Em conclusão, esse modelo permitiu avaliar três aspectos importantes para facilitar uma imagem mental do processo de CRT:
+i) Ordem de grandeza do $\tau_{CRT}$
+ii) Relação funcional entre os fatores utilizados no modelo para $\tau_{CRT}$, e
+iii) Fim de um decaimento exponencial ocorrendo em tempos da ordem de $\tau_{CRT}$.
+
+\subsubsection{Modelo óptico e fenomenológico da curva resposta ao CRT}
+\label{cap2:modelACDC}
+
+
+Enquanto o modelo de fluxo de Poiseuille oferece uma base para compreender a escala de tempo (\(\tau_{CRT}\)), ele não aborda diretamente a amplitude do sinal óptico. 
+Para investigar como os cromóforos da pele influenciam a magnitude da variação de intensidade, propomos um modelo fenomenológico.
+O modelo fenomenológico foi desenvolvido com base na curva resposta típica de decaimento do CRT, resultante da resposta à liberação da compressão na pele, (Região 3, Figura \ref{figcap2:figACDC}).
+Este modelo acrescenta duas amplitudes como parâmetros. 
+Uma amplitude representa a intensidade de relaxação, \( I_{RLX}\) do sinal após a liberação da compressão, calculada como a diferença entre o pico máximo do sinal pós-liberação e a amplitude do nível basal \( I_{BSL}\) do sinal. 
+
+No início da Região 3, a hemoglobina na pele é mínima, pois a pele foi comprimida e os vasos esvaziados.
+Nossa hipótese é de que na intensidade máxima, predomina a melanina.  
+Já a intensidade basal \( I_{BSL}\) é a intensidade da luz refletida, com absorção tanto pela melanina quanto pela hemoglobina total.
+Na pratica, a maioria dos fótons que retroespalha não interage com hemoglobina.
+Assim, \(I_{RLX} \ll I_{BSL}\).
+Desta forma, o modelo fenomenológico pode ser escrito como:
+\begin{equation}
+I(t) = I_{BSL} + I_{RLX} \cdot e^{-t/\tau} ,
+\label{eqcap2:feno2}
+\end{equation}
+onde \(\tau\) representa a constante de tempo de enchimento capilar, também denominada \(\tau_{\text{CRT}}\) ou, de forma simplificada, CRT.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{Figures/FigCap3/Figura3.png} 
+\caption {
+Sinal típico observado do teste do CRT do canal verde na região do antebraço.
+A Região 1 mostra a intensidade do sinal do canal verde no início do teste, note que a intensidade do sinal é quase constante uma vez que o participante está em repouso e não se tem nenhuma alteração temporal da cor da pele. 
+A Região 2 mostra uma queda brusca do sinal, devido ao aparato de compressão que permanece na frente da câmera e a Região 3 mostra um pico característico seguido pelo retorno ao nível basal, consequência da liberação de compressão. 
+A amplitude de relaxação \( I_{RLX}\) é calculada do ponto máximo do sinal (instante após a liberação da compressão) até a linha basal \( I_{BSL}\) (calculada pela média dos primeiros 5 segundos do início do teste).
+Fonte: Autoria Própria.}
+\label{figcap2:figACDC}
+\end{figure}
+
+
+Considerando as contribuições da melanina (M) e hemoglobina total (H), as densidades ópticas podem ser escritas como mostram as equações \ref{eqcap3:mel} e \ref{eqcap3:hemo}: 
+\begin{subequations}
+\begin{equation}
+M= \varepsilon_{M\lambda} \cdot C_{M\lambda} \cdot \ell_{M\lambda} \cdot ln(10),
+\label{eqcap3:mel}
+\end{equation}
+\begin{equation}
+H= \varepsilon_{H\lambda} \cdot C_{H\lambda}(t) \cdot \ell_{H\lambda} \cdot ln(10),  
+\label{eqcap3:hemo}\\
+\end{equation}
+\end{subequations}
+onde, $\varepsilon(\lambda)$ é o Coeficiente de absorção molar (extinção) (L·mol\textsuperscript{−1}·cm\textsuperscript{−1}), 
+o $\ell $ é o caminho óptico (cm) de cada um dos cromóforos e 
+$C(\lambda)$ é a concentração de cada um dos cromóforos (mol/L).
+Somente a densidade óptica da Hemoglobina depende do tempo, uma vez que a concentração desse cromóforo varia temporalmente a medida que o fluxo retorna após a compressão aplicada. 
+
+Na interação da luz com a pele, observa-se que a luz retroespalhada pode ser decomposta em duas componentes superficial e volumétricas (como mostrado na Figura~\ref{figcap2:modelimageskin}). 
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\linewidth]{Figures/FigCap2/FiguraEsquemaDispersao.png}
+\caption{Modelo esquemático da interação da luz com o tecido, destacando as camadas da epiderme e derme da pele.
+Fonte: Autoria Própria.}
+\label{figcap2:modelimageskin}
+\end{figure}
+
+
+O termo \(\beta \cdot I_0\) representa a reflexão especular nas camadas mais superficiais da epiderme, enquanto 
+\(\alpha \cdot I_0 e^{-M-H(t)}\), representa luz retroespalhada após interagir com os cromóforos no volume da pele, especialmente melanina (\(M\)) e hemoglobina (\(H(t)\)).
+Assim, podemos escrever:
+\begin{equation}
+I(t) = \alpha \cdot \ I_0 \cdot e^{-M - H(t)} + \beta \cdot I_0.
+\label{eqcap2:feno}
+\end{equation}
+
+Neste modelo óptico, \(\beta\) representa uma fração da luz que sofre espalhamento superficial e não interage com os cromóforos do volume dérmico, enquanto $\alpha >> \beta$ é um fator de escala que engloba a eficiência de coleta da luz que penetrou no tecido.
+M é um valor finito que representa a densidade óptica da melanina e H também é limitado:
+\(0 \leq H(t) \leq H_{max}\), pois a densidade óptica de hemoglobina para de aumentar quando os capilares preenchem.
+Assim, o termo \(e^{-H(t)}\) nunca tende a zero.
+O modelo óptico (Eq. \ref{eqcap2:feno}) pode ser mapeado no modelo fenomenológico Figura \ref{figcap2:crt_curvemodel}.
+
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+	width=12cm,
+	height=8cm,
+	xlabel={Tempo (t)},
+	ylabel={Intensidade $I(t)$},
+	xmin=0, xmax=15,
+	ymin=0, ymax=300,
+	samples=100,
+	domain=0:8,
+	axis lines=left,
+	every axis plot/.append style={thick},
+	legend style={font=\small},
+	ytick=\empty,
+	yticklabels={}
+	]
+	
+	% Curva de decaimento exponencial
+	\addplot[blue, line width=2pt] {50 + 100*exp(-x)};
+	\addlegendentry{$I(t) = I_{BSL} + I_{RLX} \cdot e^{-t/\tau}$}
+	
+	% Linha de base (t -> inf)
+	\addplot[dashed, black] coordinates {(0,50) (14,50)};
+	\node at (axis cs: 3.8,55) [anchor=south west] 
+	{$ \bm{ t \rightarrow \infty}, \quad I_{BSL} = \alpha I_0 e^{-M} e^{-H_{\text{max}}} + \beta I_0$};
+	
+	
+	% Anotação no ponto inicial (t=0)
+	\addplot[dashed, black] coordinates {(0,150) (14,150)};
+	\node at (axis cs: 3.8,150) [anchor=south west] 
+	{$ \bm{ t=0}, \quad I_{BSL} + I_{RLX} = \alpha I_0 e^{-M} + \beta I_0$};
+	
+\end{axis}
+\end{tikzpicture}
+\caption{
+Modelo fenomenológico da curva de CRT. Exemplo ilustrativo.
+A curva azul mostra o decaimento exponencial característico.
+A diferença entre o pico da curva azul \((t=0)\) e a assíntota (\(I_{BSL}\)) é \(I_{RLX}\).
+Fonte: Autoria Própria.}
+\label{figcap2:crt_curvemodel}
+\end{figure}
+
+
+
+No ponto de máxima intensidade do sinal ($t = 0$), que ocorre imediatamente após a retirada da compressão na pele, a Equação \ref{eqcap2:feno} pode ser reescrita como:
+\( I(t=0) = \alpha \cdot I_0 \cdot e^{-M} \).
+Para obter $M$ e $H$ a partir do modelo fenomenológico, é possível construir um sistema de equações considerando os casos limites temporais do sinal ($t=0$ e $t \rightarrow \infty$). 
+Para a detecção com polarização co-circular ou com ângulo não especular, podemos desprezar o termo de reflexão superficial $\beta$ e temos, para t=0:
+\begin{equation}
+I_{RLX} + I_{BSL} = I_0 \cdot \exp(-M),
+\label{eqcap3:1}
+\end{equation}
+onde \(I_{RLX} + I_{BSL}\) é a amplitude da intensidade do canal verde no pico máximo (t=0) e \(I_{BSL}\) é a intensidade basal da pele, $I_0 \leq 255 $ é um valor que depende da irradiância da luz na pele produzida pelo iluminador, da distância câmera-antebraço; e a resposta da câmera.
+Assim, a contribuição da melanina, pode ser escrita como:
+\begin{equation}
+M = -\ln \left( \frac{I_{RLX} + I_{BSL}}{I_0} \right).
+\label{eq:ACmelanin}
+\end{equation}
+
+Considerando a fase sem compressão (região 1 ou final da região 2), a intensidade basal refletida ($I_{BSL}$) incorpora a absorção tanto da melanina (M) quanto da hemoglobina total (H), podendo ser expressa como:
+\begin{equation}
+I_{BSL} = I_0 \cdot \exp(-M - H).
+\label{eq:DC}
+\end{equation}
+
+Reorganizando a equação:
+\begin{equation}
+-M - H = \ln \left( \frac{I_{BSL}}{I_0} \right).
+\label{eq:melheb}
+\end{equation}
+
+Substituindo a equação \eqref{eq:ACmelanin} na equação \eqref{eq:melheb} e rearranjando os termos, obtemos a contribuição isolada da hemoglobina total:
+\begin{equation}
+H =  \ln \left( 1+ \frac{I_{RLX}}{I_{BSL}} \right).
+\label{eq:AChemo}
+\end{equation}
+
+Caso o modelo seja adequado, espera-se que a componente \(M\) (Equação~\ref{eq:ACmelanin}), associada à contribuição óptica da melanina, apresente crescimento monótono em função do fototipo cutâneo.
+Por outro lado, a componente \(H\) (Equação~\ref{eq:AChemo}), relacionada à hemoglobina superficial, deve permanecer aproximadamente constante entre os participantes. Tal comportamento é esperado, uma vez que a densidade superficial de hemoglobina em indivíduos saudáveis apresenta baixa variabilidade fisiológica ~\cite{Chen2017,thum1997non}.
+
+Para a determinação de \(M\), a intensidade \(I_0\) deve ser padronizada no mesmo \textit{setup}. 
+ou a padronização pode ser realizada utilizando a intensidade média de uma ROI da imagem de uma superfície branca, como, por exemplo, uma folha de papel branco, posicionada na mesma posição que será a ROI.
+Caso as condições de iluminação permaneçam constantes, como no experimento controlado do CRT apresentado na Figura~\ref{fig:fig1} (capítulo \ref{ch:cap3}), o valor de \(I_0\) pode ser arbitrário (utilizamos \(I_0=255\) pois as imagens foram adquiridas em 8 bits), permitindo a comparação dos valores relativos de melanina (\(M\)) entre diferentes participantes.
+Os resultados dessa análise serão mostrados no capítulo \ref{ch:cap3} na Seção \ref{cap3:sec333}.
+
+
+
+
+
+

@@ -1,0 +1,927 @@
+\chapter{Apêndice}
+
+\section{Medição Quantitativa do CRT no Pé}
+\label{ap:apendiceA}
+Este apêndice abrodará um método e um dispositivo desenvolvido para a aquisição de imagens do pé, visando o cálculo do CRT.
+Este trabalho foi realizado em colaboração com o aluno de Iniciação Científica Eduardo Lopes Dias, do grupo de pesquisa.
+Reconhecendo o potencial do dispositivo, submetemos a proposta à Agência USP de Inovação.
+ Ao longo de aproximadamente dois anos, trabalhamos ativamente no aprimoramento do projeto, realizando reuniões periódicas com a equipe da Agência USP de Inovação, revisando a literatura relevante e consolidando hipóteses para aprimorar o conceito original. 
+Até a data de submissão desta tese (Maio de 2025), a patente ainda não foi concedida, mas a divulgação da criação foi autorizada pelo Instituto Nacional da Propriedade Industrial (INPI) (ID: CC-PI-2023-0012, Título: \textit{Sistema e método para avaliar perfusão sanguínea periférica}). 
+
+
+\subsection{Introdução}
+A aquisição do CRT por vídeo possui vantagens, pois possibilita a quantificação do CRT de forma remota, auxiliando no diagnóstico de pacientes que apresentam limitação de mobilidade. 
+O uso de câmeras na avaliação da perfusão está em crescente avanço comercial e é patenteável.
+A avaliação da perfusão periférica tem sido apontada como um fator relevante na determinação do prognóstico de doenças crônicas como a Diabetes Mellitus (DM). 
+A DM é uma afecção crônica caracterizada por um conjunto de distúrbios metabólicos associados à hiperglicemia \cite{Minelli}. 
+As principais complicações da doença são classificadas em dois grupos: microvasculares e macrovasculares. Dentro das alterações microvasculares, destaca-se a neuropatia periférica \cite{Cameron1993,Kruse2006}. A neuropatia diabética contribui para o desenvolvimento de úlceras, o que pode levar a possíveis amputações, sendo o principal mecanismo para o aparecimento do chamado "pé diabético" \cite{Silva2021}.
+
+O pé diabético é uma complicação que prejudica a cicatrização em casos de feridas e desencadeia o aparecimento de úlceras, infecções e destruição de tecidos nos membros inferiores \cite{Duarte2011}. 
+Kruse et al. \cite{Kruse2006} sugeriram quantificar o CRT na avaliação vascular do pé diabético para avaliar a degradação tecidual. 
+Entretanto, outro estudo \cite{Klupp2007} questiona o uso do CRT em membros inferiores, contundo nesse estudo, os autores utilizaram a observação visual para quantificar o tempo de recuperação da cor, em que a subjetividade do observador interfere nos resultados. 
+
+As características anatômicas e fisiológicas do pé apresentam desafios específicos que ainda não foram adequadamente abordados pelos métodos existentes conhecidos, a maior espessura do tecido adiposo e a variabilidade na densidade capilar, exigindo técnicas de medição adaptadas à estrutura do pé, especialmente considerando a importância clínica da detecção precoce de anormalidades na perfusão periférica em pacientes diabéticos \cite{Kruse2006}. Dessa forma, ainda existe uma lacuna na literatura e uma necessidade comercial para o desenvolvimento de métricas robustas e reprodutíveis de CRT em pacientes com pé diabético.
+
+Este estudo descreve o desenvolvimento e validação de um sistema óptico para medição automatizada do CRT na planta do pé. 
+O sistema integra uma plataforma de medição transparente com iluminação LED, câmera como sensor, e processamento dos sinais para capturar o processo dinâmico de reperfusão após compressão controlada. 
+A plataforma transparente permite integrar a medição de CRT no uso de uma balança pessoal de pesagem com base transparente. 
+A utilização de componentes de baixo custo e amplamente acessíveis reforça o potencial de adoção deste sistema tanto em ambientes clínicos quanto em contextos de atenção domiciliar.
+
+
+\subsection{Metodologia}
+Nossa metodologia fundamenta-se em estudos anteriores que demonstraram o potencial das tecnologias automatizadas do CRT para melhorar a precisão diagnóstica 
+\cite{Sunderland2017, MasayoshiShinozaki2022}.
+ O desafio do desenvolvimento do nosso método envolve medir o CRT de um indivíduo que utiliza uma balança para se pesar. Nesse momento, ocorre a compressão do tecido da sola do pé, o que causa o esvaziamento dos capilares. Ao sair da balança, há a reperfusão dos capilares, o que permite a observação do CRT. A Figura~\ref{figap1:fig1} mostra o aparato em funcionamento.
+
+O sistema desenvolvido possui como elemento central uma plataforma de medição transparente, implementada como uma balança digital com base constituída de material transparente (vidro). 
+Esta plataforma apresenta marcações pré-definidas que garantem o alinhamento preciso das regiões alvo do pé, especificamente no hálux, primeiro metatarso, e calcanhar com o conjunto de câmeras. 
+Tal arranjo (Figura~\ref{figap1:fig2}) permite registrar com precisão a compressão e descompressão da sola do pé.
+
+\begin{figure}[H]
+	\centering
+ \includegraphics[width=0.9\textwidth]{Figures/FigApendice1/Figura1.png}
+\caption{Esquema do suporte desenvolvido. a) Componentes: 
+(1) Superfície transparente ou translúcida, como uma balança digital de vidro; 
+(2) Apoio estrutural, também podendo abrigar os demais componentes; 
+(3) Sensor de luz visível e/ou infravermelho (310–1400 nm); 
+(4) Fonte de luz visível e/ou infravermelho; 
+(5) Unidade de controle e processamento com memória e \textit{software} para o cálculo do CRT; (6) Meio de transmissão de sinais entre os sensores e a unidade de controle; 
+(7) Interface de usuário;
+(8) Meio de exibição dos resultados, como tela LCD. 
+b) Exemplo de uso com o posicionamento do pé.
+ Fonte: Eduardo Lopes Dias. }
+\label{figap1:fig1}
+\end{figure}
+
+A plataforma foi construída com anteparos nas laterais e topo para minimizar a entrada de luz ambiente externa ao aparato. Uma câmera digital de vídeo RGB (Logitech Modelo C525) foi posicionada na parte inferior da plataforma de vidro, registrando variações temporais na refletância da pele. 
+Filtros de polarização circular foram incorporados ao arranjo óptico para reduzir reflexos e melhorar a qualidade do sinal (Figura~\ref{figap1:fig2}).
+
+Para a prova de conceito, as medições foram realizadas em um único voluntário adulto saudável, sem histórico de diabetes ou doenças vasculares periféricas.
+A iluminação da região de interesse no pé é fornecida por uma fonte luminosa baseada em LEDs (\textit{ring light}), controlada para emitir luz vermelha, verde e azul.
+O arranjo da iluminação proporciona uma iluminação espacialmente uniforme em toda a região estudada.  
+O sistema de iluminação está integrado à plataforma de medição e ao conjunto de sensores (Figuras~\ref{figap1:fig1} e~\ref{figap1:fig2}).
+
+\begin{figure}[H]
+\centering
+ \includegraphics[width=0.75\textwidth]{Figures/FigApendice1/Figura2.png}
+\caption{Balança digital com vidro transparente e posicionamento do pé para medição de CRT. 
+	a) Configuração geral do sistema, incluindo a plataforma de medição transparente e a câmera integrada.
+	b) Posicionamento do pé em relação à câmera para garantir medições confiáveis de CRT no protótipo (para fins de demonstração, somente um dos pés está na balança).
+ Fonte: Eduardo Lopes Dias.}
+\label{figap1:fig2}
+\end{figure}
+
+
+A aquisição e o processamento dos dados são realizados por uma unidade de controle dedicada, equipada com memória suficiente e \textit{software} especialmente escritos para:
+\begin{itemize}
+    \item i) Determinar a região de interesse (ROI);
+    \item ii) Identificar o intervalo temporal do vídeo correspondente à remoção do pé da plataforma;
+    \item iii) Calcular o tempo de enchimento capilar (CRT).
+\end{itemize}
+
+O processamento envolve o ajuste da curva de decaimento temporal da intensidade da luz refletida. Para isso, utilizamos o modelo matemático \textit{pCRT} para quantificar o CRT (como apresentado na Seção \ref{sec:moldCRT}). 
+Foram avaliados os valores de CRT para três regiões do pé, como mostrado na Figura~\ref{figap1:fig3},  além de duas posições distintas do voluntário: sentado e em pé.
+
+\begin{figure}[H]
+\centering
+ \includegraphics[width=0.9\textwidth]{Figures/FigApendice1/Figura3.png}
+\caption{Imagens das três regiões investigadas: hálux (1), primeiro metatarso (2) e calcanhar (3).
+ Fonte: Eduardo Lopes Dias.}
+\label{figap1:fig3}
+\end{figure}
+
+O usuário posiciona um dos pés sobre a plataforma transparente da balança, alinhando-o com as marcações correspondentes à região de interesse: hálux, primeiro metatarso, calcanhar (Figura~\ref{figap1:fig3}).
+ Uma vez corretamente posicionado, a fonte de luz LED é ativada para fornecer iluminação uniforme à ROI.
+Em seguida, o participante aplica pressão na ROI por um período pré-determinado de, no mínimo, cinco segundos, o que induz um efeito de branqueamento da pele. 
+As aquisições dos vídeos se iniciam no momento em que o usuário posiciona o pé na plataforma transparente. 
+
+A unidade de controle processa o vídeo gravado, calculando a média das intensidades dos pixels dentro da ROI e ajustando a curva de decaimento resultante com base no modelo \textit{pCRT} (descrito na Seção \ref{sec:moldCRT} )
+A aceitabilidade do valor obtido para o CRT é determinada conforme os critérios do método \textit{pCRT}: se a incerteza relativa da regressão exponencial ultrapassar o limite de 20\%, o sistema solicita ao usuário a repetição da medição.
+
+\subsection{Resultados e Discussão}
+
+Inicialmente, foi desenvolvido um protótipo de prova de conceito utilizando uma Webcam (modelo \textit{Logitech} C525) como sensor óptico e uma balança digital com base em vidro temperado como plataforma de medição.
+Foram realizadas medições do CRT em três regiões do pé: hálux, primeiro metatarso e calcanhar, com o participante em duas posições distintas: sentado e em pé.
+A Figura~\ref{figap1:fig4} apresenta um gráfico de barras com os valores médios de CRT obtidos a partir de quatro medições por região. Os dados correspondentes estão sumarizados na Tabela~\ref{tabap1:tabela1}. Os resultados indicam que os valores de CRT nas diferentes posições permaneceram dentro das margens de incerteza da medição.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Figures/FigApendice1/Figura4.png}
+    \caption{Distribuição dos valores de CRT para as regiões do hálux, primeiro metatarso e calcanhar, com o participante nas posições a) sentado e em b) pé.
+     Fonte: Autoria Própria.}
+    \label{figap1:fig4}
+\end{figure}
+
+Adicionalmente, foi observado que a aplicação de pressões maiores resultou em maior amplitude na intensidade do canal verde, especialmente na região do primeiro metatarso, conforme mostrado na Figura~\ref{figap1:fig4}.
+No entanto, não foi possível identificar um padrão consistente de aumento ou diminuição nos valores de CRT com a mudança na intensidade da compressão (compressão moderada na posição sentada versus compressão elevada na posição em pé).
+A Tabela ~\ref{tabap1:tabela1} apresenta os valores médios e desvio padrão do CRT adquiridos das três regiões do pé com os valores da média, incerteza absoluta e relativa para cada região nas duas posições, sentado e em pé. 
+
+
+Os valores de CRT nas posições sentado e em pé, para cada região analisada, encontram-se dentro das incertezas associadas às respectivas medições. O teste nessas duas posições foi concebido para simular diferentes intensidades de pressão aplicadas na ROI, o que foi confirmado pelas leituras de peso na balança. No entanto, com base nas incertezas apresentadas, não é possível afirmar com significância estatística a influência da postura do participante sobre os valores de CRT, pois há dados de um único participante.
+
+Os resultados apresentados na Tabela~\ref{tabap1:tabela1} evidenciam os valores médios de CRT entre as diferentes regiões analisadas.
+Embora as diferenças observadas entre esses valores médios sejam inferiores às respectivas incertezas, a manutenção da mesma ordem entre as regiões, com o calcanhar apresentando os menores tempos, seguido pelo primeiro metatarso e, por fim, o hálux com os maiores tempos, sugere uma tendência fisiológica consistente.
+Essa constatação reforça a importância de otimizar tanto o aparato experimental quanto a técnica de medição, com o intuito de reduzir as incertezas associadas e aumentar a sensibilidade para detectar variações reais no CRT.
+
+\begin{table}[H]
+\centering
+\caption{Valores $médios \pm DP$ do CRT, de três leituras obtidos em cada região do pé (Figura~\ref{figap1:fig3}) de um participante, nas posições sentado e em pé.}
+\label{tabap1:tabela1}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Região do pé} & \textbf{Sentado} & \textbf{Em pé} \\
+\midrule
+Hálux (Região 1)   & $0{,}56 \pm 0{,}19$ s & $0{,}61 \pm 0{,}28$ s \\
+Primeiro metatarso (Região 2)     & $0{,}40 \pm 0{,}08$ s & $0{,}29 \pm 0{,}13$ s \\
+Calcanhar (Região 3) & $0{,}20 \pm 0{,}06$ s & $0{,}14 \pm 0{,}04$ s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As diferenças nos valores de CRT entre as regiões analisadas refletem características fisiológicas distintas, como densidade capilar e composição tecidual. 
+Por exemplo, o menor valor de CRT observado no calcanhar pode estar relacionado a uma maior densidade capilar local em comparação às regiões do primeiro metatarso e do hálux.
+
+
+Os resultados experimentais indicam que o sistema proposto permite quantificar de forma reprodutível o CRT na região plantar. 
+Os valores obtidos são compatíveis com os relatados na literatura para outras regiões, como a ponta do dedo indicador (entre $0{,}5$ e $1{,}0$ segundos) \cite{Shinozaki2021},
+ enquanto que em estudos realizados na região da planta do pé, \cite{Ballaji2021,Klupp2007,Liu2020}, de acordo com Ballaji et al., a região do primeiro metatarso apresentou valores de CRT variando de $0{,}8$ a $2{,}0$ segundos.
+
+Em comparação a sistemas disponíveis que se concentram exclusivamente em medições realizadas na ponta do dedo, o método aqui descrito foi especialmente adaptado para a região plantar, considerando sua maior espessura de tecido adiposo e a variação na distribuição capilar. 
+Essa adaptação abre a possibilidade de, em trabalhos futuros, aplicar o sistema em pacientes mesmo na presença de edemas ou úlceras na planta do pé. 
+Os resultados obtidos para a intensidade do canal verde estão em concordância com estudos prévios \cite{Bachour2023}, os quais ressaltam a relevância da análise espectral na avaliação da perfusão tecidual.
+
+
+\subsection{Conclusões Parciais}
+O sistema proposto permite a auto avaliação e seu uso em telemedicina do CRT na sola do pé. 
+Tal possibilidade é particularmente relevante para o manejo de condições crônicas como diabetes, onde a detecção precoce de disfunções microvasculares pode reduzir substancialmente o risco de complicações graves como úlceras no pé diabético.
+A acessibilidade e baixo custo dos componentes utilizados, como a câmera digital, LEDs, microprocessadores embarcados e balança, tornam a tecnologia viável para uso tanto em ambientes clínicos quanto domiciliares, particularmente para pacientes diabéticos, onde a detecção precoce de complicações microvasculares pode melhorar significativamente os desfechos clínicos. 
+A existência de patentes na área indica o potencial de ampla aplicabilidade de técnicas similares.
+Para estudos futuros, deve-se realizar mais testes com maior número de participantes em particular com diferentes condições da sola do pé, como por exemplo pacientes com pé diabético, para estudar as variabilidades interindividuais do CRT no pé. Outro aspecto importante, é necessária a otimização dos algoritmos de processamento de sinais para evitar erros na aquisição das imagens, e também para aumentar a reprodutibilidade das medições de CRT. 
+Em princípio, seria possível implementar o processo de medição de CRT no pé usando balança de plataforma transparente e apenas um smartphone posicionado abaixo da balança. 
+De forma geral, o sistema proposto oferece uma contribuição importante para a prática biomédica, facilitando o diagnóstico precoce e a gestão de distúrbios circulatórios nos pés.
+
+
+
+
+\chapter{Estudo dos Efeitos da Compressão na pele}
+\label{ap:apendiceB}
+
+Este apêndice apresenta um estudo previamente publicado por nosso grupo \cite{deSouzaBachour2023}, no qual investigamos os efeitos da compressão nas medidas do coeficiente de atenuação óptica. 
+Para isso, utilizamos imagens obtidas por Tomografia de Coerência Óptica (OCT, do inglês \textit{Optical Coherence Tomography}) para estimar o coeficiente de atenuação na derme do antebraço.
+Além disso, são apresentados os resultados e a discussão das alterações espectrais observadas com o uso de um espectrômetro durante o processo de compressão no antebraço.
+
+\section{Introdução}
+
+A compressão da superfície da pele modifica as propriedades ópticas do tecido, alterando a absorção de luz pela pele~ \cite{gong2020, kholodnykh2003, kirillin2010, su2016}. 
+Esse fenômeno decorre da redistribuição espacial das posições relativas dos cromóforos da pele e da modificação dos líquidos intersticiais os quais contribuem para a absorção, o espalhamento e o acoplamento dos índices de refração. 
+Portanto, a taxa com que a pele retorna à sua condição original após a liberação da compressão não depende apenas da redistribuição sanguínea.
+Os coeficientes de absorção e de espalhamento da pele são função da interação da luz com os diversos cromóforos do tecido, tais como a melanina e a hemoglobina, bem como componentes da pele translúcidos no espectro visível e infravermelho próximo, como o colágeno e a água. 
+Algumas dessas componentes são constantes e independentes da compressão, por exemplo, a melanina, enquanto outras, como a hemoglobina e a água dependem da intensidade de compressão. 
+A perda efetiva de luz à medida que penetra na pele está diretamente relacionada ao coeficiente de atenuação óptica ($\mu_t$), que descreve a taxa com que a luz é absorvida e espalhada ao atravessar um meio biológico~\cite{Tuchin2022,Liu2017}.  
+Em tecidos biológicos, o coeficiente $\mu_t$ é dado pela soma dos coeficientes de absorção ($\mu_a$) e de espalhamento ($\mu_s$). A compressão diminui a absorção e também o espalhamento óptico \cite{Hohmann2021}.
+
+
+
+Diversos estudos relatam que a compressão mecânica da pele pode melhorar a penetração da luz e aumentar o contraste das imagens adquiridas por técnicas ópticas. Kirillin et al.~\cite{kirillin2010}, por exemplo, observaram um aumento expressivo no contraste óptico na região da junção dermoepidérmica em tecidos comprimidos. 
+Adicionalmente, Gurjarpadhye et al.~\cite{rylander2011} relataram um incremento de 1,5~dB na penetração da luz a uma profundidade de 1~mm no tecido, como resultado de uma compressão que reduziu a espessura cutânea em aproximadamente $58{,}5\%$.
+Esse aumento na penetração óptica é atribuído a modificações estruturais promovidas pela compressão, que alteram a espessura relativa das camadas da pele e a fração volumétrica de constituintes como água, proteínas e lipídios.
+
+Neste estudo, investigamos as alterações no coeficiente de atenuação óptico da derme do antebraço sob baixas compressões (< 8 kPa), utilizando imagens de OCT com comprimento de onda central de 1300 nm. 
+As imagens obtidas foram processadas com base em um modelo de espalhamento único proposto por Gong, Peijun, et al. \cite{gong2013, gong2020}, aplicando regressão sobre o perfil de profundidade da derme para estimar o coeficiente de atenuação óptica da região superficial, com profundidade de 0,12 mm.
+
+
+\section{Metodologia}
+\subsection{Aquisição das imagens }
+ 
+Foram adquiridas imagens de OCT (Modelo OCS1300SS, Thorlabs Inc., New York, EUA) do antebraço de três participantes com fototipo III-IV.
+O sistema de OCT apresenta um comprimento de onda central de 1300~nm, com largura de banda de 100~nm e taxa de varredura axial de 16~kHz e resoluções axial e lateral de 12~µm e 25~µm, respectivamente. 
+As imagens obtidas possuem dimensão de \(800 \times 512\) pixels e foram capturadas a uma taxa de 10 quadros por segundo.
+A Figura~\ref{figcap6:figura2} mostra as etapas do processamento. 
+Para a aplicação controlada das compressões, foi desenvolvido um suporte fabricado por impressão 3D, no qual uma lâmina de microscopia de vidro foi fixada na parte inferior (dimensões de 75~mm × 25~mm × 1~mm)  permitindo o contato direto com a pele dos voluntários (Figura~\ref{figcap6:figura2}.a). 
+As compressões foram realizadas por meio da aplicação de pesos metálicos variando de 24~g a 1489~g, posicionados simetricamente em ambos os lados do antebraço. 
+
+Para estimar a pressão exercida sobre a pele, foi medida a área de contato entre a lâmina de vidro e a superfície cutânea para cada peso aplicado. 
+Para essa medição, a superfície inferior da lâmina foi previamente recoberta com uma fina camada de pasta de dente branca comercial. 
+Após o contato com a pele, a área impressa na pasta permitiu estimar a região efetivamente comprimida. 
+Essa etapa foi realizada após a aquisição das imagens de OCT, a fim de evitar vieses nas medidas causados por possíveis reações fisiológicas da pele à pasta de dente.
+
+Para cada condição de compressão, foram adquiridos 60 \textit{B-scans} (Figura~\ref{figcap6:figura2}.b), os quais foram processados individualmente. 
+O processamento das imagens foi realizado utilizando um código desenvolvido em \textsc{MATLAB} (versão 2015a, MathWorks, Natick, MA, EUA). 
+O código-fonte utilizado está disponível em: \url{https://github.com/Photobiomedical-Instrumentation-Group/AttCoefOCT}.
+
+
+Para cada \textit{B-scan} foi aquirido a região central com tamanho de 120 x 512 pixels, chamada de \textit{B-scan ROI} (Figura~\ref{figcap6:figura2}.c).
+Assim, foi calculado a média dos pixels laterias do \textit{B-scan ROI} de forma que para cada \textit{B-scan ROI} foi criado um perfil \textit{A-scan}, a Figura~\ref{figcap6:figura2}.d mostra a matriz de intensidade dos 60 perfis gerados. 
+Dessa forma, os 60 \textit{A-scans} foram combinados em uma nova matriz representando perfil em profundidade (z) versus tempo, onde a dimensão temporal corresponde aos 60 \textit{A-scans ROI}.
+
+Para realizar o realinhamento de todos os \textit{A-scans ROI}, aplicamos um filtro de borda 2D de Canny, de modo que apenas a região da epiderme permanecesse em evidência (Figura~\ref{figcap6:figura2}.e). 
+Esse procedimento foi realizado para corrigir as possíveis não uniformidades da superfície da pele, com ou sem compressão.
+O filtro de Canny detecta o nível máximo de intensidade em tons de cinza de cada perfil de profundidade correspondente à camada córnea estratificada (Figura~\ref{figcap6:figura2}.f), e realinha os \textit{scans}. 
+A elevada descontinuidade do índice de refração entre o ar e a pele, ou entre o vidro e a pele, permite que o algoritmo de detecção de bordas identifique com facilidade o pico de intensidade referente à camada córnea.
+Como o filtro de Canny pode introduzir distorções nas bordas da imagem, os dois primeiros e os dois últimos \textit{A-scans} foram removidos antes de prosseguir com o processamento, totalizando assim 56 \textit{scans}.
+
+Após o realinhamento, todos os \textit{A-scans} foram deslocados para o topo da imagem (Figura~\ref{figcap6:figura2}.g). 
+A altura da imagem foi mantida em 512 pixels no eixo z, e foram atribuídos valores zero aos pixels onde não havia informação de intensidade devido ao deslocamento.
+Assim, foram gerados gráficos temporais com a média dos 56 \textit{A-scans ROI} (Figura~\ref{figcap6:figura2}.g).
+As unidades de pixel foram então convertidas para milímetros, utilizando as especificações técnicas do equipamento OCT onde 3~mm equivale a 512 pixels (\(5,86 ~\mu m/pixel \)) na direção da profundidade \((z)\), que aumenta com a penetração na pele.
+Na Figura~\ref{figcap6:figura2}.g, foi utilizada a taxa de conversão do tamanho de pixel para comprimento físico, e a profundidade (z) foi corrigida utilizando um índice de refração da derme de 1,41 \cite{Tearney1995}.
+
+
+O perfil de intensidade do antebraço (Figura~\ref{figcap6:figura2}.g) apresenta dois picos distintos, resultantes das duas bandas de alta reflexão. 
+O primeiro pico é atribuído à superfície da pele, sendo definido como a profundidade na qual a intensidade do primeiro pico atinge metade do seu valor máximo. 
+O segundo pico, por sua vez, é causado pela reflexão proveniente das fibras dérmicas \cite{Hendriks2004, Hori2006, su2016, Welzel1997}.
+Para a análise, foi selecionada a região até 0,12 mm de profundidade a partir do valor máximo do segundo pico, correspondente à camada dérmica papilar. 
+Essa região foi escolhida por apresentar uma característica linear no perfil de intensidade e permitir o ajuste a um modelo teórico, possibilitando a regressão dos dados e o cálculo do coeficiente de atenuação (em mm\textsuperscript{-1}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{Figures/FigCap6/Figura2.png}
+\caption{Metodologia de aquisição e processamento das imagens de OCT do antebraço.
+ a) Posicionamento do participante com a placa 3D apoiada no antebraço; 
+ b) Imagens representativas de \textit{B-scans}, foram adquiridos um total de 60 \textit{B-scans} para cada condição de compressão; 
+ c) Imagem do \textit{B-scans ROI} com ROI central com tamanho de 120 x 512 pixel. 
+ d) Matriz de \textit{A-scans} . 
+ Note-se que os picos de intensidade estão inicialmente desalinhados; 
+ e) Filtro de detecção de bordas Canny com limiar binário igual a 0,9. A linha branca indica os pixels de intensidade máxima; 
+ f) Matriz de imagem após o realinhamento. 
+ Os dois primeiros e dois últimos \textit{scans} foram excluídos devido ao artefato causado pelo filtro de borda Canny;
+ g) Perfil de intensidade média a partir das \textit{B-scans ROI}. 
+Os números mostram cada uma das regiões: epiderme (1), junção epiderme-derme (2) e a derme (3).
+ O coeficiente de atenuação (\( \mu_t\)) foi adquirido a partir do ajuste linear na região 3 a partir do segundo pico até a profundidade de 0,12 mm.
+ Fonte: Autoria Própria.
+ }
+\label{figcap6:figura2}
+\end{figure}
+
+
+De acordo com a Lei de Beer–Lambert, a atenuação de um sinal na imagem de OCT está sob a influência da absorção e espalhamento da luz ao percorrer a pele \cite{He2012,Taghavikhalilbad2017,Adabi2017,Ghosh2021}. 
+Na imagem de OCT, o efeito da atenuação na intensidade é linear (devido à função logarítmica utilizada no algoritmo de reconstrução da imagem de OCT) \cite{Ghosh2021,Drexler2011}. 
+A intensidade da luz retroespalhada que atinge o detector do OCT decai exponencialmente com a profundidade, adotamos o modelo de espalhamento único (Equação~\ref{eqcap6:eq1}) devido à sua simplicidade e robustez na descrição do sinal OCT em baixas profundidades ópticas \cite{gong2013, gong2020}. Assim:
+\begin{equation}
+I(z) = I_0 \cdot \left \exp( -2\mu_t \cdot z) \right, 
+	\label{eqcap6:eq1}
+\end{equation}
+onde \(I_0\) é a intensidade incidente, \(I(z)\) é a intensidade da luz retroespalhada na profundidade \(z\) e \(\mu_t\) é o coeficiente de atenuação. 
+O fator 2 é uma consequência da atenuação de ida e volta do transporte de luz.
+Podemos reescrever a Equação \ref{eqcap6:eq1} como uma função da refletividade de potência $R_s$, assumida como valor real \cite{Tuchin2005,Adriano2013}:
+\begin{equation}
+R_s = \exp(-2\mu_t \cdot z) .
+\label{eqcap6:eq2}
+\end{equation}
+
+Os dados de OCT podem ser exibidos em tempo real como dados brutos, por FFT (transformada rápida de Fourier) ou como imagem 2D. 
+Assim, a transformada de Fourier é apropriada para determinar componentes de frequência, cada uma representando a luz refletida de uma certa profundidade na amostra \cite{Adriano2013}. 
+Dessa forma, podemos reescrever $R_s$ como:
+\begin{equation}
+\text{FFT} \sim \sqrt{R_s}.
+\label{eqcap6:eq3}
+\end{equation}
+
+Substituindo a Eq.\ref{eqcap6:eq3} na Eq.\ref{eqcap6:eq2}, temos:
+\begin{equation}
+\frac{\text{FFT}^2}{\text{FFT}_0^2} = \exp(-2\mu_t \cdot z) \Rightarrow \frac{\text{FFT}}{\text{FFT}_0} = \exp(-\mu_t \cdot z).
+\label{eqcap6:eq4}
+\end{equation}
+
+Como a FFT é proporcional à amplitude do campo elétrico (e a intensidade é dada por $R_s$). A intensidade do sinal de OCT em dB será:
+\begin{equation}
+I_{\text{dB}} = 10 \log_{10} \left( \frac{P}{P_0} \right) = 10 \log_{10} \left( \frac{E^2}{E_0^2} \right) = 20 \log_{10} \left( \frac{E}{E_0} \right) = 20 \log_{10} \left( \frac{\text{FFT}}{\text{FFT}_0} \right).
+\label{eqcap6:eq5}
+\end{equation}
+
+Conforme indicado pela \textit{Thorlabs}, substituindo a equação \eqref{eqcap6:eq4} na \eqref{eqcap6:eq5} de forma que:
+\begin{equation}
+\frac{I_{\text{dB}}}{20} = -a \cdot \mu_t \cdot z \log_{10}(e).
+\label{eqcap6:eq6}
+\end{equation}
+
+Considerando $a = 1$, a intensidade do sinal em decibéis (dB), será: 
+\begin{equation}
+I_{dB} = -20 \cdot \log_{10}(e) \cdot \mu_t \cdot z'.
+\label{eqcap6:eq7}
+\end{equation}
+
+A profundidade \((z)\) é corrigida pelo índice de refração da derme (\(n=1,41 \) \cite{Tearney1995}), resultando em \(z'= z/1,41 \).
+Foi ajustado a função linear $f = Az' + b$ ao trecho da curva \textit{A-scan} correspondente à região da derme (ver Região 3 destacada na Figura \ref{figcap6:figura2}.h).
+O coeficiente angular $A$ está relacionado ao coeficiente de atenuação \(\mu_t\) por:
+\begin{equation}
+A = -20 \cdot  \log_{10}(e)\cdot \mu_t.
+\label{eqcap6:eq8}
+\end{equation}
+
+Para estimar $ A $, foi escrito um algoritmo de ajuste por mínimos quadrados aplicado a cada \textit{A-scan}, conforme descrito por Hori et al. \cite{Hori2006}.
+
+As imagens do OCT são apresentadas em escala de cinza (0 a 255). 
+Esta escala representa a intensidade da luz retroespalhada, sendo 0 o valor com menor intensidade (mais escura) e 255  maior intensidade.
+Assim, o sinal OCT é apresentado como intensidade de pixel e não como \(I_{\text{dB}}\). 
+A faixa dinâmica do OCT (50 dB) é apresentada como uma faixa dinâmica de 8 bits (256 níveis). 
+Assim, a intensidade de um pixel correspondente a uma intensidade zero representa o ruído de fundo do OCT, que está 50 dB abaixo do sinal representado por um pixel com intensidade de 255. 
+Dessa forma, realizamos uma transformação de escala corrigindo o coeficiente angular do ajuste da curva do sinal de intensidade do pixel cinza por profundidade da região da derme, conforme mostra a Equação~\ref{eqcap6:eq9}:
+\begin{equation}
+	\mu_t = \frac{A}{20 \log(e)} \cdot \frac{50}{255},
+	\label{eqcap6:eq9}
+\end{equation}
+onde \(A\) é a constante angular da regressão linear para \(I_{\text{dB}}(z)\), na curva de intensidade em escala de cinza na região da derme (demarcada como região 3, na Figura \ref{figcap6:figura2}.h).
+O coeficiente de correlação (\(R^2\)) de todas as regressões lineares apresentaram valores acima de 0,94.
+Dessa forma, \(\mu_t\) (Eq. \ref{eqcap6:eq9}) foi calculado para cada imagem adquirida. 
+
+
+\subsection{Análise Espectral da Pele sob Compressão}
+
+Utilizando um espectrômetro (Modelo Delta Vista 450G) previamente calibrado conforme as especificações do fabricante (as informações técnicas estão presentes no Anexo \ref{anx:anexo2}), analisamos a mudança no espectro de reflexão da pele ao comprimi-la. 
+Durante o experimento, foram adquiridos os valores de cor na escala L*a*b, durante diferentes níveis de compressão mecânica aplicados sobre o antebraço de dois voluntários (como mostra a Figura \ref{figcap6:fig3}).
+
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[scale=0.5]{Figures/FigCap6/Figura3.png}
+	\caption{Posicionamento experimental adotado no estudo piloto para análise espectral da compressão. 
+	a) Espectrômetro apoiado diretamente sobre o antebraço. Simetricamente foram adicionados cilindros de pesos para realizar a compressão. 
+	b) Acima: Acoplador de acrílico no bocal do espectrômetro e Abaixo: sem o acoplador. 
+	Fonte: Autoria Própria.}
+	\label{figcap6:fig3}
+\end{figure}
+
+
+
+As compressões aplicadas variaram de 6 kPa a 14 kPa, em sequências crescentes e decrescentes, a fim de minimizar possíveis viéses relacionados à ordem de aplicação da pressão. 
+As medições foram realizadas com o espectrômetro posicionado diretamente sobre a superfície do antebraço, e os pesos foram adicionados de forma simétrica para garantir uniformidade na aplicação da pressão. 
+Não foi possível aplicar compressões inferiores a 6 kPa, uma vez que este valor corresponde à compressão mínima exercida pelo próprio equipamento em contato com a pele.
+
+
+Para mitigar possíveis artefatos na aquisição dos dados, foi desenvolvido um acoplador em acrílico, adaptado ao bocal de saída de luz do espectrômetro. 
+Essa modificação foi necessária porque o formato original da saída óptica apresentava uma borda circular pronunciada, o que gerava maior compressão nas bordas do que no centro, comprometendo a uniformidade da compressão. 
+Além disso, foi avaliado o estado sem compressão, posicionando-se o antebraço lateralmente ao espectrômetro. 
+Essa configuração foi necessária porque, mesmo sem a aplicação da compressão, o colorímetro posicionado em cima do antebraço exercia uma pressão de aproximadamente 6~ kPa, assim, a aquisição lateral proporcionou maior estabilidade na medida de referência, servindo como base comparativa para os estados com compressão.
+
+
+
+\section{Resultados e Discussão}
+\subsection{Resultados do estudo OCT}
+
+A compressão da pele pode afetar a difusão óptica \cite{rylander2011} aumentando a dispersão da luz \cite{gong2020}.
+Estudos recentes demonstraram que as propriedades ópticas da pele podem ser modificadas pela compressão \cite{su2016,kirillin2010}, por haver uma modificação na distribuição espacial da luz no tecido, melhorando a penetração da luz \cite{rylander2011}. 
+A compressão de 0 a \(20~\text{kPa}\) reduziu entre 36\% e 50\% a espessura da camada da epiderme e, na derme mais profunda, houve um aumento nos coeficientes de pressão \cite{su2016}.
+A Figura~\ref{figcap6:fig6} mostra os valores do coeficiente de atenuação (\(\mu_t\)) em função da compressão aplicada no antebraço de três participantes.
+Nossos resultados indicam que, à medida que as compressões diminuem para valores baixos (\(< 1~\text{kPa}\)), há um aumento acentuado no coeficiente de atenuação.
+A observação baseada em OCT corrobora com resultados observados a olho nu, quando a pele fica mais clara sob pressão, como observado nos testes de CRT.
+O aumento da compressão em torno de 1 kPa, levou a uma queda acentuada nos valores do coeficiente de atenuação na derme, com redução de aproximadamente 1/3 de (\(\mu_t\)). 
+
+
+\begin{figure}[h]
+\centering
+	\includegraphics[width=1\textwidth]{Figures/FigCap6/Figura6.png} 
+	\caption{Coeficiente de atenuação (\(\mu_t\)) da camada dérmica papilar do antebraço de três voluntários em relação à compressão. As letras S1, S2 e S3 se referem a três participantes. 
+		A barra de incerteza indica o intervalo de confiança de 95\% na determinação do ajuste do coeficiente de atenuação da camada dérmica papilar, ajustado pela Equação \ref{eqcap6:eq9}.
+	 Fonte: Autoria Própria.}
+\label{figcap6:fig6}
+\end{figure}
+
+
+
+Embora o coeficiente de atenuação diminua à medida que a compressão aumenta, ainda há pequenas diferenças entre a dependência do coeficiente de atenuação com a compressão para diferentes voluntários (Figura~\ref{figcap6:fig6}). 
+Essa variabilidade fisiológica é esperada e pode ser atribuída às propriedades intrínsecas da pele de cada voluntário, como o fototipo \cite{Junior2023} e a hidratação natural da pele \cite{Auriol1993,Hendriks2004}.
+Comportamento semelhante foi relatado por Chan et al. \cite{Chan2006}, que usaram reflexão difusa para determinar as propriedades ópticas da pele sob compressão.
+Em outro estudo \cite{Wu2007}, os autores demonstraram que tecidos moles com microestrutura heterogênea apresentam propriedades de tensão e compressão assimétricas durante a deformação elástica; consequentemente, a variabilidade inter-voluntários com propriedades não lineares elásticas da pele pode modificar suas propriedades ópticas e apresentar diferentes valores de coeficiente de atenuação.
+
+
+A literatura tem investigado as propriedades ópticas da pele em compressões acima de 8 kPa
+\cite{Nakhaeva2015,Zyuryukina2019} no qual relataram uma diminuição do coeficiente de absorção e um aumento no coeficiente de espalhamento \cite{Lim2011}, levando a um aumento no contraste nas imagens de OCT, associado a um maior no coeficiente de espalhamento. 
+Verificamos que, para compressões abaixo de 8 kPa, houve uma diminuição do coeficiente de atenuação da derme papilar, com um mínimo em torno de 1 kPa. 
+Isso pode ser explicado pela estrutura da derme papilar, composta por colágeno, fibras elásticas oxitalânicas e projeções papilares, que contêm redes terminais de capilares sanguíneos ou corpúsculos.
+Além disso, a redução do líquido extracelular reduz a diferença de índice de refração entre o meio e os componentes celulares, resultando em redução do espalhamento \cite{Tuchin2005,Tian2021}.
+A redução do espalhamento permite que a luz atinja camadas mais profundas antes de retroespalhar, resultando em um aumento na profundidade de penetração da luz do OCT, e no contraste das imagens de OCT \cite{Tuchin2005}. 
+
+Nossos resultados mostraram que os coeficientes de atenuação no antebraço sem compressão ($3{,}2$~mm$^{-1}$ a $4{,}9$~mm$^{-1}$) são comparáveis com a literatura.
+Os valores do coeficiente de atenuação adquiridos nos antebraços sem compressão medidos com OCT de 1300~nm, a literatura relata valores entre $2{,}9$~mm$^{-1}$ e $5{,}1$~mm$^{-1}$ \cite{Eshaghian2017,Schmitt1993,Welzel2003}.
+ Nossos valores também são próximos do relatado por Domingues et al. que utilizou um protocolo semelhante e o obteve \(\mu_t = 4~mm^{-1}\)
+\cite{Dominguez2023}.
+As variações nos valores de $\mu_t$ entre os participantes encontradas nesse estudo (Figura \ref{figcap6:fig6}), podem ser atribuídas a característica de hidratação e elasticidade da pele. 
+
+
+A compressão aplicada à superfície da pele neste estudo é relativamente baixa ($<8$~kPa), inferior às pressões de contato típicas sentidas por um oxímetro de dedo \cite{Nagashima2000}. 
+No entanto, pressões em torno de 7~kPa são consideradas adequadas para testes de CRT.
+O conhecimento de uma faixa ótima de compressão aplicada à superfície da pele ou outros tecidos é importante pois permite melhorar a sensibilidade e a repetibilidade na imagem de OCT.
+
+
+Para abordar preocupações relacionadas à estabilidade da pele durante a varredura OCT, investigamos possíveis problemas espaciais e temporais. 
+Para mitigar as flutuações temporais nas propriedades relacionadas à pele, optou-se por fazer uma média temporal da observação do coeficiente de atenuação por 6 segundos. 
+As possíveis fontes de instabilidade temporal que identificamos são baseadas em mecanismos fisiológicos primários que podem influenciar a compressão da pele, como: o batimento cardíaco e o ciclo respiratório. Os batimentos cardíacos modulam sutilmente as propriedades ópticas da pele e o ciclo respiratório pode introduzir movimentos involuntários no antebraço \cite{Dominguez2023}.
+
+
+O presente estudo apresentou algumas limitações, entre as quais se destaca o número reduzido de voluntários. Contudo, esse aspecto foi compensado pela elevada quantidade de imagens \textit{A-scans} analisadas, visto que, para cada voluntário, foram realizadas doze compressões, com a aquisição de 56 \textit{A-scans} por compressão, totalizando 672 \textit{A-scans} por voluntário. 
+Outra limitação refere-se à impossibilidade de estimar com precisão a incerteza associada à pressão, razão pela qual a Figura~\ref{figcap6:fig6} não inclui barras de erro no eixo correspondente à pressão. 
+O tempo de compressão aplicado foi de aproximadamente 1 minuto, considerado insuficiente para o clareamento óptico (\textit{optical clearing}), que normalmente requer 10-15 minutos para ocorrer de forma efetiva \cite{Tuchin2005}, uma vez que é uma função do tempo em que a compressão é aplicada à pele.
+Ademais, os resultados apresentados neste estudo referem-se exclusivamente à primeira camada da derme (derme papilar), de forma que o comportamento da região profunda da derme não pôde ser investigado devido à baixa relação sinal-ruído.
+
+
+\subsection{Resultado da análise espectral}
+
+Investigamos os efeitos da compressão na pele por meio da análise dos parâmetros L*, a* e b*. 
+Foram aplicadas cinco compressões: 6, 7, 8, 10 e 14,1 kPa. 
+Os resultados apresentados são de um participante típico do grupo de fototipo III-IV. Os resultados mostraram que tanto L* quanto b* apresentaram redução da intensidade de cor com o aumento da compressão, enquanto o a* apresentou aumento (Figura \ref{figcap6:fig7}). 
+
+\begin{figure}[H]
+\centering
+	\includegraphics[width=1\textwidth]{Figures/FigCap6/Figura7.png} 
+	\caption{ 
+	Análise espectral com o aumento da compressão.
+	a) Variação de L*a*b* durante o aumento da compressão.
+	b) Refletância espectral obtida pelo espectrômetro em função da compressão aplicada.
+	A compressão no antebraço foi de 6 a 14 kPa. 
+	Note como o aumento da compressão reduz a curva de refletância.
+	 Fonte: Autoria Própria. }
+\label{figcap6:fig7}
+\end{figure}
+
+
+A pressão induz a redução na concentração de hemoglobina e na fração de volume do fluxo intersticial, como mostrado por Zhang et al. \cite{Zhang2020}, o que leva a uma redução na curva espectral da refletância. 
+Delgado Atencio et al. \cite{DelgadoAtencio2009} demonstraram que a compressão na faixa de 2,02 a 9,33 kPa resulta em um espectro de refletância difusa caracterizado por um padrão em “W” nas bandas de 540 nm e 580 nm, associado às bandas de absorção da oxi-hemoglobina. Esse efeito foi mais pronunciado em indivíduos com pele clara do que em indivíduos com pele escura, possivelmente devido à menor concentração de melanina na epiderme, que reduz a absorção e o espalhamento da luz, permitindo uma maior profundidade de penetração óptica e um espectro de refletância mais evidente.
+Oliveira e Amaral et al. \cite{Oliveira2024} observaram que o aumento de compressão sobre a pele resultou em uma redução do coeficiente de atenuação óptica, permitindo maior penetração da luz no tecido devido à compactação estrutural e modificação do índice de refração local. 
+
+
+A refletância espectral da pele (Figura \ref{figcap6:fig7}.b) permite observar tanto o efeito do retroespalhamento da luz dentro da pele quanto os efeitos da absorção dos cromóforos. 
+Na parte azul (440-495~nm) do espectro, nota-se uma forte absorção característica da presença de melanina. 
+Em torno de 550 nm a 560 nm, há um máximo local de refletância, causado pelo decréscimo da absorção da \( HbO_2\) nessa região do espectro (ver Figura \ref{figcap2:figcoefext}); de forma análoga, há redução na refletância em torno de 580 nm que corresponde ao pico de absorção da \(HbO_2\). 
+Para comprimentos de onda mais longos, observamos refletividade mais alta, justificável pelos coeficientes de extinção da hemoglobina oxigenada e da hemoglobina desoxigenada, que ficam consideravelmente baixos acima de 600 nm, e pelo decaimento com lei de potência do coeficiente de extinção da melanina com o comprimento de onda.
+
+A mudança na refletividade na região de 570 nm (absorção máxima da hemoglobina) e 600 nm, é menor que 5\%, para esse participante (Figura \ref{figcap6:fig7}.b), mesmo no caso da curva sem compressão.
+Parece paradoxal, comparando com os experimentos de CRT, que o efeito da absorção da hemoglobina continua mesmo quando a pele é comprimida com pressão bem acima dos 7 kPa típicos para CRT. 
+Essa manutenção do efeito da hemoglobina talvez se dê devido à diminuição do espalhamento óptico com a compressão, fazendo com que a luz interaja com a hemoglobina em profundidades bem maiores que as normalmente atingidas durante a medida do CRT, onde a compressão é removida.
+
+Na Figura \ref{figcap6:fig7}.b, a queda da refletividade não é linear com o aumento da pressão. 
+Por exemplo, a transição de compressão zero para 6 kPa pode levar a uma diminuição de refletividade de cerca de 6\%, enquanto um aumento adicional de 6 kPa para 14,1 kPa resulta em uma redução de apenas 2\%. 
+A queda inicial abrupta com a aplicação da compressão pode ser explicada em grande parte pelo casamento de índices de refração ($n$) na interface acrílico-pele. 
+Não foi utilizado um líquido casador do índice de refração no experimento de mudança espectral com compressão. 
+Considerando $n_{acrílico} = 1,5$ e $n_{pele} = 1,4$  \cite{Tuchin2015}, usando a reflexão normal de Fresnel $R = \left(\frac{n_1 - n_2}{n_1 + n_2}\right)^2$, temos que $R_{acrílico-ar} = 4\%$ e $R_{ar-pele} = 2,8\%$, totalizando cerca de 7\% de reflexão.
+A compressão reduz as micro-rugosidades da superfície da pele, expulsando o ar aprisionado e estabelecendo um contato óptico mais próximo com a superfície do acrílico \cite{Tuchin2015}. 
+Quando a espessura da camada de ar fica da ordem de uma pequena fração do comprimento de onda da luz, o contato direto do acrílico com a pele gera uma reflexão de Fresnel de apenas 0,1\% por causa do casamento do índice de refração.
+Concomitantemente, a homogeneização do tecido devido à redistribuição do fluido intersticial e à compactação das estruturas, o que tende a aumentar o fator de anisotropia (g), torna o espalhamento mais direcionado para frente e reduzindo o retroespalhamento \cite{Tuchin2015}. 
+
+No contexto de CRT, a pele apresenta alto albedo imediatamente após a remoção de uma compressão pois se trata de uma compressão de curta duração (aproximadamente 5 segundos). Além da curta duração, a compressão em CRT não causa deformação inelástica na pele, operando o regime elástico de Hooke no tecido, sem induzir deformação viscoelástica prolongada. O recolhimento elástico da pele é notavelmente rápido, ocorrendo em questão de milissegundos, como pode ser facilmente observado ao comprimir o antebraço com um dedo.  
+Pelo observado experimentalmente, os capilares colapsados também se reabrem quase que instantaneamente após a remoção da compressão, permitindo o reinício do enchimento sanguíneo.
+A recuperação da estrutura anisotrópica da pele, responsável pelo espalhamento, em tempos menores do que um segundo, e o fato de que os capilares estão com hemoglobina reduzida e absorvem pouca luz, explicam o excesso de refletividade da pele imediatamente após a remoção da compressão em CRT.
+Um conceito relacionado a compressão de tecido é o clareamento óptico (do inglês \textit{optical clearance}).
+O clareamento óptico tem como objetivo aumentar a penetração da luz no tecido através da redução do espalhamento \cite{Tuchin2015}, e portanto do albedo, mas também da absorção óptica.  
+Similar aos estudos de clareamento óptico, é possível que para compressões mais intensas e/ou mais demoradas no CRT a recuperação da anisotropia mais lenta, governada pelas propriedades viscoelásticas do tecido e pelo re-equilíbrio dos fluidos intersticiais, que ocorre em escalas de tempo mais longas (segundos a minutos) 
+\cite{Tuchin2015}.
+Assim, é possível imaginar que compressões mais intensas aumentem o tempo CRT.
+Ressaltamos que as medidas de CRT são feitas após a liberação da compressão (o não durante a compressão), que é uma condição diferente das medidas feitas com o espectrômetro. 
+Nas medidas de CRT, a refletância da pele é máxima logo após a remoção da compressão. 
+A luz refletida proporcionalmente ao espalhamento, e inversamente proporcional a absorção total.
+A fórmula do albedo \cite{Tuchin2015}:
+\begin{equation}
+a = \frac{\mu_s}{\mu_a + \mu_s}.
+\end{equation}
+
+O albedo (\(a\)) não é uma lei de atenuação mas uma medida de quão branco é um sistema espalhador e oferece uma métrica alternativa ao uso da Lei de Beer-Lambert, onde o espalhamento fica implícito.
+Quando $\mu_a$ e  $\mu_s $ são simultaneamente alterados, o albedo ($a$) pode, evidentemente, aumentar ou diminuir. 
+É possível que tal indeterminação a priori explique resultados contraditórios em relação a refletividade da pele sob compressão, como relatado por Atencio et al. \cite{DelgadoAtencio2009}. 
+
+Ao comparar os resultados obtidos com o espectrômetro com resultados do OCT temos a seguintes diferenças. 
+Com o espectrômetro obtivemos a luz totalmente retroespalhada de todas as camadas da pele, enquanto o OCT obteve resultados de camadas superficiais de menos de 0,5~mm de profundidade. 
+Outra diferença foi no espectro, enquanto no espectrômetro tem-se o espectro visível, no experimento com OCT tem-se infravermelho próximo (1300 nm).
+O método usado com o OCT obtém o coeficiente de atenuação sem dependência de reflexão de Fresnel na região de ar entre o vidro e a pele, caso exista.
+
+
+
+
+\section{Conclusões parciais}
+Neste apêndice, investigamos como a compressão mecânica da pele modifica suas propriedades ópticas. 
+Os resultados obtidos por OCT demonstraram que compressões na faixa de 1 kPa reduzem significativamente o coeficiente de atenuação óptica (\(\mu_t\)) da derme papilar, criando uma "janela óptica" que favorece a penetração da luz. Esse fenômeno está associado à reorganização estrutural do tecido sob compressão, que diminui o espalhamento da luz ao reduzir a heterogeneidade do índice de refração entre componentes dérmicos, corroborando observações de clareamento óptico reportadas na literatura \cite{Tuchin2005,Tian2021}.
+A análise espectral complementar revelou que a compressão altera sistematicamente a refletividade da pele: a redução simultânea do parâmetro L* (luminosidade) e da refletância espectral total, associada ao aumento do parâmetro a* (vermelho-esverdeado), sugere uma interação complexa entre efeitos mecânicos e hemodinâmicos. A compressão não apenas desloca o sangue dos capilares superficiais (reduzindo a absorção por hemoglobina), mas também compacta a matriz extracelular, modificando os caminhos ópticos da luz. 
+Esse fenômeno explica as mudanças de refletividade observadas durante o CRT, onde o branqueamento inicial decorre tanto da expulsão do sangue quanto da alteração nas propriedades de espalhamento do tecido.
+Os resultados destacam que a interpretação do CRT deve considerar não apenas a dinâmica de perfusão sanguínea, mas também as alterações ópticas induzidas pela própria compressão. 
+
+
+
+
+
+
+
+\section{Teoria dos diferentes espaços de Cor}
+\label{ap:apendiceC}
+
+
+Neste apêndice, apresenta-se a fundamentação teórica dos espaços de cor utilizados nas análises descritas no capítulo~3. 
+Os vídeos foram originalmente adquiridos no espaço de cor RGB e posteriormente convertidos para diferentes representações com o objetivo de quantificar o tempo de enchimento capilar. 
+Cada espaço de cor é definido por uma transformação matemática específica. Optou-se por implementar manualmente as conversões, em vez de utilizar bibliotecas prontas disponíveis em Python, de modo a garantir controle total sobre os cálculos envolvidos.
+Os espaços de cor analisados incluem: RGB, escala de cinza, HSV, YCbCr, CIE 1931 XYZ, CIELAB (L*a*b*), HLS, CIELUV, YUV e o mapa de hemoglobina proposto por Tsumura et al.~\cite{Tsumura1999,Tanaka2020}.
+
+
+\subsubsection{Espaço de cor RGB}
+
+O modelo RGB é amplamente utilizado na literatura para a análise de imagens de pele, sendo aplicado, por exemplo, em estudos sobre câncer de melanoma~\cite{KamalUddin2013}, na observação das concentrações de melanina, sangue oxigenado e desoxigenado~\cite{Maeda2008}, e para calcular o CRT ~\cite{Bachour2023,Shinozaki2020,MasayoshiShinozaki2022}.
+Conforme apresentado no capítulo~\ref{ch:cap2}, os canais RGB, quando analisados temporalmente durante o teste do CRT, demonstram um decaimento mais pronunciado do sinal no canal verde no momento da retirada da compressão da pele, independentemente do fototipo. 
+Em contraste, os demais canais apresentam variações que dependem do fototipo.
+
+
+
+No modelo RGB, uma imagem colorida é representada por três imagens independentes em tons de cinza, correspondentes aos canais vermelho (R), verde (G) e azul (B), respectivamente. 
+Cada pixel de uma imagem RGB é, portanto, descrito por um vetor de três componentes. 
+Esses componentes podem ser interpretados como coordenadas em um espaço euclidiano tridimensional, com eixos ortogonais R, G e B.
+A Figura \ref{fig:figRGB} representa esse espaço como um cubo com oito vértices, dos quais seis correspondem às três cores primárias (vermelho, verde e azul) e às três cores secundárias (amarelo, magenta e ciano). Os dois vértices restantes representam as cores preta e branca. A linha pontilhada dentro do cubo indica todas as combinações em que os três componentes de cor possuem valores iguais, o que resulta nos diferentes níveis de cinza que uma imagem digital pode apresentar.
+
+\begin{figure}[h!]
+	\centering
+    \includegraphics[width=0.6\linewidth]{Figures/FigCap3/FiguraRGB.png} 
+    \caption{
+    Representação tridimensional do espaço de cor RGB. 
+    Cada eixo ortogonal corresponde a um dos componentes de cor (vermelho, verde e azul). Os vértices do cubo representam as combinações extremas dos valores dos canais, incluindo as cores primárias (vermelho, verde e azul), as secundárias (ciano, magenta e amarelo), além do preto (ausência de cor) e do branco (intensidade máxima de todos os canais). A linha pontilhada indica os níveis de cinza, resultantes de combinações iguais dos três componentes. 
+    Fonte: Autoria Própria.}
+    \label{fig:figRGB}
+\end{figure}
+
+O modelo de cores RGB pode ser normalizado, de modo que os componentes \(R\), \(G\) e \(B\) variem no intervalo de 0 a 1. A normalização é feita da seguinte forma:
+\begin{subequations}
+\begin{align}
+R = \frac{r}{R_{\text{max}}}, \\
+G = \frac{g}{G_{\text{max}}}, \\
+B = \frac{b}{B_{\text{max}}},
+\end{align}
+\end{subequations}
+onde \(r\), \(g\) e \(b\) são as intensidades originais dos canais (normalmente entre 0 e 255 para imagens digitais de 8 bits), e \(R_{\text{max}}\), \(G_{\text{max}}\) e \(B_{\text{max}}\) representam as intensidades máximas possíveis para cada componente de cor. 
+Na maioria dos casos, \(R_{\text{max}} = G_{\text{max}} = B_{\text{max}} = 255\).
+
+
+
+\subsubsection{Escala de Cinza}
+
+A escala de cinza (\textit{grayscale}) é amplamente utilizada para o processamento de imagens biomédicas, incluindo o CRT. 
+Em trabalhos como o de Shinozaki et al.~\cite{Shinozaki2020}, essa escala é empregada com o objetivo de simplificar a representação cromática das imagens, por meio da conversão dos três canais de cor (vermelho, verde e azul) em um único canal de intensidade luminosa. 
+Essa conversão é realizada com base em uma ponderação dos valores normalizados dos canais RGB, utilizando a seguinte equação:
+\begin{equation}
+I = w_R \cdot R + w_G \cdot G + w_B \cdot B,
+\end{equation}
+onde $R$, $G$ e $B$ representam os valores normalizados dos canais vermelho, verde e azul, respectivamente; e $w_R$, $w_G$ e $w_B$ são coeficientes de ponderação que refletem a sensibilidade espectral do sistema visual humano, ou ainda critérios específicos da aplicação. 
+Uma abordagem considera os pesos $w_R = 0,299$, $w_G = 0,587$ e $w_B = 0,114$~\cite{Shinozaki2020}.
+
+A atribuição de maior peso ao canal verde justifica-se pela maior sensibilidade do olho humano a esse comprimento de onda e pela sua relevância na interação com componentes biológicos.
+A principal vantagem da conversão para a escala de cinza reside na redução da dimensionalidade dos dados, o que facilita as análises computacionais subsequentes e contribui para a minimização de ruídos presentes nos canais individuais.
+Como discutido no capítulo 2, Seção ~\ref{ch:cap2-melanin}, variações no fototipo da pele introduzem diferentes padrões de ruído em cada canal RGB.
+A combinação ponderada dos canais em um único valor de intensidade na escala de cinza pode atenuar tais variações.
+Para verificar a estabilidade do canal cinza, comparamos a robustez dos valores de CRT adquiridos pela curva da cinza em comparação com outros espaços de cores.
+
+
+
+\subsubsection{Espaço de cor HSV}
+\label{cap3:espacohsv}
+O espaço de cor HSV (\textit{Hue, Saturation, Value}) é amplamente utilizado na literatura para a identificação de tonalidades de pele, especialmente em estudos voltados ao reconhecimento de indivíduos em imagens, conforme discutido por Kolkur et al.~\cite{Kolkur2017}. 
+Diferentemente do espaço de cor RGB, o modelo HSV separa de forma explícita as informações relativas à cor, organizando-as em três componentes: Matiz (H, do inglês \textit{Hue}), Saturação (S, do inglês \textit{Saturation}) e Valor (V, do  inglês\textit{Value}), o que resulta em uma abordagem mais eficaz para análise de características cromáticas em contextos biomédicos e de visão computacional.
+A Matiz ($H$) representa o tipo fundamental de cor, como vermelho, azul ou amarelo, variando entre 0 e 360 graus.
+A Saturação ($S$) descreve a intensidade da cor, expressa em percentuais que vão de 0\% (acromático) a 100\% (cor completamente saturada).
+Por fim, o Valor ($V$) está associado ao brilho da cor, fornecendo uma medida relativa à luminosidade percebida.
+
+Recentemente, Sugita et al. \cite{Sugita2023} propuseram o uso do espaço HSV para análises do CRT.
+Segundo os autores, o canal $V$ apresentou um coeficiente de variação semelhante ao observado no canal vermelho do espaço RGB, sugerindo sua potencial aplicabilidade para a quantificação do CRT.
+O canal $H$ exibiu elevado ruído, o que inviabilizou sua utilização para a extração confiável do CRT.
+Já o canal $S$ demonstrou desempenho superior ao canal verde do RGB em termos de coeficiente de variação, reforçando seu valor na análise de sinais fisiológicos baseados em vídeo.
+
+
+
+\subsubsection{Espaço de cor YCbCr}
+\label{cap3:espacoycbcr}
+O espaço de cor YCbCr é amplamente utilizado em sistemas de vídeo digital, como na codificação de imagens JPEG e nos padrões de transmissão de vídeo como MPEG. 
+Esse modelo separa a informação de luminância (Y) que representa o brilho da imagem das componentes de crominância (Cb e Cr), responsáveis pela informação de cor.
+A Figura~\ref{fig:figYCbCr} ilustra a representação gráfica do espaço de cor YCbCr, evidenciando sua estrutura tridimensional baseada na separação entre brilho e cor.
+Esse modelo é derivado linearmente do espaço RGB, podendo ser convertido por meio de transformações matriciais específicas.
+
+\begin{figure}[H]
+	\centering
+    \includegraphics[width=0.7\linewidth]{Figures/FigCap3/FiguraYCBCR.png}
+    \caption{Espaço de cor YCbCr. Fonte: Autoria Própria.}
+    \label{fig:figYCbCr}
+\end{figure}
+
+A componente Y representa a intensidade luminosa ou brilho, enquanto Cb (azul) representa a diferença entre o azul e a luminância, e Cr (vermelho) representa a diferença entre o vermelho e a luminância \cite{Kolkur2017}.
+Essa separação é útil para compressão de imagem e vídeo, pois permite reduzir a resolução das componentes cromáticas sem comprometer significativamente a percepção visual, já que o sistema visual humano é mais sensível a variações de luminância do que de cor.
+
+\subsection{Mapa de Hemoglobina}
+
+Para a análise da variação da hemoglobina associada ao CRT, foi adotada a metodologia proposta por Tsumura et al.~\cite{Tsumura1999,Tanaka2020}. 
+Esse modelo assume que a pele humana é composta por dois principais pigmentos dependentes da coordenada espacial: a melanina e a hemoglobina. Ambos os pigmentos são descritos a partir de três vetores de cores no espaço RGB. A metodologia permite a decomposição de imagens digitais em seus constituintes pigmentares, possibilitando a extração de informações fisiológicas a partir de imagens coloridas.
+Considerando que, no espectro da luz infravermelha próxima, o percurso dos fótons no tecido pode ser aproximado pela profundidade do meio, a Lei de Beer-Lambert apresentada na equação \ref{eq:eq1Tsumura}:
+\begin{equation}
+L(x, y, \lambda) = \exp\left\{-\rho_m(x, y)\, \sigma_m(\lambda)\, l_m(\lambda) - \rho_h(x, y)\, \sigma_h(\lambda)\, l_h(\lambda)\right\} \cdot E(x, y, \lambda),
+\label{eq:eq1Tsumura}
+\end{equation}
+\noindent
+em que $\lambda$ representa o comprimento de onda; $L(x, y, \lambda)$ e $E(x, y, \lambda)$ são, respectivamente, os espectros refletido e incidente na coordenada $(x, y)$ da superfície cutânea; $\rho_m(x, y)$ e $\rho_h(x, y)$ são as densidades molares \([mol/m^3]\) dos cromóforos melanina e hemoglobina; $\sigma_m(\lambda)$ e $\sigma_h(\lambda)$ são as seções transversais espectrais; e $l_m(\lambda)$ e $l_h(\lambda)$ correspondem ao caminho óptico de absorção.
+O sinal da câmera \(f_i(x, y)\) pode ser modelado como: 
+\begin{equation}
+f_i(x, y) = k \int L(x, y, \lambda)\, s_i(\lambda)\, d\lambda, \quad i \in \{R, G, B\},
+\label{eq:eq2Tsumura}
+\end{equation}
+\noindent
+onde $s_i(\lambda)$ é o espectro de sensibilidade da câmera para cada canal RGB, e $k$ é uma constante de ganho.
+
+Assumindo que o espectro da luz ambiente é isotrópico, isto é, uniforme em todas as direções e independente da posição espacial, a irradiância espectral incidente na superfície da pele pode ser modelada como:
+\begin{equation}
+E(x, y, \lambda) = p(x, y)\, E(\lambda),
+\label{eq:eq3Tsumura}
+\end{equation}
+onde \( E(x, y, \lambda) \) representa a irradiância espectral da luz incidente na posição \( (x, y) \); \( p(x, y) \) é um fator de atenuação espacial relacionado à geometria da superfície e à direção da incidência luminosa; e \( E(\lambda) \) é o espectro da fonte de luz incidente, considerado constante em todo o campo visual.
+
+
+Ao considerar a sensibilidade espectral da câmera como uma função delta de Dirac e substituir as equações \ref{eq:eq1Tsumura} e \ref{eq:eq3Tsumura} na equação \ref{eq:eq2Tsumura}, é possível aplicar o logaritmo natural na equação resultante, obtendo-se:
+\begin{equation}
+f^{\log}(x, y) = -\rho_m(x, y)\, \boldsymbol{\sigma}_m - \rho_h(x, y)\, \boldsymbol{\sigma}_h + \log p(x, y)\, \boldsymbol{1} + \boldsymbol{e}^{\log}.
+\end{equation}
+em que \( f^{\log} \) representa o sinal observado transformado pelo logaritmo natural; \( (x, y) \) indica a posição do pixel; \( \rho_m(x, y) \) e \( \rho_h(x, y) \) correspondem às densidades de melanina e hemoglobina, respectivamente; \( \boldsymbol{\sigma}_m \) e \( \boldsymbol{\sigma}_h \) são os vetores de seção transversal de absorção espectral da melanina e da hemoglobina, respectivamente; \( \log p(x, y) \) é o parâmetro de sombreamento relacionado à forma da pele; \( \boldsymbol{1} \) representa o vetor de intensidade do sombreamento; e \( \boldsymbol{e}^{\log} \) é o vetor de viés espectral.
+Para identificar os sinais independentes associados a \( \boldsymbol{\sigma}_m \) e \( \boldsymbol{\sigma}_h \), aplicou-se a técnica de Análise de Componentes Independentes (ICA, do inglês \textit{Independent Component Analysis}) aos sinais observados, considerando uma região onde \( \boldsymbol{1} \) e \( \boldsymbol{e}^{\log} \) permanecem constantes \cite{Tanaka2020}.
+A Figura~\ref{figcap3:tsumura1} ilustra a relação entre os sinais observados e os sinais independentes no modelo de pele proposto.
+
+\begin{comment}
+\textcolor{red}{Falta Parte teórica de ICA e PCA !!!}
+\end{comment}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{Figures/FigCap3/FiguraVetorTsumura.png}
+\caption{Análise da cor da pele baseada na decomposição de imagem em informações relativas à melanina e hemoglobina. Fonte: Adaptado de Tsumura et al. [93] }
+\label{figcap3:tsumura1}
+\end{figure}
+
+A Figura~\ref{figcap3:tsumura2} apresenta os mapas resultantes da aplicação da metodologia descrita: imagem original, mapas de concentração de melanina e hemoglobina e o mapa de sombra extraído.
+A partir da extração da concentração de hemoglobina ao longo do tempo, foi possível realizar a análise do CRT e compará-la com os valores obtidos por meio do canal verde. 
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{Figures/FigCap3/FiguraHemoTsumura.png}
+	\caption{Separação dos constituintes pigmentares da pele. a) Imagem original; b) Mapa de Melanina; c) Mapa de Hemoglobina; d) Mapa de Sombra. Fonte: Adaptado de Tsumura et al. [93]. }
+\label{figcap3:tsumura2}
+\end{figure}
+
+
+
+
+
+\subsection{Espaço de cor XYZ}
+O espaço de cor XYZ (Figura \ref{fig:figXYZ}) foi definido pela Comissão Internacional de Iluminação (CIE) em 1931 e constitui um dos primeiros modelos matemáticos capazes de descrever todas as cores visíveis ao olho humano. 
+Essa conversão baseia-se na modelagem das cores como uma combinação linear de três estímulos primários (triestímulos), designados por X, Y e Z. 
+Entre as características fundamentais desse espaço, destaca-se o fato de que todas as cores visíveis podem ser representadas com valores positivos, sendo o componente $Y$ linearmente proporcional à luminância L \((cd/m^2)\) da imagem. 
+Em razão dessa construção matemática, as cores primárias do espaço XYZ não correspondem a cores visíveis reais, mas servem como uma base teórica para descrever com precisão a percepção de cor.
+A transformação do espaço sRGB para XYZ é realizada por meio de uma multiplicação matricial do iluminante D65 (luz do dia ao meio dia), será \cite{Sharma2003,Ibraheem2012}:
+
+\begin{equation}
+\begin{bmatrix}
+X \\
+Y \\
+Z
+\end{bmatrix}
+=
+\begin{bmatrix}
+0.4124564 & 0.3575761 & 0.1804375 \\
+0.2126729 & 0.7151522 & 0.0721750 \\
+0.0193339 & 0.1191920 & 0.9503041
+\end{bmatrix}
+\cdot
+\begin{bmatrix}
+R \\
+G \\
+B
+\end{bmatrix},
+\label{eq:rgb2xyz}
+\end{equation}
+onde os valores de $R$, $G$ e $B$ são sRGB normalizados no intervalo $[0,1]$ e linearizados (ou seja, corrigidos da codificação gama do sRGB) antes da aplicação da matriz.
+Matrizes de transformação de Bradfor podem ser utilizadas para converter outros tipos de iluminação do equivalente D65. 
+
+\begin{figure}[h]
+	\centering
+    \includegraphics[width=0.6\linewidth]{Figures/FigCap3/FiguraXYZ.png}
+    \caption{Representação tridimensional do espaço de cor XYZ, no qual as cores são descritas por combinações dos triestímulos $X$, $Y$ e $Z$. Este espaço abrange todas as cores visíveis com valores positivos.
+    Fonte: Autoria Própria.}
+
+    \label{fig:figXYZ}
+\end{figure}
+
+
+
+
+\subsection{Espaço de cor CIELAB (\(L^*a^*b^*\))}
+\label{cap3:lab}
+A conversão de imagens no espaço de cor RGB para o espaço CIELAB (ou L*a*b*) tem sido amplamente utilizada em diversos estudos com imagens de pele \cite{Weatherall1992}. 
+Esse modelo cromático tem aplicações que vão desde a segmentação de regiões cutâneas e a extração de parâmetros fisiológicos, como a frequência cardíaca a partir de imagens
+\cite{Rahman2016},além de ser utilizado como critério na classificação da cor da pele 
+\cite{Dabas2024}, também foi utilizado na quantificação de eritemas \cite{Andreassi1995}, 
+a componente L* apresenta elevada correlação com a concentração de melanócitos epidérmicos e o conteúdo de melanina \cite{Huang2018}.
+Esse modelo se mostra superior à tradicional escala de Fitzpatrick, a qual apresenta limitações quanto à sua aplicação em populações diversas 
+\cite{Tian2024}.
+
+O modelo CIELAB possui três eixos ortogonais: L*, a* e b*. O componente L* representa a luminosidade da cor,
+que é uma transformação não linear da luminância física,
+ variando de 0 (preto) a 100 (branco). O eixo a* representa a variação entre as cores verde (valores negativos) e magenta (valores positivos), enquanto o eixo b* representa a variação entre azul (valores negativos) e amarelo (valores positivos). Ambos os eixos cromáticos variam no intervalo de $[-128, 128]$, como ilustrado na Figura~\ref{fig:figLAB} \cite{Sharma2003}.
+
+O objetivo singular do modelo L*a*b* é ser "autônomo em relação ao dispositivo". As cores não devem ser baseadas no dispositivo em que são exibidas. É um modelo utilizado em alguns caso como um critério absoluto para comparar todos os outros modelos de cores. 
+Não existem fórmulas simples para converter cores RGB para o modelo de cores L*a*b*, então precisamos primeiro transformar RGB em um modelo de cores definido como CIEXYZ e, em seguida, para o espaço de cores L*a*b* \cite{Sharma2003,Ibraheem2012} como mostrado nas equações a seguir :
+\begin{align}
+    L^* &= 116 \cdot f\left( \frac{Y}{Y_n} \right) - 16 \\.
+    a^* &= 500 \cdot \left[ f\left( \frac{X}{X_n} \right) - f\left( \frac{Y}{Y_n} \right) \right] .\\
+    b^* &= 200 \cdot \left[ f\left( \frac{Y}{Y_n} \right) - f\left( \frac{Z}{Z_n} \right) \right].
+\end{align}
+
+A função $f(t)$ é definida como:
+\begin{equation}
+f(t) = 
+\begin{cases}
+    t^{1/3}, & \text{se } t > \delta^3 \\[0.5em]
+    \dfrac{t}{3\delta^2} + \dfrac{4}{29}, & \text{caso contrário}
+\end{cases}
+\quad \text{onde } \delta = \dfrac{6}{29}
+\end{equation}
+
+Os valores $X_n$, $Y_n$ e $Z_n$ correspondem às componentes tricomáticas do ponto branco do iluminante D65 
+\cite{Sharma2003}, que é o padrão mais utilizado para simular luz do dia.
+A transformação inversa (de CIELAB para CIEXYZ) é realizada pelas expressões:
+\begin{align}
+    X &= X_n \cdot f^{-1} \left( \frac{L^* + 16}{116} + \frac{a^*}{500} \right). \\
+    Y &= Y_n \cdot f^{-1} \left( \frac{L^* + 16}{116} \right). \\
+    Z &= Z_n \cdot f^{-1} \left( \frac{L^* + 16}{116} - \frac{b^*}{200} \right).
+\end{align}
+
+A Figura~\ref{fig:figLAB} ilustra o modelo tridimensional CIELAB, evidenciando a separação entre os componentes de luminância e crominância.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Figures/FigCap3/FiguraLAB.png}
+    \caption{Representação tridimensional do espaço de cor CIE L*a*b*. 
+    Fonte: Adaptado de Sharma et al. [184]}
+    \label{fig:figLAB}
+\end{figure}
+
+
+
+
+
+\begin{comment}
+\subsubsection{HSL}
+
+
+
+\begin{figure}[h]
+	\centering
+    \includegraphics[width=\linewidth]{} 
+    \caption{}
+    \label{fig:figHSL}
+\end{figure}
+
+
+\end{comment}
+
+
+
+
+\subsection{Espaço de cor LUV}
+
+O espaço de cor LUV, também conhecido como CIELUV, constitui um modelo de cores integrante do sistema colorimétrico CIE (Comissão Internacional de Iluminação) \cite{Ohta1977}. 
+Este foi concebido com a finalidade de ser perceptualmente uniforme, o que implica que as discrepâncias percebidas entre as cores no espaço LUV são mais consistentes com a percepção humana para cores emitidas, como aquelas observadas em \textit{displays} e sistemas de iluminação.
+Diversos estudos destacam a aplicação do espaço de cor LUV na detecção de pele em rostos \cite{Yang1998} e em indivíduos chineses \cite{Xiong2012}, além de sua utilização na segmentação de imagens de câncer de pele \cite{Umbaugh1992}.
+
+Esse espaço é composto por três componentes principais: a Luminância (L), que 
+é definida de forma diferente do L* (do L*a*b*) \cite{Ohta1977} e representa a intensidade ou brilho da cor, onde valores mais elevados indicam cores mais claras e valores mais baixos indicam cores mais escuras; a componente de cor verde-magenta (U), que indica a posição da cor ao longo do eixo verde-magenta, com valores positivos representando tons de verde e valores negativos representando tons de magenta; e a componente de cor azul-amarelo (V), que indica a posição da cor ao longo do eixo azul-amarelo, onde valores positivos representam tons de amarelo e valores negativos representam tons de azul.
+
+
+\subsection{Espaço de cor YUV}
+
+O espaço de cor YUV é um modelo de representação de cores que separa a informação de luminância (Y) e de crominância (U e V).
+A luminância Y representa a informação de brilho ou intensidade luminosa da imagem, variando de preto (0) a branco (valor máximo), sendo a quantidade de luz presente em um pixel.
+A crominância azul (U) representa a diferença entre a intensidade da cor azul e a luminância, indicando a quantidade de azul ou amarelo na cor. 
+A crominância vermelha (V) representa a diferença entre a intensidade da cor vermelha e a luminância, indicando a quantidade de vermelho ou verde na cor.
+ 
+Diferentes trabalhos utilizam o espaço de cor YUV para discretizar imagens de pele \cite{Tabassum2010,AlTairi2014}. Esse espaço de cor demonstrou aumentar a acurácia na detecção de regiões de pele, uma vez que permite uma melhor separação entre os componentes de luminância e crominância. Tal separação é vantajosa, pois a percepção humana de detalhes de cor é menos sensível do que a percepção de variações de luminosidade.
+A conversão do modelo de cores RGB linearizado e no intervalo [0,255] para o modelo YUV pode ser realizada utilizando a matriz  a seguir :
+\begin{equation}
+\begin{bmatrix}
+Y \\
+U \\
+V \\
+\end{bmatrix}
+=
+\begin{bmatrix}
++0.257 & +0.504 & +0.098 \\
+-0.148 & -0.291 & +0.439 \\
++0.439 & -0.368 & -0.071 \\
+\end{bmatrix}
+\cdot
+\begin{bmatrix}
+R \\
+G \\
+B \\
+\end{bmatrix}
++
+\begin{bmatrix}
+16 \\
+128 \\
+128 \\
+\end{bmatrix}.
+\label{eq:rgbtoyuv}
+\end{equation}
+
+Nesta equação, os valores de entrada $R$, $G$ e $B$ representam as componentes de vermelho, verde e azul, respectivamente, e os valores de saída $Y$, $U$ e $V$ correspondem à luminância e às crominâncias azul e vermelha do modelo YUV.
+
+
+
+
+
+
+\section{Estimativa de fluxo óptico com o método de Lucas-Kanade}
+\label{ap:apendiceD}
+
+O método de Lucas-Kanade foi implementado em Python, com o código disponível em: \url{https://github.com/Photobiomedical-Instrumentation-Group/pyCRTYolo/blob/main/processLucasKanade.py}. Essa abordagem, baseada em gradiente, utiliza a restrição de constância da intensidade dos pixels. A equação fundamental do fluxo óptico é dada por:
+
+\begin{equation}
+I(x,y,t) = I(x + \Delta x, y + \Delta y, t + \Delta t).
+\label{eq:constancia}
+\end{equation}
+
+Aplicando uma expansão de Taylor de primeira ordem à Equação~\ref{eq:constancia} e desconsiderando os termos de ordem superior, obtém-se a equação do fluxo óptico:
+
+\begin{equation}
+I(x,y,t) = I(x,y,t) + \frac{\partial I}{\partial x} \Delta x + \frac{\partial I}{\partial y} \Delta y + \frac{\partial I}{\partial t} \Delta t,
+\end{equation}
+onde $\frac{\partial I}{\partial x}$ e $\frac{\partial I}{\partial y}$ são os gradientes espaciais da intensidade da imagem, $\frac{\partial I}{\partial t}$ é o gradiente temporal, $\Delta x$ e $\Delta y$ representam o deslocamento do pixel.
+
+
+Removendo os termos comuns e dividindo por $\Delta t$, temos:
+
+\begin{equation}
+I_x v + I_y u + I_t = 0,
+\label{eq:flujo}
+\end{equation}
+onde $I_x = \frac{\partial I}{\partial x}$, $I_y = \frac{\partial I}{\partial y}$, $I_t = \frac{\partial I}{\partial t}$, $u = \frac{\Delta x}{\Delta t}$ e $v = \frac{\Delta y}{\Delta t}$. A equação~\ref{eq:flujo} apresenta duas incógnitas ($u$ e $v$) por pixel, tornando o sistema indeterminado.
+
+Para superar essa limitação, o método de Lucas-Kanade considera uma vizinhança de $n$ pixels ao redor do ponto de interesse, assumindo que todos compartilham o mesmo vetor de fluxo local $(v_x, v_y)$~\cite{sharmin2012}. Isso permite a formulação de um sistema superdeterminado de equações lineares, que pode ser resolvido por mínimos quadrados:
+
+\begin{equation}
+\begin{cases}
+I_x(x_1,y_1) \cdot v_x + I_y(x_1,y_1) \cdot v_y = -I_t(x_1,y_1) \\
+I_x(x_2,y_2) \cdot v_x + I_y(x_2,y_2) \cdot v_y = -I_t(x_2,y_2) \\
+\vdots \\
+I_x(x_n,y_n) \cdot v_x + I_y(x_n,y_n) \cdot v_y = -I_t(x_n,y_n)
+\end{cases}
+\end{equation}
+
+Esse sistema pode ser reescrito na forma matricial:
+
+\begin{equation}
+A \cdot \vec{v} = \vec{b}
+\end{equation}
+
+com:
+
+\[
+A =
+\begin{bmatrix}
+I_x(x_1,y_1) & I_y(x_1,y_1) \\
+I_x(x_2,y_2) & I_y(x_2,y_2) \\
+\vdots & \vdots \\
+I_x(x_n,y_n) & I_y(x_n,y_n)
+\end{bmatrix}, \quad
+\vec{v} =
+\begin{bmatrix}
+v_x \\
+v_y
+\end{bmatrix}, \quad
+\vec{b} =
+-
+\begin{bmatrix}
+I_t(x_1,y_1) \\
+I_t(x_2,y_2) \\
+\vdots \\
+I_t(x_n,y_n)
+\end{bmatrix}
+\]
+
+A solução do sistema é obtida pelas equações normais dos mínimos quadrados:
+
+\begin{equation}
+\vec{v} = (A^T A)^{-1} A^T \vec{b}.
+\label{eq:lucas-kanade}
+\end{equation}
+
+A Equação~\ref{eq:lucas-kanade} fornece uma estimativa dos vetores de fluxo óptico $(u,v)$ que melhor explicam a variação de intensidade observada dentro da vizinhança considerada~\cite{sharmin2012}.
+
+
+\section{Configuração Computacional}
+
+Para garantir a reprodutibilidade dos experimentos apresentados neste trabalho, todas as análises e processamento de dados foram realizados em Python (versão 3.10) com as seguintes bibliotecas e ferramentas:
+
+\begin{itemize}
+	\item \textbf{Python}: 3.10
+	\item \textbf{PyTorch}: 2.2.0
+	\item \textbf{TorchVision}: 0.17.0
+	\item \textbf{Torchaudio}: 2.2.0
+	\item \textbf{OpenCV-Python}: $\geq$ 4.11.0
+	\item \textbf{NumPy}: 1.26.4
+	\item \textbf{Matplotlib}: 3.9.3
+	\item \textbf{Pillow}: 10.4.0
+	\item \textbf{Pandas}: 2.2.3
+	\item \textbf{Decord}: 0.6.0
+	\item \textbf{pyCRT}: versão de desenvolvimento (pyCRT-dev 2.1.1)
+	\item \textbf{OpenPyXL}: 3.1.5
+	\item \textbf{Flask}: 3.1.1
+	\item \textbf{FFmpeg}: N-120544-gea56fe60ac-20250807
+	\item \textbf{YOLOv5} \cite{yolov5}: 7.0.14
+\end{itemize}
+
+ 

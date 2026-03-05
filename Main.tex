@@ -1,0 +1,488 @@
+\documentclass[
+12pt,        % tamanho da fonte
+openright,   % capitulos comecam em paginas impares, insere paginas em branco se necessario
+oneside,     % para impressao frente e verso, comente esta linha se for imprimir só frente.
+a4paper,     % tamanho do papel
+% -- opções da classe abntex2 -- retire o comentario para obter o comportamentos
+%chapter=TITLE,         % títulos de capítulos convertidos em letras maiúsculas
+% section=TITLE,         % títulos de seções convertidos em letras maiúsculas
+% subsection=TITLE,      % títulos de subseções convertidos em letras maiúsculas
+% subsubsection=TITLE,% títulos de subsubseções convertidos em letras maiúsculas
+% -- opções do pacote polyglossia --
+% french,     % idioma adicional para hifenizacao
+% spanish,    % idioma adicional para hifenizacao
+%english,     % idioma adicional para hifenizacao
+brazil        % ultimo idioma eh o principal do documento
+%
+% ppgca.cls options
+% englishwr      % For documents written in english, remove only the coment '%'
+]{ppgca} 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{indentfirst}
+\usepackage{float}
+
+
+%%%%%%%%%%%%%%%% VERSÃO DO DOCUMENTO: ORIGINAL OU CORRIGIDA
+% Após as correções sugeridas pela banca serem efetuadas, retire os comentários 
+% da próxima linha.
+\versaodocumento{corrigida}
+
+% Este arquivo foi baseado no modelo disponível em https://www.ctan.org/pkg/abntex2.
+
+% Para gerar o indice, execute o co mando makeindex:
+% makeindex main
+
+% O preambulo deve conter o tipo do trabalho, o objetivo,
+% o nome da instituição e a área de concentração
+\preambulo{Modelo canônico de trabalho monográfico acadêmico em conformidade com
+as normas ABNT.}
+
+\addto\captionsenglish{%tps://www.ctan.org/pkg/abntex2.
+
+% Para gerar o indice, execute o comando makeindex:
+% makeindex main 
+	\renewcommand{\appendixname}{Apêndice}
+	\renewcommand{\figurename}{Fig.}%
+	\renewcommand{\contentsname}{Table of Contents}%
+}
+
+\makeatletter
+\let\c@lofdepth\relax
+\let\c@lotdepth\relax
+\makeatother
+\usepackage{subfigure}
+\usepackage{makecell}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{tabularx}
+\usepackage[justification=centering]{caption}
+\usepackage{graphicx}
+\usepackage{blindtext}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{amsmath}
+\usepackage{lipsum} 
+
+\usepackage[square,numbers,sort&compress]{natbib} % usando a referencia com [] se quiser () use comentário nessa linha  
+\bibliographystyle{abntex2-num-full} % referencia mostrando todos os autores 
+
+
+
+%---
+% Informações de dados para CAPA e FOLHA DE ROSTO
+% ---
+\title{ Métodos quantitativos para medidas do \\ tempo de enchimento capilar por imagens}
+\author{Raquel Pantojo de Souza Bachour}
+\local{Ribeirão Preto}
+\data{Agosto, 2025}
+\orientador{Prof°. Dr. George Cunha Cardoso}
+\coorientador{}
+\tipotrabalho{Tese} % Dissertação ou Tese
+
+
+\includeonly{Capitulo1,Capitulo2,Capitulo3,Capitulo4,Capitulo7,Capitulo8,Anexo,Apendice1}
+
+
+
+% ---
+% Espaçamentos entre linhas e parágrafos
+% ---
+% O tamanho do parágrafo é dado por:
+\setlength{\parindent}{1.3cm}
+\linespread{1.5}
+
+
+% Controle do espaçamento entre um parágrafo e outro:
+\setlength{\parskip}{0.2cm}  % tente também \onelineskip
+
+%#% you can change the language used (brazil) by set and uncomment the
+%#% following command:
+%\setdefaultlanguage{english}
+
+% #% Options for the \setdefaultlanguage{} can be found at
+% #% http://mirrors.ctan.org/macros/latex/contrib/polyglossia/polyglossia.pdf#page=5
+
+% ---
+% ---
+% compila o indice
+% ---
+\makeindex
+% ---
+\begin{document}
+%\setdefaultlanguage{english}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Para limpar o cabeçalho, troque \ifnum1=0 por \ifnum1=1
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\ifnum1=0
+\newcommand{\sectionbreak}{\clearpage
+\fancyhead[LE,RO]{}
+\fancyhead[RE,LO]{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}}
+\fi
+
+% ----------------------------------------------------------
+% ELEMENTOS PRÉ-TEXTUAIS
+% ----------------------------------------------------------
+% \pretextual
+
+% ---
+% Capa
+% ---
+\imprimircapa
+% ---
+%\let\cleardoublepage\clearpage
+% ---
+% Folha de rosto
+% (o * indica que haverá a ficha bibliográfica)
+% ---
+
+\imprimirfolhaderosto
+
+% ---
+
+%---
+% Imprime a folha de rosto em inglês (Opcional)
+%\coversheet
+%---
+
+% ---
+% Inserir a ficha bibliografica
+% ---
+
+% Isto é um exemplo de Ficha Catalográfica, ou ``Dados internacionais de
+% catalogação-na-publicação''. Você pode utilizar este modelo como referência.
+% Porém, provavelmente a biblioteca da sua universidade lhe fornecerá um PDF
+% com a ficha catalográfica definitiva após a defesa do trabalho. Quando estiver
+% com o documento, salve-o como PDF no diretório do seu projeto e substitua todo
+% o conteúdo de implementação deste arquivo pelo comando abaixo:
+%
+% \begin{fichacatalografica}
+%     \includepdf{fig_ficha_catalografica.pdf}
+% \end{fichacatalografica}
+
+\begin{fichacatalografica}
+        \sffamily
+        \vspace*{\fill}					% Posição vertical
+        \begin{center}					% Minipage Centralizado
+        \fbox{\begin{minipage}[c][8cm]{13.5cm}		% Largura
+        \small
+        \imprimirautor
+        %Sobrenome, Nome do autor
+
+        \hspace{0.5cm} \imprimirtitulo.
+        \imprimirlocal, \imprimirdata.
+
+        \hspace{0.5cm} \thelastpage p. : il.; 30 cm.\\
+
+        \hspace{0.5cm}
+        \parbox[t]{\textwidth}{\imprimirtipotrabalho\ apresentada à
+          Faculdade de Filosofia, Ciências e Letras \\
+          de Ribeirão Preto da USP, como parte das exigências para \\
+          a obtenção do título de Doutor em Ciências, \\
+          Área: Física Aplicada à Medicina e Biologia.}\\
+
+        \hspace{0.5cm} \imprimirorientadorRotulo~\imprimirorientador\\
+
+        \hspace{0.5cm}
+                1. \textit{Câmera RGB Tempo de Enchimento Capilar} 
+                2. \textit{Imagens de pele}. 
+                3. \textit{Métodos ópticos quantitativos}.
+                4. \textit{Tempo de Enchimento Capilar}.
+        \end{minipage}}
+        \end{center}
+      \end{fichacatalografica}
+      \cleardoublepage
+
+
+
+% ---
+% Inserir folha de aprovação
+% ---
+
+% Isto é um exemplo de Folha de aprovação, elemento obrigatório da NBR
+% 14724/2011 (seção 4.2.1.3). Você pode utilizar este modelo até a aprovação
+% do trabalho. Após isso, substitua todo o conteúdo deste arquivo por uma
+% imagem da página assinada pela banca com o comando abaixo:
+%
+
+\begin{folhadeaprovacao}
+	
+	\begin{center}
+		{\theauthor}
+		
+		\vspace*{\fill}\vspace*{\fill}
+		\thetitle
+		\vspace*{\fill}
+		
+		\hspace{.45\textwidth}
+		\begin{minipage}{.5\textwidth}
+			\descriptionsimple
+		\end{minipage}%
+		\vspace*{\fill}
+	\end{center}
+
+	
+	\assinatura{\textbf{\thesupervisorlabel:} \\ Prof°. Dr. George Cunha Cardoso \\ Departamento de Física, FFCLRP, Universidade de São Paulo – USP}
+	
+	\assinatura{\textbf{Prof°. Dr.} \\ Alexandre Souto Martinez \\ Departamento de Física, FFCLRP, Universidade de São Paulo – USP}
+	\assinatura{\textbf{Prof°. Dr.} \\ Glauber José Ferreira Tomaz da Silva \\ Instituto de Física, Universidade Federal de Alagoas}
+	\ifthenelse{\equal{\imprimirtipotrabalho}{Tese}}{
+		\assinatura{\textbf{Prof°. Dr.} \\ Thiago Martini Pereira \\ Programa de Engenharia Biomédica/Biofotônica, Universidade Federal de São Paulo}
+	}{}
+	
+	\begin{center}
+		\vspace*{0.5cm}
+		{\large\imprimirlocal}
+		\par
+		{\large\imprimirdata}
+		\vspace*{1cm}
+	\end{center}
+	
+\end{folhadeaprovacao}
+% ---
+
+% ---
+% Dedicatória
+% ---
+
+\begin{dedicatoria}
+   \vspace*{\fill}
+   \centering
+   \noindent
+   \textit{
+ Dedico aos meus pais Donisete Luis de Souza e Vilma Pantojo de Souza, que com amor, dedicação e inúmeros sacrifícios, sempre me ensinaram o verdadeiro valor da educação.
+Agradeço por todo empenho para que eu tivesse acesso ao melhor ensino, por vibrarem comigo a cada conquista e, sobretudo, por sempre estarem de joelhos dobrados em oração.
+Se mais uma etapa da minha vida e da minha carreira está sendo concluída, devo isso a vocês. 
+   } \vspace*{\fill}
+\end{dedicatoria}
+
+% ---
+
+% ---
+% Agradecimentos
+% ---
+\begin{agradecimentos}[Agradecimentos]
+
+Toda honra e toda glória sejam dadas a Deus, por ter me concedido sabedoria e sustento ao longo desta etapa da minha vida.
+
+Agradeço a todos os funcionários do Departamento de Física, por proporcionarem um ambiente acolhedor e de qualidade, essencial para o desenvolvimento desta pesquisa.
+
+Ao professor George Cunha Cardoso, minha profunda gratidão pela orientação dedicada, exemplo de cientista e pesquisador por excelência. Sua orientação e apoio foram fundamentais para a realização deste trabalho.
+
+Agradeço ao professor Norimichi Tsumura da Universidade de Chiba pelas orientações durante todos esses anos.  
+
+Agradeço, em especial, aos meus pais, Donisete Luís de Souza e Vilma Pantojo de Souza, por todo amor, apoio e pelos valores que me transmitiram. 
+Às minhas tias, tios e primos, que sempre estiveram presentes, ensinando-me o valor da família.
+
+À minha irmã, Débora Pantojo de Souza, por me inspirar com sua coragem e por mostrar que é possível trilhar o caminho da pós-graduação.
+
+Ao meu amor, Bassam Bachour Júnior, por estar sempre ao meu lado, incentivando-me, trazendo paz nos momentos difíceis, motivando-me nos dias de desânimo e, com tanto carinho, cuidando de mim com seus almoços e cafés. Seu amor me nutriu em todos os sentidos.
+
+Ao Christian Tolentino Dominguez, Eduardo Lopes Dias, Natan Xavier Seragioli, Vanessa Lima e Pedro Augusto Marques, pelas valiosas contribuições intelectuais, pelos debates científicos e pelo apoio na aquisição e no processamento das imagens.
+
+Aos meus sogros Bassam Bachour e Áurea Claro Bachour minha profunda gratidão pelos 10 anos de apoio incondicional, por todo o cuidado, que sempre me ofereceram com tanto carinho.
+
+Aos amigos dessa jornada, Luismar Barbosa da Cruz Júnior, Danielly Christine Adriani Maia Mota, Matheus Telka, Marina Ribeiro Batistuti, Ricardo Estéfani França Rocha, Miriã dos Santos Godoi e Niele Dias Mendes, que entre cafés e conversas contribuíram significativamente para o aprimoramento desta pesquisa.
+
+Aos meus compadres, Guilherme Pilotto Fernandes e Jaqueline Fernandes, por estarem sempre presentes em conversas e orações.
+
+Aos funcionários do Departamento de Física, em especial à Nilza Marina Leone Marino, e aos técnicos Carlos Renato e Sergio Bueno (Serginho), minha total admiração e reconhecimento pelo trabalho exemplar.
+
+Minha eterna gratidão a todos os voluntários que gentilmente disponibilizaram seu tempo para que esta pesquisa pudesse ser realizada.
+
+Este trabalho foi realizado com apoio da Coordenação de Aperfeiçoamento de Pessoal de Nível Superior – Brasil (CAPES) – Código de Financiamento 001.
+
+
+
+
+\vfill
+
+\begin{flushright}
+	
+\end{flushright}
+\end{agradecimentos}
+% ---
+
+% ---
+% Epígrafe
+% ---
+
+% ---
+
+% ---
+% RESUMOS
+% ---
+
+% resumo em português
+% remover se o documento for em inglês
+\setlength{\absparsep}{18pt} % ajusta o espaçamento dos parágrafos do resumo
+
+
+\begin{resumo}[Resumo]
+\noindent BACHOUR, R.P.S. \textbf{Métodos quantitativos para medidas do tempo de enchimento capilar por imagens.} 2025. 194p. Tese de Doutorado (Programa de Pós-Graduação em Física Aplicada à Medicina e Biologia) - Faculdade de Filosofia, Ciências e Letras, Universidade de São Paulo, Ribeirão Preto - SP, 2025.
+\\
+
+\noindent O Tempo de Enchimento Capilar (sigla CRT, do inglês \textit{Capillary Refill Time}) é um indicador fisiológico amplamente utilizado na avaliação da perfusão tecidual periférica e do estado circulatório, quantificando o tempo de retorno da coloração da pele após compressão.
+Tradicionalmente, o CRT é avaliado por inspeção visual e reconhecido por sua importância em protocolos de triagem e emergências médicas. No entanto, a aplicação clínica apresenta limitações relacionadas à subjetividade e à influência de fatores externos, como a iluminação ambiente e as características fisiológicas individuais.
+Neste estudo, propõe-se uma abordagem quantitativa baseada em vídeos da pele durante o teste do CRT no antebraço com câmeras RGB.
+Desenvolvemos um modelo físico do fluxo capilar, demonstrando que alterações nas concentrações dos principais cromóforos da pele, melanina e hemoglobina, impactam diretamente os valores de CRT. 
+Dentre os modelos utilizados para quantificação do CRT, o modelo matemático adaptativo \textit{pCRT} (do inglês \textit{polarized Capillary Refill Time}) foi o modelo que melhor descreve o tempo de retorno da cor da pele. 
+Foram investigados espaços de cor e modelos matemáticos visando reduzir a variância e melhorar a quantificação do CRT.
+O \textit{pCRT} é robusto a compressão de vídeo (de \texttt{.wmv} para \texttt{.mp4}), com Razão Sinal-Ruído de Pico (PSNR, do inglês \textit{Peak Signal-to-Noise Ratio}) de até 46 dB.
+Com essa compressão, o CRT preserva correlação (r = 0,945; p < 0,001) com o CRT determinado pelo vídeo original. 
+Porém, o controle de exposição e balanço de branco, impactam significativamente a acurácia na quantificação do CRT.
+As imagens adquiridas com câmeras sem controle de parâmetros resultaram em artefatos e medições imprecisas, especialmente em participantes com fototipos elevados.
+A operação do CRT permite criar uma condição onde a hemoglobina é extremamente reduzida, além da condição com presença de melanina total. 
+Com isso, obtivemos um método para quantificar melanina e hemoglobina total dos participantes.
+Para tal usamos um modelo fenomenológico baseado na Lei de Beer-Lambert. 
+Desenvolveu-se um aplicativo móvel integrado a uma interface computacional capaz de quantificar automaticamente o CRT a partir de vídeos enviados pelo usuário, com funcionalidades de login, cadastro, aquisição, processamento prevê a exibição dos resultados em tempo real. 
+O sistema se apresenta como uma ferramenta viável para uso clínico remoto ou domiciliar.
+Adicionalmente, foi projetado um dispositivo instrumental para mensuração do CRT em regiões da sola do pé, atualmente em processo de patenteamento junto à Agência USP de Inovação. 
+Em conclusão, este trabalho contribui para a padronização da avaliação do CRT, com potencial para aprimorar o diagnóstico e apoiar decisões médicas, inclusive em contextos com recursos limitados.
+
+
+
+\noindent \textbf{Palavras-chave:} Câmera RGB; Imagens de pele; Métodos ópticos quantitativos; Tempo de Enchimento Capilar
+
+\end{resumo}
+
+
+% resumo em inglês
+\begin{resumo}[Abstract]
+
+\noindent BACHOUR, R.P.S. \textbf{
+Imaging-based quantitative methods for measuring capillary refill time}. 2025. 194p. Thesis (Ph.D. Degree - Postgraduate program in Physics Applied to Medicine and Biology) - Faculty of Philosophy, Science and Letters, University of São Paulo, Ribeir\~{a}o Preto - SP, 2025.
+
+
+\noindent Capillary Refill Time (CRT) is a widely used physiological indicator for assessing peripheral tissue perfusion and circulatory status, quantifying the time required for skin coloration to return following compression. 
+Traditionally, CRT is evaluated through visual inspection and is recognized for its importance in triage protocols and medical emergencies. 
+However, its clinical application is limited by subjectivity and susceptibility to external factors, such as ambient lighting and individual physiological characteristics.
+In this study, we propose a quantitative approach based on skin videos captured during the CRT test on the forearm using RGB cameras. We developed a physical model of capillary flow, demonstrating that variations in the concentrations of the main skin chromophores, melanin and hemoglobin, directly affect CRT values.
+Among the models employed for CRT quantification, the adaptive mathematical model \textit{pCRT} (polarized Capillary Refill Time) most accurately describes the skin color recovery dynamics.
+Color spaces and mathematical models were investigated to reduce variance and enhance CRT quantification. The \textit{pCRT} model proved robust to video compression (from \texttt{.wmv} to \texttt{.mp4}), achieving a Peak Signal-to-Noise Ratio (PSNR) of up to 46~dB. Following this compression, CRT measurements maintained a strong correlation with those obtained from the original videos ($r = 0.945$; $p < 0.001$). Nevertheless, exposure and white balance control significantly affect the accuracy of CRT quantification. Images acquired with cameras lacking parameter control produced artifacts and imprecise measurements, particularly in participants with higher Fitzpatrick phototypes.
+The CRT procedure also allows for generating conditions in which hemoglobin is substantially reduced, in addition to conditions of full melanin presence. This enabled the development of a method to quantify participants’ total melanin and hemoglobin content using a phenomenological model based on the Beer-Lambert law.
+Furthermore, a mobile application integrated with a computational interface was developed to automatically quantify CRT from user-submitted videos, featuring login, registration, acquisition, and processing capabilities, and providing real-time display of results. This system presents a viable tool for remote or home-based clinical care. Additionally, an instrumental device for CRT measurement in plantar regions of the foot was designed and is currently undergoing patenting with the USP Innovation Agency.
+In conclusion, this work contributes to the standardization of CRT assessment, with the potential to enhance diagnosis and support medical decision-making, including in resource-limited settings.
+
+
+
+
+\noindent \textbf{Keywords:} Capillary Refill Time; Quantitative Optical Methods; RGB Camera; Skin Imaging; 
+
+
+
+\end{resumo}
+
+
+
+% ---
+% inserir lista de figuras
+% ---
+\pdfbookmark[0]{\listfigurename}{lof}
+\listoffigures*
+\cleardoublepage
+% ---
+
+% ---
+% inserir lista de quadros (opcional)
+% ---
+% \pdfbookmark[0]{\listofquadrosname}{loq}
+% \listofquadros*
+% \cleardoublepage
+% ---
+
+% ---
+% inserir lista de tabelas
+% ---
+\pdfbookmark[0]{\listtablename}{lot}
+\listoftables*
+\cleardoublepage
+% ---
+
+% ---
+% inserir lista de abreviaturas e siglas
+% ---
+\begin{comment}
+\begin{siglas}
+
+    \item[CRT] Tempo de Enchimento Capilar 
+    \item[RGB] Canais Vermelho, Verde e azul 
+    \item[OCT] Tomografia de coerência Óptica
+    \item[SNR] Relação Sinal Ruido
+    \item[ROI] Região de interesse 
+    \item[FBG] Fibra de Bragg 
+    \item[ITAº] \textit{Individual Typology Angle}
+    \item[PSNR] \textit{Peak Signal-to-Noise Ratio}
+
+  
+  
+  
+
+\end{siglas}
+% ---
+
+% ---
+% inserir lista de símbolos
+% ---
+\begin{simbolos}
+    
+    \item[$\gamma$] Coeficiente de Correção gama.
+
+
+\end{simbolos}[
+\end{comment}
+% ---
+
+% ---
+% inserir o sumario
+% ---
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
+% ---
+% ----------------------------------------------------------
+% ELEMENTOS TEXTUAIS
+% ----------------------------------------------------------
+\textual
+
+% ----------------------------------------------------------
+
+
+\include{Capitulo1} %Contextualização e Objetivos
+\include{Capitulo2} % 2 - CRT e diferentes formas de quantificar 
+\include{Capitulo3} % Capitulo 3 - 
+
+\include{Capitulo4} % Capitulo 4  - fatores técnicos na aquisição dos videos
+%\include{Capitulo6} % Capitulo 6  - compressão
+\include{Capitulo7} % Capitulo 7  - APP
+\include{Capitulo8} % Capitulo 8 - Conclusão
+
+
+
+\appendix
+\include{Apendice1}
+\include{Anexo} % Anexo 1- TLCE
+
+% ----------------------------------------------------------
+% ELEMENTOS PÓS-TEXTUAIS
+% ----------------------------------------------------------
+% Retire o comentário somente se o padrão exigir que daqui para a
+% frente não haja número de páginas.
+%\postextual
+% ----------------------------------------------------------
+
+% ------
+
+%\bibliographystyle{abntex2-num}
+\bibliography{referencias}
+
+%\include{Publications.tex}
+
+
+\phantompart
+\printindex
+%---------------------------------------------------------------------
+\end{document}

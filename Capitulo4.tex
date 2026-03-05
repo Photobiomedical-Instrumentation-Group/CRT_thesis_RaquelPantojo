@@ -1,0 +1,503 @@
+\chapter{Fatores de Aquisição e Processamento de Vídeo que Afetam a Quantificação do CRT}
+\label{ch:cap4}
+
+
+
+Neste capítulo será apresentado um estudo investigativo sobre os fatores que influenciam a acurácia da quantificação do CRT durante a aquisição e o processamento de vídeos. 
+Em particular, serão explorados os impactos de algoritmos automáticos das câmeras, como balanço de branco, exposição e correção gama, bem como os efeitos da compressão de vídeos e a escolha da ROI.
+O objetivo deste estudo é identificar e quantificar as principais fontes de erro que interferem na medição do CRT, oferecendo diretrizes para aprimorar a robustez e a validade das metodologias utilizadas em cenários de aquisição com câmeras de dispositivos móveis.
+
+\section{Introdução}
+
+A quantificação do CRT obtida por meio do processamento de vídeos, pode ser influenciada por fatores como calibração de câmera e iluminador, seleção da ROI e compressão de imagens emergem como variáveis críticas capazes de comprometer a precisão diagnóstica \cite{Chaabouni2016, Patidar2020, Singh2022}, demandando investigação sistemática para validação metodológica. Por exemplo, autoexposição, balanço de branco, autofoco e correção gama automático, introduzem não-linearidade nas intensidades das imagens.
+
+Cada iluminador possui uma cor predominante, ou seja, não é luz branca.
+Essa cor da luz do iluminador é caracterizada pela temperatura de um corpo negro ideal que emite radiação luminosa com espectro mais próximo ao dessa luz \cite{Pasquali2020}. 
+Durante a aquisição de imagens, a temperatura do iluminante afeta diretamente as cores observadas nos objetos iluminados \cite{Pasquali2020}. 
+No caso da pele humana, a cor observada é determinada tanto pelas características da iluminação utilizada quanto pela quantidade de luz absorvida pelos tecidos \cite{Pasquali2020}. 
+
+Para que uma imagem apresente fidelidade de cor, é necessário compensar o ganho dos canais R,G,B para adapta-los a temperatura da luz ambiente.
+Esse procedimento é conhecido como balanço de branco (sigla WB, do inglês \textit{white balance}). 
+O WB consiste na calibração do ponto de branco da imagem, com o objetivo de reproduzir o branco natural sob diferentes condições de iluminação, garantindo assim uma representação mais precisa e realista das cores \cite{Pasquali2020}.
+Esse ajuste é fundamental na prática clínica na aquisição de imagens da pele, ou lesão  \cite{Pasquali2020}. 
+A maioria dos dispositivos tem por predefinição uma configuração automática de balanço de branco, o que pode nem sempre entregar cores precisas \cite{Skandarajah2014}.
+
+A exposição automática é outro parâmetro que pode influenciar a aquisição dos vídeos e gerar alterações na quantificação do CRT.
+Câmeras automáticas ajustam-se para obter a melhor exposição, modificando a abertura da lente, a velocidade do obturador e a sensibilidade do sensor \cite{Pasquali2020}. 
+Esses três parâmetros são fundamentais para garantir uma imagem com boa aparência, profundidade de campo adequada e nitidez \cite{Pasquali2020}. 
+Caso a imagem esteja muito escura, uma compensação positiva de exposição a clareia, enquanto uma compensação negativa a escurece.
+
+
+A correção não-linear gama ajusta o brilho e o contraste de imagens digitais para otimizar a percepção visual \cite{severoglu2025}.
+Originalmente concebida para calibrar a tonalidade das imagens exibidas 
+nas primeiras TVs, essa técnica ajusta os dados da imagem de acordo com a resposta gama da tela, garantindo uma reprodução tonal mais fiel à percepção humana \cite{sui2025}. 
+Para uso de câmeras como sensores quantitativos de luz, a inversão da correção gama tornou-se essencial para a compensação das não linearidades  da imagem \cite{wang2004,quintana2011}.
+
+Outro problema no armazenamento de imagens, que deve ser investigado é a compressão dos vídeos \cite{bourai2024}.
+A compressão otimiza o armazenamento \cite{Chaabouni2016} entretanto, introduz artefatos que podem alterar padrões temporais e espaciais críticos para o cálculo do CRT.
+Estudos prévios demonstram que codecs como JPEG, MPEG e H.264 afetam métricas de qualidade como por exemplo, PSNR (do inglês, \textit{Peak Signal-to-Noise Ratio})
+\cite{Chaabouni2016,amancio2006, guionnet2022}
+em imagens dermatológicas, como a detecção de melanoma \cite{DeAgustn2008,RaflyMumtaz2024}. 
+
+
+Softwares nativos de gravação em celulares geralmente aplicam processamentos automáticos para aprimorar a nitidez visual da imagem \cite{Skandarajah2014}.
+Nesses dispositivos, observa-se que parâmetros como exposição, autofoco e balanço de branco muitas vezes não podem ser ajustados manualmente pelo usuário. 
+O ajuste automático do balanço de branco e da exposição pode introduzir artefatos na imagem, especialmente em análises temporais. 
+Isso ocorre porque a ausência de controle manual sobre esses parâmetros altera dinamicamente a reprodução das cores ao longo do tempo, gerando flutuações nos valores dos canais RGB que comprometem a quantificação precisa do CRT.
+Apesar da relevância desses fatores, não foram encontrados estudos na literatura que avaliem especificamente o impacto do balanço de branco e exposição na quantificação do CRT.
+
+
+
+Neste capítulo, investigamos os parâmetros que influenciam o CRT durante a aquisição das imagens utilizando uma câmera de celular padrão e imagens adquiridas com controle de exposição e balanço de branco, também analisamos o impacto da correção gama sobre os valores de CRT.
+A correção gama foi aplicada para compensar não linearidades propositalmente introduzida nas imagens produzidas pela câmera.
+Além disso, exploramos como fatores como compressão de vídeos e o tamanho da ROI podem afetar a precisão das medições.
+O objetivo deste estudo, foi identificar e quantificar as principais fontes de erro que interferem no sinal do CRT durante a aquisição e processamento das imagens, fornecendo diretrizes para aprimorar a robustez e a validade das metodologias empregadas no cálculo do CRT.
+
+
+
+\section{Metodologia}
+\subsection{Compressão dos vídeos}
+
+A compreensão dos fatores que podem influenciar os vídeos adquiridos durante o teste de CRT é fundamental, especialmente no que se refere à compressão das imagens no momento do armazenamento. 
+Os vídeos capturados pela \textit{webcam} (modelo \textit{Logitech} C525) foram salvos no formato \texttt{.wmv}, enquanto aqueles obtidos por dispositivos móveis utilizaram o formato \texttt{.mp4}. 
+Dessa forma, foi realizada uma análise de compressão dos vídeos em formato \texttt{.wmv}, que foram convertidos para \texttt{.mp4}, a fim de verificar se o processo de compressão influenciava os valores estimados de CRT. 
+As compressões aplicadas foram com perdas (\textit{lossy}), utilizando o codec \texttt{libx264}, o que pode impactar a qualidade das análises subsequentes.
+
+Nesta análise, os vídeos originalmente em formato \texttt{.wmv} foram convertidos para \texttt{.mp4}, utilizando o codec H.264 e um fator de compressão definido pelo \textit{Constant Rate Factor} (CRF) igual a 23.
+Este valor foi selecionado por representar um excelente balanço entre qualidade visual e taxa de compressão \cite{ffmeg}, relevante para aplicações de telemedicina.
+Optamos por esse formato de compressão por ser amplamente utilizado \cite{guionnet2022, Ibraheem2024}. 
+A conversão foi realizada com a biblioteca \texttt{ffmpeg} do Python. 
+A perda de informação dos vídeos comprimidos foi verificada por meio da avaliação da qualidade da compressão utilizando a métrica PSNR \cite{Gonzalez2018} e da quantificação do CRT pelo modelo \textit{pCRT}. 
+O PSNR quantifica a qualidade da compressão em termos do erro quadrático médio (MSE, do inglês \textit{Mean Squared Error}) definido pela equação:
+\begin{equation}
+\text{PSNR} = 10 \times \log_{10} \left( \frac{\text{Pixel}_{\text{max}}^2}{\text{MSE}} \right)
+\label{eq:psnr}
+\end{equation}
+onde $\text{Pixel}_{\text{max}}$ representa o valor máximo de intensidade (255, no caso de imagens de 8 bits) e o MSE é calculado como:
+\begin{equation}
+\text{MSE} = \frac{1}{m \cdot n} \sum_{i=1}^{m} \sum_{j=1}^{n} \left( I_0(i,j) - I_1(i,j) \right)^2
+\label{eq:mse}
+\end{equation}
+onde \( m \) e \( n \) representam, respectivamente, o número de linhas e colunas da imagem, \( I_0(i,j) \) é o valor do pixel na posição \( (i,j) \) da imagem original, e \( I_1(i,j) \) é o valor correspondente na imagem reconstruída. O MSE mede a diferença média entre os pixels das duas imagens.
+
+O PSNR é uma métrica usada para medir a qualidade de uma imagem ou vídeo comprimido em relação à versão original e quantifica a diferença entre o sinal (imagem ou vídeo original) e o ruído (erro introduzido pela compressão ou outras distorções), sendo um indicador da qualidade da compressão ou do processo de codificação \cite{Gonzalez2018}.
+
+As faixas de interpretação dos valores de PSNR são:
+\begin{itemize}
+    \item PSNR $>$ 40 dB: Compressão de alta qualidade, com distorções mínimas e imperceptíveis.
+    \item 30 dB $<$ PSNR $\leq$ 40 dB: Compressão razoável, com distorções visíveis, mas aceitáveis para muitas aplicações.
+    \item PSNR $<$ 20 dB: Compressão de baixa qualidade, com distorções muito perceptíveis.
+\end{itemize}
+
+A avaliação da métrica PSNR foi realizada apenas na ROI, ou seja, na área da imagem utilizada para o cálculo do CRT. 
+Para a análise estatística, foi utilizada a análise de Bland-Altman, comparando os valores de CRT obtidos nos vídeos no formato \texttt{.wmv} com os valores de CRT obtidos nos vídeos no formato \texttt{.mp4}.
+O código utilizado para a análise está disponível no repositório do GitHub: \url{https://github.com/Photobiomedical-Instrumentation-Group/pCRT_OthersMethods/blob/main/processCRT_CompressionImagens.py}.
+
+
+\subsection{Escolha do tamanho da ROI}
+
+Foi avaliada a influência do tamanho da ROI nos valores do CRT. Como a distância entre a câmera, o antebraço e o sistema de iluminação foi mantida fixa, optou-se por utilizar o tamanho da área de compressão como referência para definir as dimensões das ROIs, possibilitando a comparação entre diferentes regiões. Para essa análise, foram consideradas três dimensões distintas de ROI, conforme ilustrado na Figura~\ref{figcap4:fig26}:
+
+
+\begin{itemize}
+    \item \textbf{ROI 1} – Corresponde a 100\% da área da ponteira do cilindro de compressão: Delimita a região de branqueamento diretamente induzida pela compressão;
+    \item \textbf{ROI 2} – Corresponde a aproximadamente 400\% da área da ponteira do cilindro de compressão: Engloba a ponteira do cilindro e uma região adjacente ao redor;
+    \item \textbf{ROI 3} – Corresponde a aproximadamente 1600\% da área da ponteira do cilindro de compressão: Abrange toda a área da ponteira, bem como uma região mais ampla do antebraço.
+\end{itemize}
+
+
+
+\begin{figure}[h]
+\centering
+    \includegraphics[width=\linewidth]{Figures/FigCap4/Figura26.png} 
+    \caption{
+	Imagem da face volar do antebraço mostrando a área de compressão para a seleção das diferentes ROIs. 
+	a) Imagem de um participante típico durante o teste do CRT.
+	b) Imagem dos diferentes tamanhos de ROI. 
+	O retângulo verde representa a ROI selecionada para análise, variando entre a área correspondente à ponteira do cilindro de compressão (ROI 1), uma região ampliada adjacente (ROI 2) e a captura do antebraço completo (ROI 3).    
+    Fonte: Autoria Própria.}
+    \label{figcap4:fig26}
+\end{figure}
+
+
+As três regiões foram centralizadas em um mesmo ponto de referência, definido manualmente com base no centro geométrico do cilindro de compressão. 
+A ROI 1 foi projetada para isolar a área de branqueamento, enquanto as ROIs 2 e 3 incluíram áreas periféricas para investigar possíveis heterogeneidades.
+Para cada configuração de ROI, foi quantificado o CRT. 
+Os dados foram coletados de um grupo de 32 participantes, submetidos a cinco aplicações consecutivas de pressão, cada uma com intensidade de 7~kPa.
+As imagens foram adquiridas por meio de uma câmera \textit{webcam} (modelo \textit{Logitech} C525), utilizando um sistema de iluminação baseado em LED branco (iluminador D65 – Taschibra TKL 90, 14~W, 6500~K) e filtros polarizadores aplicados tanto à câmera quanto à fonte de luz~\cite{Bachour2023}. 
+O iluminador D65 foi empregado sem a medição da distribuição espectral de potência e sem a correção da sensibilidade espectral do sensor. Estudos futuros deverão contemplar tais medições, bem como a análise segundo diferentes fototipos. 
+O objetivo desta análise consistiu em investigar se o aumento da área da ROI influencia os valores estimados de CRT, além de avaliar a viabilidade computacional de cada configuração.
+
+
+\subsection{Calibração da cor com a correção gama ($\gamma$)}
+\label{cap5:gama}
+A correção gama é uma técnica amplamente utilizada na modificação de histogramas para o ajuste do brilho e do contraste de imagens digitais. 
+A aplicação dessa correção ajusta a distribuição dos tons de cinza, principalmente nas regiões escuras da imagem, influenciando diretamente a percepção das informações visuais contidas na mesma.
+
+A Lei de Steven \cite{Stevens1957}
+descreve a relação psicofísica entre a intensidade luminosa física
+(\(I_{observada} \)), 
+e a intensidade percebida (\(I_{percebida} \)), expressa pela equação: 
+\begin{equation}
+I_{percebida} = k_s . (I_{observada})^n
+\end{equation}
+em que \(k_s\) corresponde a uma constante de proporcionalidade e
+\(n\) é um expoente  relacionado à sensibilidade perceptual. 
+Para estímulos de brilho, \(n\) assume valores no intervalo 
+\(0,3 \leq n \leq 0,5\)
+indicando que a percepção humana é mais acentuada em regiões escuras, onde pequenas variações de intensidade são mais discrimináveis do que em regiões claras para uma mesma diferença física.  
+Significa que o ser humano distingue melhor duas regiões escuras que duas regiões claras, similar a uma sensibilidade logarítmica. 
+
+Para otimizar a visualização por observadores humanos, a intensidade apresentada em cada pixel da imagem ($I$) é obtida a partir de uma transformação não-linear da irradiância incidente ($I_{\text{linear}}$, em $W/m^2$) no sensor da câmera. Essa transformação é chamada de \textit{correção gama} e segue a relação:
+\begin{equation}
+	I_{\text{imagem}} \propto I_{\text{linear}}^{\gamma},
+	\label{eq:gamma_visualizar}
+\end{equation}
+em que $\gamma$ é tipicamente $2{,}2$, situando-se em geral no intervalo $1 \leq \gamma \leq 3$. Idealmente, $\gamma$ corresponderia a $1/n$, conforme a lei de Stevens, de modo a maximizar a percepção de detalhes por humanos.  
+
+Para que as imagens possam ser utilizadas em análises quantitativas de irradiância, essa não linearidade deve ser corrigida. Um procedimento, denominado correção gama inversa ou linearização da imagem, onde o valor de $\gamma$ é determinado e usado para restaurar a linearidade entre a intensidade dos pixels e a irradiância incidente no sensor CMOS.  
+
+A determinação do parâmetro $\gamma$ é realizada por meio de imagens de referência obtidas com \textit{color targets}, contendo \textit{patches} em tons de cinza distribuídos ao longo de diferentes valores de L*, do mínimo ao máximo imprimível. Para cada \textit{patch}, a intensidade média dos pixels na imagem é representada graficamente em função do valor L* medido, e um ajuste pela Equação~\ref{eq:gamma_visualizar} permite estimar $\gamma$.  
+
+Com $\gamma$ determinado, aplica-se a correção gama inversa, onde obtém-se intensidades $I_{linear}$ para um valor qualquer de intensidade de pixel da imagem produzida pelo sistema e configurações da câmera:
+\begin{equation} 
+	I_{\text{linear}} = 255 \cdot \left(\frac{I_\text{imagem}}{255}\right)^{1/\gamma} ,
+	\label{eq:correcao_gamma} 
+\end{equation}
+onde o valor 255 corresponde ao valor máximo em imagens digitais de 8 bits por canal. Esse procedimento produz intensidades de pixel linearmente proporcionais à irradiância no pixel correspondente no sensor CMOS.
+
+
+Para a determinação do parâmetro $\gamma$, foi empregado um \textit{color targets} desenvolvido pela Universidade de Chiba sob a supervisão do Prof. Norimichi Tsumura \cite{Takahashi2020}, como mostrado na Figura~\ref{figcap5:fig2}. 
+O \textit{color targets} consiste em 30 \textit{patches} coloridos projetados para representar tonalidades específicas de pele humana e mucosa lingual, incluindo uma escala de cinza com seis níveis (numerados de 1 a 6 na Figura~\ref{figcap5:fig2}b).
+O \textit{color targets} possui QR-Code (ArUco) integrado para identificação automática dos \textit{patches}.
+A calibração do \textit{color targets} foi realizada com um espectrofotômetro (Delta Vista, com faixa espectral: 400–780~nm, $\Delta E < 0{,}6$; para mais informações veja o Anexo \ref{anx:anexo2}), seguindo a calibração informada pelo fabricante. 
+
+O valor de $L^*a^*b^*$ (espaço CIELAB) de cada um dos seis \textit{patches} cinza no \textit{color targets} foi obtido da média de três repetições de medidas $L^*a^*b^*$ com o espectrofotômetro. 
+Os valores médios de $L^*$ (luminância), $a^*$ (eixo verde-magenta) e $b^*$ (eixo azul-amarelo) foram convertidos para o espaço de cor RGB (sRGB, D65). 
+
+A correção gama foi determinada utilizando os \textit{patches} cinza do \textit{color chart} mediante aplicação de regressão não-linear. 
+O modelo relaciona os valores RGB dos \textit{patches} cinza adquiridos na imagem ($I_{RGB}^{\text{imagem}}$) com os valores de referência obtidos por meio de um espectrômetro ($I_{RGB}^{\textit{patch}}$), conforme ilustrado na Figura~\ref{figcap5:fig2}.  
+Para cada canal RGB, ajustou-se o seguinte modelo paramétrico \cite{Takahashi2020}:
+\begin{equation}
+	\begin{aligned}
+		I_R^{\text{imagem}} &= a_R \cdot (I_R^{\textit{patch}})^\gamma + b_R,\\
+		I_G^{\text{imagem}} &= a_G \cdot (I_G^{\textit{patch}})^\gamma + b_G,\\
+		I_B^{\text{imagem}} &= a_B \cdot (I_B^{\textit{patch}})^\gamma + b_B,
+	\end{aligned}
+	\label{eq:gamma_fit}
+\end{equation}
+onde $I_{RGB}^{\text{imagem}}$ é a intensidade de cada canal RGB nos \textit{patches} cinza da imagem;  
+$I_{RGB}^{\text{ref}}$ é a intensidade de cada canal RGB nos \textit{patches} adquiridos pelo colorímetro;  
+$\,a_i$ e $b_i$ $(i=R,G,B)$ são os coeficientes obtidos na regressão, e $\gamma$ é o fator de correção gama determinado no ajuste.
+Código em Python disponível em: \url{https://github.com/Photobiomedical-Instrumentation-Group/gamma-correction}.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Figures/FigCap5/Figura2.png} 
+    \caption {
+    	\textit{Color targets} para aquisição do parâmetro gama ($\gamma$). 
+     Extração de dados para calibração: Leitura dos \textit{patches} da imagem digital e dos valores de referência obtidos via espectrofotômetro.
+  O \textit{color target} é composto por 30 \textit{patches} coloridos (incluindo 6 níveis de cinza). 
+  O QR-Code ArUco, integrado nos cantos superior e inferior, permite a correção geométrica automática da imagem. 
+  As caixas indicam as regiões de amostragem.
+     Fonte: Autoria Própria.
+     }
+    \label{figcap5:fig2}
+\end{figure}
+
+
+Durante as aquisições das imagens, os \textit{color targets} foram posicionados ao lado do antebraço do participante, em uma região plana e livre de sombras projetadas, assegurando iluminação uniforme sobre a superfície de referência. 
+
+
+Para verificar a variabilidade do posicionamento dos \textit{color targets}, realizamos um estudo em paralelo adquirindo imagens dos \textit{color targets} em quatro posições diferentes (rotações de $0^\circ$, $90^\circ$, $180^\circ$ e $270^\circ$), mantendo-se a uma distância fixa da câmera.
+
+
+
+Os valores de gama obtidos utilizando a lâmpada LED (iluminador D65 – Taschibra TKL 90, 14~W, 6500~K) foram de: 1,8 para a câmera \textit{webcam} (modelo \textit{Logitech} C525); 1,3 para a câmera padrão (sem controle de balanço de branco e exposição) do celular Xiaomi Redmi Note 12s; e 1,26 para o celular Motorola (Modelo G52).
+
+
+
+\subsubsection{Análise de gama em diferentes fototipos}
+
+Para avaliar o efeito do parâmetro gama nos valores de CRT em participantes com diferentes fototipos (Fitzpatrick I–II, III–IV e V–VI), foi aplicada diretamente ao modelo fenomenológico (Equação~\ref{eqcap2:feno}), a transformação de potência (gama).
+Esta abordagem permite isolar o impacto da não linearidade gama na dinâmica temporal.
+De modo que a intensidade da luz refletida passa a ser descrita pela Equação \ref{eq:eqmelgama}:
+\begin{equation}
+I(t)^\gamma = \left[ I_{BSL} + I_{RLX} \cdot \exp\left(\frac{-t}{\tau}\right) \right]^\gamma.
+\label{eq:eqmelgama}
+\end{equation}
+
+Organizando os termos:
+\begin{equation}
+I(t)^\gamma = I_{BSL}^\gamma \left[1 + \left(\frac{I_{RLX}}{I_{BSL}}\right) \cdot \exp\left(\frac{-t}{\tau}\right)\right]^\gamma.
+\label{eqcap5:igama}
+\end{equation}
+
+Aplicando a expansão de Taylor da forma: 
+
+\begin{equation}
+(1 + x)^{\gamma} = 1 + \gamma x + \frac{\gamma(\gamma - 1)}{2!} x^{2} + \dots,
+\end{equation}
+e considerando:
+\begin{equation}
+x = \frac{I_{RLX}}{I_{BSL}} \exp\left(-\frac{t}{\tau}\right),
+\end{equation}
+temos:
+\begin{equation}
+\left[1 + \frac{I_{RLX}}{I_{BSL}} \exp\left(-\frac{t}{\tau}\right)\right]^{\gamma} 
+\approx 
+1 + \gamma \frac{I_{RLX}}{I_{BSL}}\exp\left(-\frac{t}{\tau}\right) 
++ \frac{\gamma(\gamma - 1)}{2!}\left[\frac{I_{RLX}}{I_{BSL}}\exp\left(-\frac{t}{\tau}\right)\right]^{2} + \dots
+\label{eq:4.8}
+\end{equation}
+
+Para fototipos I-V, \(I_{RLX} << I_{BSL}\), pois \( (\frac{I_{RLX}}{I_{BSL}})^2 \ll 1\) e 
+ \(\frac{\gamma(\gamma - 1)}{2} \approx 1\) para valores típicos de \(\gamma \leq 2,2\).
+Assim, a Equação \ref{eqcap5:igama} pode ser aproximada por:
+\begin{equation}
+I(t)^\gamma \approx I_{BSL}^\gamma \left[ 1+ \gamma \left(\frac{I_{RLX}}{I_{BSL}}\right) \cdot \exp\left(\frac{-t}{\tau}\right)\right].
+\label{eqcap5:Igamafinal}
+\end{equation}
+
+A Equação \ref{eqcap5:Igamafinal} mostra que a constante de tempo (CRT) independe de  \(\gamma\), para fototipos mais pigmentados (Fototipo VI), há uma contribuição de segunda ordem de \(\gamma\) para o CRT. 
+
+Para validar a conclusão do modelo acima, foi avaliado a dependência de gama e CRT, com valores de gama sintéticos, utilizando a curva média de intensidade do canal verde ao longo do tempo, referente à região do antebraço onde foi aplicado o teste de CRT.
+Dessa forma, foi aplicado o expoente gama com valores variando de 0,8 a 2,2, em 10 intervalos regulares de aproximadamente 0,156, o CRT foi, então, recalculado a partir dessas novas curvas.
+O objetivo foi identificar padrões de sensibilidade do CRT diante às variações nos diferentes fototipos, investigando se alterações no parâmetro gama introduzem viés dependente do fototipo na quantificação do CRT. 
+Esse procedimento permitiu analisar a variação dos valores de CRT entre grupos de fototipos, explorando a existência de uma possível relação entre o parâmetro gama e os fototipos.
+
+
+\subsection{Impacto das Condições de Iluminação e Ajustes da Câmera nos Valores de CRT}
+Para estudar artefatos nas curvas de CRT causados pelo ajuste automático de exposição da câmera, usamos um celular (modelo Xiaomi Redmi Note 12s, aquisição a 30 fps e resolução de 1920×1080). 
+O celular foi posicionado a 20 cm de distância do antebraço.
+As imagens foram obtidas utilizando o aplicativo da câmera padrão do celular, o qual não permitia o controle manual dos parâmetros de exposição e balanço de branco, operando-os de forma automática.
+Foram utilizados diferentes tipos de iluminadores, como iluminação LED com e sem polarização, luz ambiente e luz incandescente (Figura \ref{figcap5:figIluminadores}).
+
+\begin{figure}[H]
+    \centering
+     \includegraphics[width=0.9\linewidth]{Figures/FigCap4/Figura2.png} 
+    \caption{
+    	Braço direito iluminado por 
+    	a) LED polarizado, com polarização ortogonal entre iluminador e câmera
+    	b) LED despolarizado e 
+    	c) Lâmpada incandescente e 
+    	d) penumbra da luz solar com o \textit{color target} posicionado lateralmente ao antebraço.
+    Fonte: Autoria Própria.}
+    \label{figcap5:figIluminadores}
+\end{figure}
+
+
+Com o objetivo de avaliar a influência dos parâmetros de exposição e balanço de branco sobre a forma da curva de intensidade utilizada para a quantificação do CRT, os vídeos foram adquiridos utilizando o aplicativo \textit{Open Camera} (v1.54.1, disponível gratuitamente na \textit{Google Play Store}, código aberto: \url{https://opencamera.org.uk/}). 
+As imagens foram capturadas com HDR desativado. 
+A escolha deste aplicativo deve-se à possibilidade de configuração manual de diversos parâmetros da câmera, incluindo exposição e balanço de branco.
+
+
+Para simular o teste do CRT, foram utilizadas duas superfícies de referência: uma folha de papel sulfite branca e uma placa de EVA preta. 
+O EVA preto foi escolhido como analogia à resposta óptica de peles com alto fototipo (maior concentração de melanina), enquanto o papel branco representou peles de fototipo baixo. As aquisições foram realizadas em duas condições distintas: com exposição e balanço de branco automáticos, e com esses parâmetros fixados manualmente.
+Adicionalmente, testes foram conduzidos com três participantes com diferentes fototipos, em diferentes ambientes e condições de iluminação, com o objetivo de verificar a consistência dos resultados obtidos sob controle manual da exposição e do balanço de branco.
+
+
+
+\section{Resultados e Discussão}     
+\subsection{Compressão dos vídeos adquiridos durante o teste do CRT}
+
+Comparamos pCRT calculados a partir de vídeos originais (\texttt{.wmv}) com pCRT calculados a partir de vídeos correspondentes comprimidos (\texttt{.mp4}).
+A compressão de vídeo foi típica, com fator de compressão de 23 (CRF), e variou entre 37 dB e 54 dB (PSNR), com média de 46 dB (Figura ~\ref{figcap5:fig5}.c), que é considerada compressão de alta qualidade ($> 40 dB$). 
+Para as diferenças ($pCRT_{comprimido} - pCRT_{original}$), o viés e limites de concordância (\(1,96 DP\) ) foram \((0,01 \pm 0,69\,)s\)  (Figura~\ref{figcap5:fig5}.a). 
+Q análise de correlação mostrou forte correlação (Pearson $r = 0,945$, $p < 0,001$) entre os valores de pCRT dos vídeos originais e comprimidos (Figura ~\ref{figcap5:fig5}.b).
+A existência da subamostragem cromática (ex.: 4:2:0 vs 4:4:4) não é relevante para CRT pois é feita uma média sobre pixels de toda a região da ROI.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{Figures/FigCap5/Figura5.png} 
+    \caption{ Resultado da análise da compressão dos vídeos.
+    a) Gráfico \textit{Bland-Altman} comparando os valores de CRT adquiridos pelo modelo \textit{pCRT} obtidos dos vídeos em formato \texttt{.mp4} e \texttt{.wmv}. Os limites de concordância (\(\pm 1,96\) DP (Desvio Padrão)) das diferenças estão indicados no gráfico,
+     b) Correlação entre os valores de CRT calculados nos vídeos com formato \texttt{.mp4} e \texttt{.wmv} e 
+     c) Boxplot da distribuição dos valores de PSNR na ROI.
+     Fonte: Autoria Própria.}
+    \label{figcap5:fig5}
+\end{figure}
+
+Os resultados obtidos neste estudo demonstram a preservação da precisão do \textit{pCRT} e a alta qualidade de compressão com o codec H.264 e CRF = 23, alinham-se com evidências prévias da literatura sobre a robustez de codecs modernos em aplicações biomédicas. 
+Em um estudo comparativo conduzido por Amancio et al. \cite{amancio2006}, foram avaliados os impactos de codecs como MPEG1, MPEG2, MPEG4 e WMV em vídeos de imagens de abelhas, utilizando métricas como o PSNR. 
+Os autores observaram que, apesar das diferenças técnicas entre os codecs, os resultados de qualidade (PSNR) foram semelhantes, atribuindo essa consistência aos mecanismos de compressão \cite{amancio2006}.
+
+
+\subsection{Resultado da comparação do tamanho da ROI}
+
+A fim de investigar a influência da escolha do contorno da região de interesse (ROI) nos valores de CRT, foram analisadas em três diferentes dimensões de ROI, referenciadas à área de compressão.
+Os resultados indicam que a seleção da ROI tem baixo impacto nos valores de CRT, já para a quantificação das amplitudes de relaxação e basal, a escolha da ROI é muito importante. 
+A Figura~\ref{figcap5:fig6} apresenta a matriz de dispersão dos valores de CRT e das amplitudes de relaxação (\( I_{RLX} \)) e basal (\( I_{BSL} \)) para as diferentes dimensões de ROI avaliadas.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{Figures/FigCap4/Figura30.png} 
+    \caption {
+    CRT (em segundos) como função do tamanho da ROI. 
+    a) Distribuição dos valores de CRT (obtidos pela técnica \textit{pCRT}) em cada uma das ROIs. 
+    b) Distribuição dos dados do erro do 95\% do intervalo de confiança \( \sigma_{CRT}~(95\%~CI)\) do ajuste da análise de CRT obtida pela técnica de \textit{pCRT} para as três ROIs.
+    c) Amplitude de relaxação (\( I_{RLX} \)) e 
+    d) amplitude basal (\( I_{BSL} \)) extraídas da curva do canal verde, nas três ROIs estudadas. 
+    Note como a intensidade da amplitude de relaxação (\(I_{RLX}\)) depende da escolha da ROI. 
+     Fonte: Autoria Própria.}
+    \label{figcap5:fig6}
+\end{figure}
+
+
+A distribuição dos valores de CRT nas ROIs com tamanho de 100\%, 400\% e 1600\% dada região de branqueamento apresentou similaridade descritiva, médias e desvios padrão de ($2,6~\pm~1,3$) s ; ($2,8~\pm~1,3$)s; e ($2,9~\pm~1,2$), respectivamente (Figura~\ref{figcap5:fig6}.a). 
+Porém, as análises de correlação de \textit{Pearson} revelam associação fraca entre as dimensões, com destaque para a comparação entre a ROI de 100\% e a ROI de 1600\% da área de compressão (r=0,527).
+Além disso, a incerteza (Figura~\ref{figcap5:fig6}.b) associada ao ajuste exponencial dentro do intervalo de confiança de 95\% \( ( \sigma_{CRT} (95\% CI) )  \) foi maior para a ROI de ~1600\% da área de compressão
+(\( \sigma_{CRT}=0,17)\), enquanto para as ROIs de 100\% da área de compressão, esse valor foi de 0,12 s. 
+Esse resultado sugere o sinal de CRT está concentrado no núcleo da região de branqueamento, onde a alteração da cor da pele causada pela compressão ocorre de maneira e homogênea. 
+As regiões fora da área de branqueamento (fora da área de compressão) não adicional sinal, piorando a relação sinal-ruído do CRT (Figura~\ref{figcap5:fig6}.b). 
+Portanto, recomendamos a padronização de ROIs de tamanho igual ou menor à região efetiva de branqueamento, visando otimizar o SNR do CRT.
+
+\subsection{Resultados da variação de gama em diferentes fototipos}
+
+Para avaliar o impacto da variação do parâmetro gama (0{,}8 a 2{,}2) na estabilidade do  CRT, calculamos o Coeficiente de Variação (CV) individual, conforme ilustrado na Figura~\ref{figcap5:figura8}.
+Para o grupo de fototipo I-II, observou-se uma mediana de CV de 2{,}8\% (intervalo interquartil: 2{,}1\%--3{,}5\%), enquanto o grupo fototipo III-IV apresentou mediana de 2{,}9\% (intervalo interquartil: 2{,}3\%--3{,}6\%) e do fototipo V-VI, apresentou mediana de  2\% (0,4\% - 4\%) no valor do CRT.
+
+Dos 15 participantes estudados, em dois participantes o coeficiente de variação foi relativamente alta, como mostra a Figura~\ref{figcap5:figura8} (um do fototipo I-II e outro do fototipo III-VI).
+Entretanto, essa variabilidade não comprometeu a estabilidade do CRT médio por grupo, que se manteve dentro da faixa de 2{,}5--4{,}0 segundos para todos os fototipos.
+Esses resultados mostram que para diferentes fototipos a correção de gama não altera significamente os valores de CRT (adquirido pelo modelo \textit{pCRT}), conforme previsto pelo modelo teórico na Equação \ref{eqcap5:Igamafinal}.
+Concluímos que o CRT calculado por outros modelos, como \textit{eCRT}, \textit{BRT} e \textit{$CRT_{90-10}$}, consequentemente são também pouco sensíveis a gama. 
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Figures/FigCap5/Figura8.png}
+    \caption{
+    Distribuição do coeficiente de variação (CV) dos valores de CRT para
+gama distribuídos entre 0,8 e 2,2. 
+Dados estratificados por grupo de fototipo Fitzpatrick (tipos I a VI). 
+Boxplot representando a distribuição do CV (em
+porcentagem) dos CRT por participante. 
+Os boxplots indicam o intervalo interquartil (IQR), com a linha central
+correspondendo à mediana, e os pontos os valores médios 
+ de cada participante . 
+Note a baixa sensibilidade do CRT a correção gama.
+     Fonte: Autoria Própria.}
+    \label{figcap5:figura8}
+\end{figure}
+
+
+
+\subsection{Análise da exposição e do balanço de branco}
+
+Estudamos CRT com os seguintes iluminadores: luz natural (penumbra de luz solar), luz incandescente, LED sem polarização, e LED com polarização ortogonal à polarização na câmera. 
+Para câmera com exposição e balanço de branco automáticos, exceto no caso de LED polarização ortogonal ao polarizador da câmera, a presença de artefatos impediu determinação do CRT. 
+Movimentos do dedo durante a compressão causa flutuações na reflexão de superfície no caso sem polarizações cruzadas (Exemplos na Figura \ref{fig:curvas_rgb}).
+O imageamento com polarizações ortogonais (iluminador/câmera) elimina reflexões nas superfícies que são responsáveis por mudanças bruscas no brilho da imagem quando o dedo que faz a compressão é removido.
+
+
+No caso da luz natural, a tendência dos canais RGB revelou um pico expressivo no momento da retirada da compressão. Entretanto, a cor de retorno não seguiu o comportamento exponencial típico de decaimento, mas sim uma queda rápida até atingir um platô estável.
+Para os iluminadores LED polarizado, LED sem polarização e incandescente, os valores médios de CRT foram \(2{,}18 \pm 1{,}82\), \(1{,}26 \pm 1{,}38\) e \(0{,}91 \pm 0{,}99\), respectivamente. 
+
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{Figures/FigCap4/Figura32.png} 
+    \caption{Intensidade dos canais RGB e curva de decaimento aplicando o modelo \textit{pCRT} durante o teste de CRT. 
+    	a) e b)  aquisição com LED ortogonalmente polarizado com a câmera, com configuração co-circular; c) e d) iluminação LED sem polarização.
+    	Note como o artefato prejudica o sinal no momento de retirada da compressão no caso com aquisição com LED sem polarização (\(\approx 12,7 s\)).
+    Fonte: Autoria Própria.}
+    \label{fig:curvas_rgb}
+\end{figure}
+
+Observou-se a presença de artefatos nas curvas dos canais RGB em todas as leituras de CRT obtidas por câmeras cujo software realiza controle automático de exposição e balanço de branco, tanto nos vídeos adquiridos sob iluminação com LED sem polarização quanto com lâmpada incandescente. 
+Nessas condições, verifica-se um aumento expressivo do sinal (pico) em dois momentos: no instante da aplicação da compressão e no instante de sua retirada pela ponta do dedo. Esse comportamento foi visto tanto para uma ROI (marcada pelo numero 2 na Figura~\ref{cap5fig1:roiteste}) fora, e longe da região de interesse quanto na região de branqueamento, predomínio do CRT (Marcada com 1 na Figura~\ref{cap5fig1:roiteste}).
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Figures/FigCap4/Figura33.png} 
+    \caption{
+    Imagem de um antebraço durante o teste de CRT com duas regiões de interesse (ROIs). 
+    A ROI~1 corresponde à região de branqueamento, enquanto a ROI~2 foi posicionada fora da área de pele. 
+    O vídeo foi adquirido sob iluminação por LED sem polarização, utilizando um software com ajuste automático de exposição e balanço de branco. 
+    À direita, apresenta-se a intensidade do canal verde de ambas as ROIs. 
+    Observa-se que, na ROI~2 (fora da região da pele), há aumento de intensidade nos instantes de aplicação da compressão (\(\approx 3{,}8~s\)) e de sua retirada (\(\approx 11~s\)). 
+    Fonte: Autoria própria.
+    }
+    \label{cap5fig1:roiteste}
+\end{figure}
+
+
+
+Para avaliar o impacto do controle de exposição e balanço de branco na resposta dos canais RGB durante a aquisição das imagens, foram realizados testes simulando a retirada do dedo após a compressão em dois fundos de contraste: EVA preto e papel branco.
+No caso do fundo em EVA preto, observa-se inicialmente uma baixa intensidade de sinal (Figura~\ref{cap5:figevaexpo}.a). No momento da compressão, a região da unha, mais clara, provoca um aumento abrupto da intensidade em comparação à pele. 
+Já no fundo branco, a intensidade inicial é mais elevada, diminuindo com a compressão, devido ao contraste invertido entre a unha e o fundo. 
+
+O decaimento com tempo de cerca de 0,1 s na Figura \ref{cap5:figevaexpo}.d nos canais RGB é devido a remoção relativamente lenta do dedo. 
+
+Em ambas as situações, EVA preto e papel branco, os vídeos adquiridos com parâmetros automáticos de exposição e balanço de branco apresentaram um pico abrupto de intensidade no instante da retirada do dedo, caracterizando uma superexposição que compromete a quantificação CRT.
+Verificamos também que a exposição é controlada localmente em diferentes regiões da imagem, impedindo normalização da ROI1 (CRT) por uma ROI2(fixa) (Figura~\ref{cap5fig1:roiteste}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/FigCap4/Figura34.png}
+\caption{
+Sinal de intensidade RGB de vídeos adquiridos com o aplicativo \textit{Open Camera}, sem luz polarizada, sob duas condições: com exposição e balanço de branco fixos, e automáticos. 
+As imagens adjacentes aos gráficos mostram a região de interesse (ROI) utilizada em cada situação. 
+Fonte: Autoria Própria.
+}
+\label{cap5:figevaexpo}
+\end{figure}
+
+ 
+O comportamento observado nos testes com EVA preto e papel branco é análogo ao verificado em pele humana, como mostrado na Figura~\ref{figcap5:picoexpressivo}. Ambos os materiais simulam condições de alto e baixo contraste, evidenciando tendências semelhantes àquelas observadas em voluntários com diferentes fototipos.
+
+\begin{figure}[H]
+\includegraphics[width=\textwidth]{Figures/FigCap5/FiguraResultadoPico.png}
+\caption{
+Vídeos adquiridos com software de câmera nativa do celular,
+sob configurações automáticas de exposição e balanço de branco, em dois participantes com fototipos distintos. 
+Note-se a presença de um pico expressivo de intensidade no momento da retirada da compressão: em aproximadamente 8{,}5 segundos em a) e em 10{,}5 segundos em b). 
+Fonte: Autoria Própria.
+}
+\label{figcap5:picoexpressivo}
+\end{figure}
+
+
+Quando a aquisição é realizada com controle manual de exposição e balanço de branco fixos na ROI, a curva de decaimento utilizada para o cálculo do CRT apresenta menor ruído e maior estabilidade, em contraste, a configuração automática (Figura~\ref{figcap5:expovssemexpopessoa}).
+Enquanto a exposição e balanço de branco automáticos produziram um valor incorreto de CRT, a exposição e balanço de branco fixos permitiu obter um CRT adequado (Figura~\ref{figcap5:expovssemexpopessoa}). 
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/FigCap5/FiguraResultadoExpos.png}
+\caption{
+Curvas de intensidade de um participante com fototipo III, durante o teste de CRT. As imagens adquiridas com exposição e balanço de branco.
+a) automáticos e 
+b) fixos na ROI, utilizando o aplicativo \textit{Open Camera} sem polarização da luz. 
+Note-se que a configuração automática resultou em valor de CRT (0{,}46 segundos) abaixo do esperado. 
+Enquanto com a exposição e balanço de branco fixos, o CRT foi 1,46 s.
+Fonte: Autoria Própria.
+}
+\label{figcap5:expovssemexpopessoa}
+\end{figure}
+
+O surgimento de picos artificiais nas curvas de intensidade sob configurações automáticas sugere que os algoritmos de ajuste dinâmico das câmeras amplificam inadequadamente variações locais de brilho. Esse fenômeno ocorre tanto em superfícies claras quanto em peles de fototipo baixo, mas é mais acentuado em superfícies escuras ou em indivíduos com fototipo elevado.
+A fixação manual dos parâmetros de exposição e balanço de branco demonstrou ser uma estratégia eficaz para eliminar esse artefato, frequentemente presente no instante da remoção do dedo, reforçando a necessidade de controle rigoroso desses parâmetros para garantir a reprodutibilidade e confiabilidade das medições de CRT.
+Por fim, ressalta-se que vídeos adquiridos com a câmera nativa do celular, a qual não permite o controle manual desses parâmetros, apresentaram os mesmos artefatos, independentemente do fototipo do participante.
+
+A aquisição a 30~fps (33,3~ms/frame) não considera latências não lineares, como \textit{rolling shutter} ou atrasos de \textit{buffer}, que podem introduzir erros na quantificação do CRT inferiores a 1~s. 
+Embora o pCRT incorpore a incerteza temporal, a validação com um sinal de referência sincronizado (por exemplo, um LED operando a 100~Hz) é necessária para estimar o atraso do sistema.
+
+
+\section{Conclusões Parciais}
+
+Este capítulo investigou os fatores técnicos que influenciam a medição do CRT durante a aquisição e processamento de imagens, destacando quatro aspectos críticos: compressão de vídeos, tamanho da ROI,  correção gama e autoexposição e balanço de branco. 
+Os resultados demonstraram que a utilização do codec H.264 (CRF 23) em formato \texttt{.mp4} não comprometeu a precisão das medições de \textit{pCRT}, com diferenças médias insignificantes e PSNR médio de 46 dB. 
+Além disso, observamos que a dimensão da região analisada impactou diretamente a confiabilidade do CRT. 
+ROIs correspondentes à área de branqueamento induzido pela compressão, apresentaram menor variabilidade e maior consistência que ROIs mais abrangentes. 
+Recomenda-se a padronização de ROIs compactas para otimizar a reprodutibilidade.
+A correção gama não demonstrou influenciar significativamente os valores de CRT, exceto uma leve dependência para fototipos V e VI.
+As imagens adquiridas em ambientes remotos com software nativo de câmeras de celulares, que frequentemente operam com controle automático de exposição e balanço de branco, dificultam ou impedem a quantificação precisa do CRT, especialmente em pessoas com alto fototipo. 
+Em indivíduos com baixo fototipo, o pico transiente de intensidade causado pela mudança de nível de exposição automático na retirada do dedo da compressão é pequeno e não prejudica a quantificação do CRT.  
+Para contornar esse problema, recomenda-se o uso de aplicativos que permitam desativar os controles automáticos da câmera (como ganho, exposição e balanço de branco).
+Alternativamente, pode-se optar por aplicativos específicos que operem com funcionalidade de controle manual da câmera, evitando assim ruídos na quantificação do CRT.
+
+

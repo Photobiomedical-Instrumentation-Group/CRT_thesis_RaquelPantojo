@@ -1,0 +1,42 @@
+\chapter{Conclusões}
+\label{ch:cap8}
+
+
+Esta tese apresenta três frentes de inovação: 
+(i) o desenvolvimento de um modelo metodológico quantitativo e robusto para a quantificação do tempo de enchimento capilar por meio de análise de vídeos, o \textit{pCRT}; 
+(ii) a proposição de um método original de estimativa relativa da melanina e, hemoglobina total; e um modelo fenomenológico que descreve o comportamento do CRT com base nos princípios de transporte de luz em tecidos biológicos,
+(iii) a criação de uma plataforma computacional de código aberto, \textit{CamSkin}.
+O modelo físico baseado na lei de Poiseuille pressupõe capilares rígidos e fluxo laminar isotérmico, desconsiderando a deformabilidade vascular e a arquitetura em rede da microcirculação. 
+Essa simplificação pode subestimar a variabilidade do CRT em tecidos com alta complacência (ex.: edema) ou patologias vasculares. 
+Validações futuras devem incorporar modelos de elementos finitos ou simulações de Monte Carlo da rede microvascular.  
+
+Foi realizado um estudo comparativo entre diferentes modelos matemáticos propostos na literatura para a quantificação do CRT. Dentre os modelos: (\textit{pCRT}, \textit{eCRT}, \textit{BRT} e CRT$_{90-10}$), o modelo \textit{pCRT} destacou-se por sua maior robustez nas medições realizadas no antebraço.
+Isso se deve, principalmente, à introdução de um tempo de corte adaptativo (\(t_c\)), delimitador da região de decaimento exponencial do sinal.
+Adicionalmente, o modelo \textit{pCRT} oferece a vantagem de detecção automática de aquisições imprecisas, por meio de um segundo ajuste exponencial que evidencia flutuações inconsistentes no sinal, especialmente no canal verde, orientando o usuário a repetir a medida quando necessário.
+Essa funcionalidade é particularmente útil para mitigar erros em ambientes de aquisição não controlados.
+A análise dos espaços de cor revelou que combinações alternativas, como Y+Cr, L*+b* e Y+U, 
+apresentaram variabilidade nas repetições estatisticamente similar ao canal verde e a escala de cinza. 
+Outras combinações de componentes de espaço de cor, como HSV e HLS, introduziram ruído significativo, prejudicando a qualidade da extração do CRT. 
+O mapa de hemoglobina, embora promissor para fototipos I a IV, demonstrou baixa sensibilidade em fototipos VI, apontando para a necessidade de calibrações específicas para populações mais diversas.
+No estudo da curva completa de CRT, foi desenvolvido um modelo que identifica as componentes de amplitudes dos sinal relaxação (\(I_{RLX}\)) e a intensidade basal (\(I_{BSL}\)).
+A análise dessas componentes, \(I_{RLX}\) e \(I_{BSL}\), permite determinar por meio do teste do CRT, a hemoglobina total da pele e a concentração de melanina. 
+Esse modelo adiciona funcionalidades ao teste de CRT, permitindo por exemplo, utiliza-lo para classificar o fototipo da pele dos participantes.
+
+No que diz respeito aos fatores que afetam a aquisição e o processamento dos vídeos, três aspectos críticos foram destacados: compressão de vídeo, seleção da ROI e correção gama. 
+A compressão utilizando o codec H.264 com fator CRF de 23 e formato .mp4 apresentou desempenho adequado, com diferença média de apenas 4 ms e PSNR médio de 46 dB, indicando que é possível utilizar compressão eficiente sem comprometer a precisão diagnóstica, favorecendo aplicações em telemedicina.
+A seleção da ROI mostrou ser determinante para a reprodutibilidade do CRT. Regiões menores, centradas na área de branqueamento, reduziram significativamente a variabilidade em relação a regiões amplas que incluíam sombras e regiões heterogêneas. 
+Recomenda-se, portanto, a padronização de ROIs somente na região de branqueamento para garantir maior confiabilidade.
+
+A correção gama não foi um fator crítico para determinação do CRT.
+Porém, vídeos adquiridos com software de câmera nativo de celulares sem controle manual impediram a quantificação do CRT em indivíduos com fototipos elevados. 
+Embora participantes de baixo fototipo ainda apresentem sinais mensuráveis, a utilização de aplicativos com controle manual de exposição e balanço de branco é fortemente recomendada.
+
+Finalmente, foi desenvolvida uma solução computacional multiplataforma para a medição automatizada do CRT, composta por um aplicativo móvel (Flutter) e uma interface computacional (Python/Tkinter). 
+A solução demonstrou viabilidade técnica, baixo custo e compatibilidade com dispositivos de recursos limitados, alinhando-se às diretrizes de telemedicina e automonitoramento. 
+Foram utilizadas a detecção automática da ROI com YOLOv5 e rastreio por fluxo óptico (Lucas-Kanade). 
+A integração de uma etapa de validação interativa assegurou confiabilidade na extração da região de análise.
+As otimizações implementadas, como redução espacial de 30\%, amostragem temporal (1:10) e uso do \texttt{ffmpeg}, possibilitaram uma redução de 84,3\% no tempo de processamento (de 83 s para 13 s), tornando o sistema viável para uso em larga escala.
+Para trabalhos futuros além de aprimorar o aplicativo para capturar os vídeos com controle de exposição, foco e balanço de branco, criando uma tela de aquisição dentro do aplicativo \textit{CamSkin}.
+Também é crucial realizar uma análise de sensibilidade para quantificar o impacto de artefatos de movimento (ex: tremor do usuário ao segurar o celular) sobre o valor do CRT.
+
+Sugerimos como próximos passos a validação clínica em pacientes com Dengue e outras viroses, e problemas vasculares como pé diabético. Em casos de Dengue e virose, esperamos que o dispositivo tenha resolução suficiente para indicar evolução do quadro clínico. A validação clinica é essencial para refinamento das técnicas desenvolvidas e do sistema do aplicativo. 

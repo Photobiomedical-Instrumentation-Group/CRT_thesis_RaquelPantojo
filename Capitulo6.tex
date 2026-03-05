@@ -1,0 +1,335 @@
+\chapter{Efeitos da Compressão na pele }
+\label{ch:cap6}
+
+Este capítulo apresenta um estudo previamente publicado por nosso grupo \cite{deSouzaBachour2023}, no qual investigamos os efeitos da compressão nas medidas do coeficiente de atenuação óptica. 
+Para isso, utilizamos imagens obtidas por Tomografia de Coerência Óptica (OCT, do inglês \textit{ Optical Coherence Tomography}) para estimar o coeficiente de atenuação na derme do antebraço.
+Além disso, são apresentados os resultados e a discussão das alterações espectrais observadas com o uso de um espectrômetro durante o processo de compressão no antebraço.
+
+\section{Introdução}
+
+A compressão da superfície da pele modifica as propriedades ópticas do tecido, alterando a absorção de luz pela pele~ \cite{gong2020, kholodnykh2003, kirillin2010, su2016}. 
+Esse fenômeno decorre da redistribuição espacial das posições relativas dos cromóforos da pele e da modificação dos líquidos intersticiais os quais contribuem para a absorção, o espalhamento e o acoplamento dos índices de refração. 
+Portanto, a taxa com que a pele retorna à sua condição original após a liberação da compressão não depende apenas da redistribuição sanguínea.
+Os coeficientes de absorção e de espalhamento da pele são função da interação da luz com os diversos cromóforos do tecido, tais como a melanina e a hemoglobina, bem como componentes da pele translúcidos no espectro visível e infravermelho próximo, como o colágeno e a água. 
+Algumas dessas componentes são constantes e independentes da compressão, por exemplo, a melanina, enquanto outras, como a hemoglobina e a água dependem da intensidade de compressão. 
+A perda efetiva de luz à medida que penetra na pele está diretamente relacionada ao coeficiente de atenuação óptica ($\mu_t$), que descreve a taxa com que a luz é absorvida e espalhada ao atravessar um meio biológico~\cite{Tuchin2022,Liu2017}.  
+Em tecidos biológicos, o coeficiente $\mu_t$ é dado pela soma dos coeficientes de absorção ($\mu_a$) e de espalhamento ($\mu_s$). A compressão diminui a absorção e também o espalhamento óptico \cite{Hohmann2021}.
+
+
+
+Diversos estudos relatam que a compressão mecânica da pele pode melhorar a penetração da luz e aumentar o contraste das imagens adquiridas por técnicas ópticas. Kirillin et al.~\cite{kirillin2010}, por exemplo, observaram um aumento expressivo no contraste óptico na região da junção dermoepidérmica em tecidos comprimidos. 
+Adicionalmente, Gurjarpadhye et al.~\cite{rylander2011} relataram um incremento de 1,5~dB na penetração da luz a uma profundidade de 1~mm no tecido, como resultado de uma compressão que reduziu a espessura cutânea em aproximadamente $58{,}5\%$.
+Esse aumento na penetração óptica é atribuído a modificações estruturais promovidas pela compressão, que alteram a espessura relativa das camadas da pele e a fração volumétrica de constituintes como água, proteínas e lipídios.
+
+Neste estudo, investigamos as alterações no coeficiente de atenuação óptico da derme do antebraço sob baixas compressões (< 8 kPa), utilizando imagens de OCT com comprimento de onda central de 1300 nm. 
+As imagens obtidas foram processadas com base em um modelo de espalhamento único proposto por Gong, Peijun, et al. \cite{gong2013, gong2020}, aplicando regressão sobre o perfil de profundidade da derme para estimar o coeficiente de atenuação óptica da região superficial, com profundidade de 0,12 mm.
+
+
+\section{Metodologia}
+\subsection{Aquisição das imagens }
+ 
+Foram adquiridas imagens de OCT (Modelo OCS1300SS, Thorlabs Inc., New York, EUA) do antebraço de três participantes com fototipo III-IV .
+O sistema de OCT apresenta um comprimento de onda central de 1300~nm, com largura de banda de 100~nm e taxa de varredura axial de 16~kHz e resoluções axial e lateral de 12~µm e 25~µm, respectivamente. 
+As imagens obtidas possuem dimensão de \(800 \times 512\) pixels e foram capturadas a uma taxa de 10 quadros por segundo.
+A Figura~\ref{figcap6:figura2} mostra as etapas do processamento. 
+Para a aplicação controlada das compressões, foi desenvolvido um suporte fabricado por impressão 3D, no qual uma lâmina de microscopia de vidro foi fixada na parte inferior (dimensões de 75~mm × 25~mm × 1~mm)  permitindo o contato direto com a pele dos voluntários (Figura~\ref{figcap6:figura2}.a). 
+As compressões foram realizadas por meio da aplicação de pesos metálicos variando de 24~g a 1489~g, posicionados simetricamente em ambos os lados do antebraço. 
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/FigCap6/Figura2.png}
+\caption{Metodologia de aquisição e processamento das imagens de OCT do antebraço.
+ (a) Posicionamento do participante com a placa 3D apoiada no antebraço; 
+ (b) Imagens representativas de \textit{B-scans}, foram adquiridos um total de 60 \textit{B-scans} para cada condição de compressão; 
+ (c) Imagem do \textit{B-scans ROI} com ROI central com tamanho de 120 x 512 px. 
+ (d) Perfil \textit{A-scan} de 60 \textit{B-scans ROI} 
+ (e) Matriz de imagem construída a partir dos \textit{A-scans}, onde cada coluna representa um perfil de intensidade. 
+ Note-se que os picos de intensidade estão inicialmente desalinhados; 
+ (f) Filtro de detecção de bordas Canny com limiar binário igual a 0{,}9. A linha branca indica os pixels de intensidade máxima; 
+ (g) Matriz de imagem após o realinhamento. 
+ Os dois primeiros e dois ultimos \textit{scans} foram excluidos devido ao artefato causado pelo fitro de borda Canny;
+ (h) Perfil de intensidade média a partir das \textit{B-scans ROI}. 
+Os números mostram cada uma das regiões: epiderme (1), junção epiderme-derme (2) e a derme (3).
+ O coeficiente de atenuação (\( \mu_t\)) a partir do ajuste linear na região 3 a partir do segundo pico até a profundidade de 0,120 mm.
+ Fonte: Autoria Própria. }
+\label{figcap6:figura2}
+\end{figure}
+
+Para estimar a pressão exercida sobre a pele, foi medida a área de contato entre a lâmina de vidro e a superfície cutânea para cada peso aplicado. 
+Para essa medição, a superfície inferior da lâmina foi previamente recoberta com uma fina camada de pasta de dente branca comercial. 
+Após o contato com a pele, a área impressa na pasta permitiu estimar a região efetivamente comprimida. 
+Essa etapa foi realizada após a aquisição das imagens de OCT, a fim de evitar vieses nas medidas causados por possíveis reações fisiológicas da pele à pasta de dente.
+
+Para cada condição de compressão, foram adquiridos 60 \textit{B-scans} (Figura~\ref{figcap6:figura2}.b), os quais foram processados individualmente. 
+O processamento das imagens foi realizado utilizando um código desenvolvido em \textsc{MATLAB} (versão 2015a, MathWorks, Natick, MA, EUA). O código-fonte utilizado está disponível em:  
+\url{https://github.com/Photobiomedical-Instrumentation-Group/AttCoefOCT}.
+
+Para cada \textit{B-scan} foi aquirido a região central com tamanho de 120 x 512 pixels, chamada de \textit{B-scan ROI} (Figura~\ref{figcap6:figura2}.c).
+Assim, foi calculado a média dos pixels laterias do \textit{B-scan ROI} de forma que para cada \textit{B-scan ROI} foi criado um perfil \textit{A-scan}, a Fig.~\ref{figcap6:figura2}.d mostra os 60 perfis gerados. 
+Dessa forma, os 60 \textit{A-scans} foram combinados em uma nova matriz representando perfil em profundidade (z) versus tempo, onde a dimensão temporal corresponde aos 60 \textit{A-scans ROI} (Figura~\ref{figcap6:figura2}.e).
+Para realizar o realinhamento de todos os \textit{A-scans ROI}, aplicamos um filtro de borda 2D de Canny, de modo que apenas a região da epiderme permanecesse em evidência. 
+Esse procedimento foi realizado para corrigir as possíveis não uniformidades da superfície da pele, com ou sem compressão.
+
+O filtro de Canny detecta o nível máximo de intensidade em tons de cinza de cada perfil de profundidade correspondente à camada córnea estratificada (Figura~\ref{figcap6:figura2}.g), e realinha os \textit{scans}. 
+A elevada descontinuidade do índice de refração entre o ar e a pele, ou entre o vidro e a pele, permite que o algoritmo de detecção de bordas identifique com facilidade o pico de intensidade referente à camada córnea.
+Como o filtro de Canny pode introduzir distorções nas bordas da imagem, os dois primeiros e os dois últimos \textit{A-scans} foram removidos antes de prosseguir com o processamento, totalizando assim 56 \texit{scans}.
+
+Após o realinhamento, todos os \textit{A-scans} foram deslocados para o topo da imagem (Figura~\ref{figcap6:figura2}.g). 
+A altura da imagem foi mantida em 512 pixels no eixo z, e foram atribuídos valores zero aos pixels onde não havia informação de intensidade devido ao deslocamento.
+Assim, foram gerados gráficos temporais com a média dos 56 \textit{A-scans ROI} (Figura~\ref{figcap6:figura2}.h).
+As unidades de pixel foram então convertidas para milímetros, utilizando as especificações técnicas do equipamento OCT onde 3~mm equivale a 512 pixels (\(5,86 ~\mu m/pixel \)) na direção da profundidade \((z)\), que aumenta com a penetração na pele.
+Na Figura~\ref{figcap6:figura2}.h, foi utilizada a taxa de conversão do tamanho de pixel para comprimento físico, e a profundidade (z) foi corrigida utilizando um índice de refração da derme de 1,41 \cite{Tearney1995}.
+
+
+O perfil de intensidade do antebraço (Figura~\ref{figcap6:figura2}.h) apresenta dois picos distintos, resultantes das duas bandas de alta reflexão. 
+O primeiro pico é atribuído à superfície da pele, sendo definido como a profundidade na qual a intensidade do primeiro pico atinge metade do seu valor máximo. 
+O segundo pico, por sua vez, é causado pela reflexão proveniente das fibras dérmicas \cite{Hendriks2004, Hori2006, su2016, Welzel1997}.
+Para a análise, foi selecionada a região até 0,12 mm de profundidade a partir do valor máximo do segundo pico, correspondente à camada dérmica papilar. 
+Essa região foi escolhida por apresentar uma característica linear no perfil de intensidade e permitir o ajuste a um modelo teórico, possibilitando a regressão dos dados e o cálculo do coeficiente de atenuação (em mm\textsuperscript{-1}).
+
+
+
+De acordo com a Lei de Beer–Lambert, a atenuação de um sinal na imagem de OCT está sob a influência da absorção e espalhamento da luz ao percorrer a pele \cite{He2012,Taghavikhalilbad2017,Adabi2017,Ghosh2021}. 
+Na imagem de OCT, o efeito da atenuação na intensidade é linear (devido à função logarítmica utilizada no algoritmo de reconstrução da imagem de OCT) \cite{Ghosh2021,Drexler2011}. 
+A intensidade da luz retroespalhada que atinge o detector do OCT decai exponencialmente com a profundidade, adotamos o modelo de espalhamento único (Eq.~\ref{eqcap6:eq1}}) devido à sua simplicidade e robustez na descrição do sinal OCT em baixas profundidades ópticas \cite{gong2013, gong2020}. Assim:
+\begin{equation}
+I(z) = I_0 \cdot \left \exp( -2\mu_t \cdot z), \right
+\label{eqcap6:eq1}
+\end{equation}
+onde \(I_0\) é a intensidade incidente, \(I(z)\) é a intensidade da luz retroespalhada na profundidade \(z\) e \(\mu_t\) é o coeficiente de atenuação. 
+O fator 2 é uma consequência da atenuação de ida e volta do transporte de luz.
+Podemos reescrever a equação \eqref{eqcap6:eq1}} como uma função da refletividade de potência $R_s$, assumida como valor real \cite{Tuchin2005,Adriano2013}:
+\begin{equation}
+R_s = \exp(-2\mu_t \cdot z) .
+\label{eqcap6:eq2}}
+\end{equation}
+
+Os dados de OCT podem ser exibidos em tempo real como dados brutos, por FFT (transformada rápida de Fourier) ou como imagem 2D. 
+Assim, a transformada de Fourier é apropriada para determinar componentes de frequência, cada uma representando a luz refletida de uma certa profundidade na amostra \cite{Adriano2013}. 
+Dessa forma, podemos reescrever $R_s$ como:
+\begin{equation}
+\text{FFT} \sim \sqrt{R_s}.
+\label{eqcap6:eq3}
+\end{equation}
+
+Substituindo a Eq.\ref{eqcap6:eq3} na Eq.\ref{eqcap6:eq2}, temos:
+\begin{equation}
+\frac{\text{FFT}^2}{\text{FFT}_0^2} = \exp(-2\mu_t \cdot z) \Rightarrow \frac{\text{FFT}}{\text{FFT}_0} = \exp(-\mu_t \cdot z).
+\label{eqcap6:eq4}
+\end{equation}
+
+Como a FFT é proporcional à amplitude do campo elétrico (e a intensidade é dada por $R_s$). A intensidade do sinal de OCT em dB será:
+\begin{equation}
+I_{\text{dB}} = 10 \log_{10} \left( \frac{P}{P_0} \right) = 10 \log_{10} \left( \frac{E^2}{E_0^2} \right) = 20 \log_{10} \left( \frac{E}{E_0} \right) = 20 \log_{10} \left( \frac{\text{FFT}}{\text{FFT}_0} \right).
+\label{eqcap6:eq5}
+\end{equation}
+
+Conforme indicado pela \textit{Thorlabs}, substituindo a equação \eqref{eqcap6:eq4} na \eqref{eqcap6:eq5} de forma que:
+\begin{equation}
+\frac{I_{\text{dB}}}{20} = -a \cdot \mu_t \cdot z \log_{10}(e).
+\label{eqcap6:eq6}
+\end{equation}
+
+Considerando $a = 1$, a intensidade do sinal em decibéis (dB), será: 
+\begin{equation}
+I_{dB} = -20 \cdot \log_{10}(e) \cdot \mu_t \cdot z'.
+\label{eqcap6:eq7}
+\end{equation}
+
+A profundidade \((z)\) é corrigida pelo índice de refração da derme (\(n=1,41 \) \cite{Tearney1995}), resultadno em \(z'= z/1,41 \).
+Foi ajustado a função linear $f = Az' + b$ ao trecho da curva \textit{A-scan} correspondente à região da derme (ver Região 3 destacada na Figura \ref{figcap6:figura2}.h).
+O coeficiente angular $A$ está relacionado ao coeficiente de atenuação \(\mu_t\) por:
+\begin{equation}
+A = -20 \cdot  \log_{10}(e)\cdot \mu_t.
+\label{eqcap6:eq8}
+\end{equation}
+
+Para estimar $ A $, foi escrito um algoritmo de ajuste por mínimos quadrados aplicado a cada \textit{A-scan}, conforme descrito por Hori et al. \cite{Hori2006}.
+
+As imagens do OCT são apresentadas em escala de cinza (0 a 255). 
+Esta escala representa a intensidade da luz retroespalhada, sendo 0 o valor com menor intensidade (mais escura) e 255  maior intensidade.
+Assim, o sinal OCT é apresentado como intensidade de pixel e não como \(I_{\text{dB}}\). 
+A faixa dinâmica do OCT (50 dB) é apresentada como uma faixa dinâmica de 8 bits (256 níveis). 
+Assim, a intensidade de um pixel correspondente a uma intensidade zero representa o ruído de fundo do OCT, que está 50 dB abaixo do sinal representado por um pixel com intensidade de 255. 
+Dessa forma, realizamos uma transformação de escala corrigindo o coefieciente angular do ajuste da curva do sinal de intensidade do pixel cinza por profundidade da região da derme, conforme mostra a Equação~\ref{eqcap6:eq9}:
+\begin{equation}
+	\mu_t = \frac{A}{20 \log(e)} \cdot \frac{50}{255},
+	\label{eqcap6:eq9}
+\end{equation}
+onde \(A\) é a constante angular da regressão linear para \(I_{\text{dB}}(z)\), na curva de intensidade em escala de cinza na região da derme (demarcada como região 3, na Figura \ref{figcap6:figura2}.h).
+O coeficiente de correlação (\(R^2\)) de todas as regressões lineares apresentaram valores acima de 0,94.
+Dessa forma, \(\mu_t\) (Eq. \ref{eqcap6:eq9}) foi calculado para cada imagem adquirida. 
+
+
+\subsection{Análise Espectral da Pele sob Compressão}
+
+Utilizando um espectrômetro (Modelo Delta Vista 450G) previamente calibrado conforme as especificações do fabricante (mais informações técnicas esta no Anexo \ref{anx:anexo2}), analisamos a mudança no espectro de reflexão da pele ao comprimi-la. 
+Durante o experimento, foram adquiridos os valores de cor na escala L*a*b, durante diferentes níveis de compressão mecânica aplicados sobre o antebraço de dois voluntários (como mostra a Figura \ref{figcap6:fig3}).
+
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[scale=0.5]{Figures/FigCap6/Figura3.png}
+	\caption{Posicionamento experimental adotado no estudo piloto para análise espectral da compressão. 
+	a) Espectrômetro apoiado diretamente sobre o antebraço. Simetricamente foram adicionados cilindros de pesos para realizar a compressão. 
+	b) Acima: Acoplador de acrilico no bocal do espectrômetro e Abaixo: sem o acoplador. 
+	Fonte: Autoria Própria.}
+	\label{figcap6:fig3}
+\end{figure}
+
+
+
+As compressões aplicadas variaram de 6 kPa a 14 kPa, em sequências crescentes e decrescentes, a fim de minimizar possíveis viéses relacionados à ordem de aplicação da pressão. 
+As medições foram realizadas com o espectrômetro posicionado diretamente sobre a superfície do antebraço, e os pesos foram adicionados de forma simétrica para garantir uniformidade na aplicação da pressão. 
+Não foi possível aplicar compressões inferiores a 6 kPa, uma vez que este valor corresponde à compressão mínima exercida pelo próprio equipamento em contato com a pele.
+
+
+Para mitigar possíveis artefatos na aquisição dos dados, foi desenvolvido um acoplador em acrílico, adaptado ao bocal de saída de luz do espectrômetro. 
+Essa modificação foi necessária porque o formato original da saída óptica apresentava uma borda circular pronunciada, o que gerava maior compressão nas bordas do que no centro, compromentendo a uniformidade da compressão. 
+Além disso, foi avaliado o estado sem compressão, posicionando-se o antebraço lateralmente ao espectrômetro. 
+Essa configuração foi necessária porque, mesmo sem a aplicação da compressão, o colorímetro posicionado em cima do antebraço exercia uma pressão de aproximadamente 6~ kPa, assim, a aquisição lateral proporcionou maior estabilidade na medida de referência, servindo como base comparativa para os estados com compressão.
+
+
+
+\section{Resultados e Discussão}
+\subsection{Resultados do estudo OCT}
+
+A compressão da pele pode afetar a difusão óptica \cite{rylander2011} aumentando a dispersão da luz \cite{gong2020}.
+Estudos recentes demonstraram que as propriedades ópticas da pele podem ser modificadas pela compressão \cite{su2016,kirillin2010}, por haver uma modificação na distribuição espacial da luz no tecido, melhorando a penetração da luz \cite{rylander2011}. 
+A compressão de 0 a \(20~\text{kPa}\) reduziu entre 36\% e 50\% a espessura da camada da epiderme e, na derme mais profunda, houve um aumento nos coeficientes de pressão \cite{su2016}.
+A Figura~\ref{figcap6:fig6} mostra os valores do coeficiente de atenuação (\(\mu_t\)) em função da compressão aplicada no antebraço de três participantes.
+Nossos resultados indicam que, à medida que as compressões diminuem para valores baixos (\(< 1~\text{kPa}\)), há um aumento acentuado no coeficiente de atenuação.
+A observação baseada em OCT corrobora com resultados observados a olho nu, quando a pele fica mais clara sob pressão, como observado nos testes de CRT.
+O aumento da compressão em torno de 1 kPa, levou a uma queda acentuada nos valores do coeficiente de atenuação na derme, com redução de aproximadamente 1/3 de (\(\mu_t\)). 
+
+
+\begin{figure}[h]
+\centering
+	\includegraphics[width=1\textwidth]{Figures/FigCap6/Figura6.png} 
+	\caption{Coeficiente de atenuação (\(\mu_t\)) da camada dérmica papilar do antebraço de três voluntários em relação à compressão. As letras S1, S2 e S3 se referem a três participantes. A barra de incerteza indica o intervalo de confiança de 95\% na determinação do ajuste do coeficiente de atenuação da camada dérmica papilar, ajustado pela Equação \ref{eq:eqAttCoef}.
+	 Fonte: Autoria Própria.}
+\label{figcap6:fig6}
+\end{figure}
+
+
+
+Embora o coeficiente de atenuação diminua à medida que a compressão aumenta, ainda há pequenas diferenças entre a dependência do coeficiente de atenuação com a compressão para diferentes voluntários (Figura~\ref{figcap6:fig6}). 
+Essa variabilidade fisiológica é esperada e pode ser atribuída às propriedades intrínsecas da pele de cada voluntário, como o fototipo \cite{Junior2023} e a hidratação natural da pele \cite{Auriol1993,Hendriks2004}.
+Comportamento semelhante foi relatado por Chan et al. \cite{Chan2006}, que usaram reflexão difusa para determinar as propriedades ópticas da pele sob compressão.
+Em outro estudo \cite{Wu2007}, os autores demonstraram que tecidos moles com microestrutura heterogênea apresentam propriedades de tensão e compressão assimétricas durante a deformação elástica; consequentemente, a variabilidade inter-voluntários com propriedades não lineares elásticas da pele pode modificar suas propriedades ópticas e apresentar diferentes valores de coeficiente de atenuação.
+
+
+A literatura tem investigado as propriedades ópticas da pele em compressões acima de 8 kPa
+\cite{Nakhaeva2015,Zyuryukina2019} no qual relataram uma diminuição do coeficiente de absorção e um aumento no coeficiente de espalhamento \cite{Lim2011}, levando a um aumento no contraste nas imagens de OCT, associado a um maior no coeficiente de espalhamento. 
+Verificamos que, para compressões abaixo de 8 kPa, houve uma diminuição do coeficiente de atenuação da derme papilar, com um mínimo em torno de 1 kPa. 
+Isso pode ser explicado pela estrutura da derme papilar, composta por colágeno, fibras elásticas oxitalânicas e projeções papilares, que contêm redes terminais de capilares sanguíneos ou corpúsculos.
+Além disso, a redução do líquido extracelular reduz a diferença de índice de refração entre o meio e os componentes celulares, resultando em redução do espalhamento \cite{Tuchin2005,Tian2021}.
+A redução do espalhamento permite que a luz atinja camadas mais profundas antes de retroespalhar, resultando em um aumento na profundidade de penetração da luz do OCT, e no contraste das imagens de OCT \cite{Tuchin2005}. 
+
+Nossos resultados mostraram que os coeficientes de atenuação no antebraço sem compressão ($3{,}2$~mm$^{-1}$ a $4{,}9$~mm$^{-1}$) são comparáveis com a literatura.
+Os valores do coeficiente de atenuação adquiridos nos antebraços sem compressão medidos com OCT de 1300~nm, a literatura relata valores entre $2{,}9$~mm$^{-1}$ e $5{,}1$~mm$^{-1}$ \cite{Eshaghian2017,Schmitt1993,Welzel2003}.
+ Nossos valores também são próximos do relatado por Domingues et al. que utilizou um protocolo semelhante e o obteve \(\mu_t = 4~mm^{-1}\)
+\cite{Dominguez2023}.
+As variações nos valores de $\mu_t$ entre os participantes encontradas nesse estudo (Figura \ref{figcap6:fig6}), podem ser atribuídas a característica de hidratação e elasticidade da pele. 
+
+
+A compressão aplicada à superfície da pele neste estudo é relativamente baixa ($<8$~kPa), inferior às pressões de contato típicas sentidas por um óximetro de dedo \cite{Nagashima2000}. 
+No entanto, pressões em torno de 7~kPa são consideradas adequadas para testes de CRT.
+O conhecimento de uma faixa ótima de compressão aplicada à superfície da pele ou outros tecidos é importante pois permite melhorar a sensibilidade e a repetibilidade na imagem de OCT.
+
+
+Para abordar preocupações relacionadas à estabilidade da pele durante a varredura OCT, investigamos possíveis problemas espaciais e temporais. 
+Para mitigar as flutuações temporais nas propriedades relacionadas à pele, optou-se por fazer uma média temporal da observação do coeficiente de atenuação por 6 segundos. 
+As possíveis fontes de instabilidade temporal que identificamos são baseadas em mecanismos fisiológicos primários que podem influenciar a compressão da pele, como: o batimento cardíaco e o ciclo respiratório. Os batimentos cardíacos modulam sutilmente as propriedades ópticas da pele e o ciclo respiratório pode introduzir movimentos involuntários no antebraço \cite{Dominguez2023}.
+
+
+O presente estudo apresentou algumas limitações, entre as quais se destaca o número reduzido de voluntários. Contudo, esse aspecto foi compensado pela elevada quantidade de imagens \textit{A-scans} analisadas, visto que, para cada voluntário, foram realizadas doze compressões, com a aquisição de 56 \textit{A-scans} por compressão, totalizando 672 \textit{A-scans} por voluntário. 
+Outra limitação refere-se à impossibilidade de estimar com precisão a incerteza associada à pressão, razão pela qual a Figura~\ref{figcap6:fig6} não inclui barras de erro no eixo correspondente à pressão. 
+O tempo de compressão aplicado foi de aproximadamente 1 minuto, considerado insuficiente para o clareamento óptico (\textit{optical clearing}), que normalmente requer 10-15 minutos para ocorrer de forma efetiva \cite{Tuchin2005}, uma vez que é uma função do tempo em que a compressão é aplicada à pele.
+Ademais, os resultados apresentados neste estudo referem-se exclusivamente à primeira camada da derme (derme papilar), de forma que o comportamento da região profunda da derme não pôde ser investigado devido à baixa relação sinal-ruído.
+
+
+\subsection{Resultado da análise espectral}
+
+Investigamos os efeitos da compressão na pele por meio da análise dos parâmetros L*, a* e b*. 
+Foram aplicadas cinco compressões: 6, 7, 8, 10 e 14,1 kPa. 
+Os resultados apresentados são de um participante típico do grupo de fototipo III-IV. Os resultados mostraram que tanto L* quanto b* apresentaram redução da intensidade de cor com o aumento da compressão, enquanto o a* apresentou aumento (Figura \ref{figcap6:fig7}). 
+
+\begin{figure}[H]
+\centering
+	\includegraphics[width=1\textwidth]{Figures/FigCap6/Figura7.png} 
+	\caption{ 
+	Análise espectral com o aumento da compressão.
+	a) Variação de L*a*b* durante o aumento da compressão.
+	b) Refletância espectral obtida pelo espectrômetro em função da compressão aplicada.
+	A compressão no antebraço foi de 6 a 14 kPa. 
+	Note como o aumento da compressão reduz a curva de refletância.
+	 Fonte: Autoria Própria. }
+\label{figcap6:fig7}
+\end{figure}
+
+
+A pressão induz a redução na concentração de hemoglobina e na fração de volume do fluxo intersticial, como mostrado por Zhang et al. \cite{Zhang2020}, o que leva a uma redução na curva espectral da refletância. 
+Delgado Atencio et al. \cite{DelgadoAtencio2009} demonstraram que a compressão na faixa de 2,02 a 9,33 kPa resulta em um espectro de refletância difusa caracterizado por um padrão em “W” nas bandas de 540 nm e 580 nm, associado às bandas de absorção da oxi-hemoglobina. Esse efeito foi mais pronunciado em indivíduos com pele clara do que em indivíduos com pele escura, possivelmente devido à menor concentração de melanina na epiderme, que reduz a absorção e o espalhamento da luz, permitindo uma maior profundidade de penetração óptica e um espectro de refletância mais evidente.
+Oliveira e Amaral et al. \cite{Oliveira2024} observaram que o aumento de compressão sobre a pele resultou em uma redução do coeficiente de atenuação óptica, permitindo maior penetração da luz no tecido devido à compactação estrutural e modificação do índice de refração local. 
+
+
+A refletância espectral da pele (Figura \ref{figcap6:fig7}.b) permite observar tanto o efeito do retroespalhamento da luz dentro da pele quanto os efeitos da absorção dos cromóforos. 
+Na parte azul (440-495~nm) do espectro, nota-se uma forte absorção característica da presença de melanina. 
+Em torno de 550 nm a 560 nm, há um máximo local de refletância, causado pelo decréscimo da absorção da \(HbO_2\) nessa região do espectro (ver Figura \ref{figcap2:figcoefext}); de forma análoga, há redução na refletância em torno de 580 nm que corresponde ao pico de absorção da \(HbO_2\). 
+Para comprimentos de onda mais longos, observamos refletividade mais alta, justificável pelos coeficientes de extinção da hemoglobina oxigenada e da hemoglobina desoxigenada, que ficam consideravelmente baixos acima de 600 nm, e pelo decaimento com lei de potência do coeficiente de extinção da melanina com o comprimento de onda.
+
+A mudança na refletividade na região de 570 nm (absorção máxima da hemoglobina) e 600 nm, é menor que 5\%, para esse participante (Figura \ref{figcap6:fig7}.b), mesmo no caso da curva sem compressão.
+Parece paradoxal, comparando com os experimentos de CRT, que o efeito da absorção da hemoglobina continua mesmo quando a pele é comprimida com pressão bem acima dos 7 kPa típicos para CRT. 
+Essa manutenção do efeito da hemoglobina talvez se dê devido à diminuição do espalhamento óptico com a compressão, fazendo com que a luz interaja com a hemoglobina em profundidades bem maiores que as normalmente atingidas durante a medida do CRT, onde a compressão é removida.
+
+Na Figura \ref{figcap6:fig7}.b, a queda da refletividade não é linear com o aumento da pressão. 
+Por exemplo, a transição de compressão zero para 6 kPa pode levar a uma diminuição de refletividade de cerca de 6\%, enquanto um aumento adicional de 6 kPa para 14,1 kPa resulta em uma redução de apenas 2\%. 
+A queda inicial abrupta com a aplicação da compressão pode ser explicada em grande parte pelo casamento de índices de refração ($n$) na interface acrílico-pele. 
+Não foi utilizado um líquido casador do índice de refração no experimento de mudança espectral com compressão. 
+Considerando $n_{acrilico} = 1,5$ e $n_{pele} = 1,4$  \cite{Tuchin2015}, usando a reflexão normal de Fresnel $R = \left(\frac{n_1 - n_2}{n_1 + n_2}\right)^2$, temos que $R_{acrilico-ar} = 4\%$ e $R_{ar-pele} = 2,8\%$, totalizando cerca de 7\% de reflexão.
+A compressão reduz as micro-rugosidades da superfície da pele, expulsando o ar aprisionado e estabelecendo um contato óptico mais próximo com a superfície do acrílico \cite{Tuchin2015}. 
+Quando a espessura da camada de ar fica da ordem de uma pequena fração do comprimento de onda da luz, o contato direto do acrílico com a pele gera uma reflexão de Fresnel de apenas 0,1\% por causa do casamento do índice de refração.
+Concomitantemente, a homogeneização do tecido devido à redistribuição do fluido intersticial e à compactação das estruturas, o que tende a aumentar o fator de anisotropia (g), torna o espalhamento mais direcionado para frente e reduzindo o retroespalhamento \cite{Tuchin2015}. 
+
+No contexto de CRT, a pele apresenta alto albedo imediatamente após a remoção de uma compressão pois se trata de uma compressão de curta duração (aproximadamente 5 segundos). Além da curta duração, a compressão em CRT não causa deformação inelástica na pele, operando o regime elástico de Hooke no tecido, sem induzir deformação viscoelástica prolongada. O recolhimento elástico da pele é notavelmente rápido, ocorrendo em questão de milissegundos, como pode ser facilmente observado ao comprimir o antebraço com um dedo.  
+Pelo observado experimentalmente, os capilares colapsados também se reabrem quase que instantaneamente após a remoção da compressão, permitindo o reinício do enchimento sanguíneo.
+A recuperação da estrutura anisotrópica da pele, responsável pelo espalhamento, em tempos menores do que um segundo, e o fato de que os capilares estão com hemoglobina reduzida e absorvem pouca luz, explicam o excesso de refletividade da pele imediatamente após a remoção da compressão em CRT.
+Um conceito relacionado a compressão de tecido é o clareamento óptico (do inglês \textit{optical clearance}).
+O clareamento óptico tem como objetivo aumentar a penetração da luz no tecido através da redução do espalhamento \cite{Tuchin2015}, e portanto do albedo, mas também da absorção optica.  
+Similar aos estudos de clareamento óptico, é possivel que para compressões mais intensas e/ou mais demoradas no CRT a recuperação da anisotropia mais lenta, governada pelas propriedades viscoelásticas do tecido e pelo re-equilíbrio dos fluidos intersticiais, que ocorre em escalas de tempo mais longas (segundos a minutos) 
+\cite{Tuchin2015}.
+Assim, é possível imaginar que compressões mais intensas aumentem o tempo CRT.
+Ressaltamos que as medidas de CRT são feitas após a liberação da compressão (o não durante a compressão), que é uma condição diferente das medidas feitas com o espectrômetro. 
+Nas medidas de CRT, a refletância da pele é máxima logo após a remoção da compressão. 
+A luz refletida proporcionalmente ao espalhamento, e inversamente proporcional a absorção total.
+A fórmula do albedo \cite{Tuchin2015}:
+\begin{equation}
+a = \frac{\mu_s}{\mu_a + \mu_s}.
+\end{equation}
+
+O albedo (\(a\)) não é uma lei de atenuação mas uma medida de quão branco é um sistema espalhador e oferece uma métrica alternativa ao uso da lei de Beer-Lambert, onde o espalhamento fica implícito.
+Quando $\mu_a$ e  $\mu_s $ são simultaneamente alterados, o albedo ($a$) pode, evidentemente, aumentar ou diminuir. 
+É possível que tal indeterminação a priori explique resultados contraditórios em relação a refletividade da pele sob compressão, como relatado por Atencio et al. \cite{DelgadoAtencio2009}. 
+
+Ao comparar os resultados obtidos com o espectrômetro com resultados do OCT temos a seguintes diferenças. 
+Com o espectrômetro obtivemos a luz totalmente retroespalhada de todas as camadas da pele, enquanto o OCT obteve resultados de camadas superficiais de menos de 0,5~mm de profundidade. 
+Outra diferença foi no espectro, enquanto no espectrômetro tem-se o espectro visível, no experimento com OCT tem-se infravermelho próximo (1300 nm).
+O método usado com o OCT obtém o coeficiente de atenuação sem dependência de reflexão de Fresnel na região de ar entre o vidro e a pele, caso exista.
+
+
+
+
+\section{Conclusões parciais}
+
+
+Neste capítulo, investigamos como a compressão mecânica da pele modifica suas propriedades ópticas. 
+Os resultados obtidos por OCT demonstraram que compressões na faixa de 1 kPa reduzem significativamente o coeficiente de atenuação óptica (\(\mu_t\)) da derme papilar, criando uma "janela óptica" que favorece a penetração da luz. Esse fenômeno está associado à reorganização estrutural do tecido sob compressão, que diminui o espalhamento da luz ao reduzir a heterogeneidade do índice de refração entre componentes dérmicos, corroborando observações de clareamento óptico reportadas na literatura \cite{Tuchin2005,Tian2021}.
+A análise espectral complementar revelou que a compressão altera sistematicamente a refletividade da pele: a redução simultânea do parâmetro L* (luminosidade) e da refletância espectral total, associada ao aumento do parâmetro a* (vermelho-esverdeado), sugere uma interação complexa entre efeitos mecânicos e hemodinâmicos. A compressão não apenas desloca o sangue dos capilares superficiais (reduzindo a absorção por hemoglobina), mas também compacta a matriz extracelular, modificando os caminhos ópticos da luz. 
+Esse fenômeno explica as mudanças de refletividade observadas durante o CRT, onde o branqueamento inicial decorre tanto da expulsão do sangue quanto da alteração nas propriedades de espalhamento do tecido.
+Os resultados destacam que a interpretação do CRT deve considerar não apenas a dinâmica de perfusão sanguínea, mas também as alterações ópticas induzidas pela própria compressão. 
+
+
+
+

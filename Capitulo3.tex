@@ -1,0 +1,667 @@
+\chapter{Análise Quantitativa da Curva Característica do CRT}
+\label{ch:cap3}
+\captionsetup{format=plain, justification=justified, singlelinecheck=false, width=\textwidth}
+
+Este capítulo apresenta e discute análises quantitativas da curva característica do CRT, abordando diferentes metodologias para seu cálculo.
+Além disso, propõe-se uma investigação sistemática sobre a influência de diferentes espaços de cor alternativos ao modelo RGB convencional. 
+Dessa forma, realizou-se uma transformação das imagens RGB em diferentes espaços de cores, incluindo XYZ, HSV, HLS, YCbCr, L*a*b*, LUV, YUV, analisando individualmente cada componente e combinações entre elas. 
+Adicionalmente, incorporou-se a escala de cinza e o mapa de hemoglobina desenvolvido por Tsumura et al \cite{Tsumura1999}. 
+Os resultados demonstram que certos espaços de cor introduzem ruído, comprometendo a qualidade do sinal e, consequentemente, a precisão do cálculo do CRT.
+Outra contribuição importante para a literatura é a demonstração de um método para identificar fototipos com base na amplitude do sinal gerado pelo retorno da cor pelo teste do CRT, abrindo perspectivas para novas aplicações.
+
+
+\section{Introdução}
+
+
+A quantificação do CRT a partir de vídeos adquiridos por câmeras RGB se faz a partir da intensidade média dos canais RGB da região comprimida durante o teste
+\cite{Bachour2023,Shinozaki2020,Tsunomura2021}. 
+Geralmente, é utilizada a média dos pixels de cada canal RGB de uma região de interesse. 
+No entanto, há divergências na literatura sobre a melhor forma de determinar o CRT a partir da curva de decaimento de cor.
+O CRT quantitativo pode ser definido como o tempo característico desde a intensidade máxima atingida após a retirada da compressão até a intensidade basal do participante \cite{John2018,Kerr2018robotic}, por meio de uma regressão exponencial \cite{Kviesis-Kipge2010}, ou considerando faixas de intensidade, como entre 90\% e 10\% \cite{MasayoshiShinozaki2022} ou entre 100\% e 20\% \cite{Blaxter2015}.
+Alternativamente, algumas abordagens ajustam o decaimento da regressão exponencial e extraem o tempo necessário para a intensidade reduzir 90\% a partir do pico máximo da curva exponencial \cite{Shinozaki2018}. 
+Além disso, propomos modelos adaptativos nos quais a escolha da região para a regressão exponencial é ajustada em cada leitura para aumentar a robustez contra o ruído da linha de base \cite{Bachour2023}.
+
+
+
+A maioria dos sistemas baseados em imagens de câmeras na área da saúde utiliza a representação convencional de cores no espaço RGB \cite{Penczek2021,Zhang2022}. 
+No campo da quantificação do CRT, a maioria dos trabalhos existentes se restringe ao uso do espaço de cor em escala de cinza ou, predominantemente, ao canal verde do modelo RGB.
+Além disso, observa-se uma escassez de estudos sistemáticos que comparem diferentes modelos matemáticos para determinar CRT para um dado espaço de cor.
+Neste contexto, o presente estudo contribui para a compreensão das diferenças entre os modelos matemáticos empregados na quantificação do CRT, e explora a aplicação de diferentes representações em escala de cor.
+Essa abordagem visa apoiar o desenvolvimento de protocolos mais robustos e precisos para a avaliação do CRT em contextos clínicos e experimentais.
+
+
+\section{Metodologia}
+
+
+\subsection{Aquisição das imagens}
+
+Foram recrutados 32 voluntários saudáveis, com idades entre 20 e 70 anos, abrangendo todos os fototipos da classificação de Fitzpatrick (I-VI). 
+Todos os participantes assinaram o Termo de Consentimento Livre e Esclarecido, e o estudo foi aprovado pelo Comitê de Ética em Pesquisa da FFCLRP/USP (CAAE 95342518.1.0000.5407, 3.046.098 /FFCLRP).
+Para a realização do teste do CRT, foi desenvolvido um dispositivo  composto por suporte para apoio do antebraço, câmera, iluminador e um instrumento de pressão com ponteira de Teflon (Figura \ref{fig:fig1}.a-b) \cite{Bachour2023}. 
+Os participantes permaneceram sentados, com o braço apoiado no dispositivo durante as aquisições.
+Os vídeos foram adquiridos na face volar do antebraço direito dos participantes, com a ROI definida aproximadamente a 9~cm da linha de referência do punho, essa região foi escolhida para garantir que a região selecionada englobasse uma porção representativa do antebraço.
+A temperatura ambiente foi controlada em 21 °C.
+Os participantes permaneceram no local por, no mínimo, 10 minutos antes do início das coletas, a fim de permitir a aclimatação.
+A temperatura cutânea, fator crítico para perfusão microvascular, não foi monitorada. 
+Variações locais ($> ±1 °C$) podem alterar o CRT em até 40\% \cite{Anderson2008}. 
+Recomenda-se termografia IR em estudos futuros para correlacionar CRT e temperatura regional.
+
+
+A iluminação do antebraço foi realizada por uma lâmpada LED branca, iluminador D65 (Taschibra TKL 90 – 14 W, 6500 K).
+A compressão aplicada no antebraço foi de 7 kPa para uma área de \(4 ~cm^2\).
+Este foi escolhido por ser eficaz para induzir o branqueamento tecidual alinhando-se com práticas recomendadas na literatura \cite{Kawaguchi2019}.
+
+
+As imagens da região do antebraço foram adquiridas utilizando uma \textit{webcam} (modelo \textit{Logitech} C525), operando a uma taxa de amostragem de 30~\textit{frames per second} (fps), correspondendo a uma resolução temporal de 33,3~ms, com resolução espacial de 1280~$\times$~720~pixels.
+As aquisições foram realizadas utilizando o \textit{software} oficial da Logitech (v2.80.853.0, com licença gratuita, compatível com Windows 8 - 64 bits). 
+Durante a aquisição dos vídeos, os ajustes automáticos de exposição, balanço de branco e autofoco foram desabilitados, a fim de garantir a uniformidade em todas as gravações.
+Para minimizar os reflexos especulares provenientes da superfície da pele, foi acoplado à lente da câmera e do iluminador, polarizadores circular-R, em configuração co-circular para minimizar reflexão na superfície da pele. 
+
+Cada voluntário foi submetido a cinco repetições do teste do CRT, totalizando 160 gravações em vídeo no espaço de cor RGB. 
+O tempo de espera entre duas medidas consecutivas foi de 1 minuto, nesse tempo o participante permanecia com o antebraço relaxado.
+O tempo de espera entre as medidas evita a interferência de hiperemia reativa, caso ocorra. 
+A compressão e liberação do peso cilíndrico sobre a pele induz alterações temporárias na coloração da ROI (Figura \ref{fig:fig1}.c). 
+A intensidade dos canais vermelho (R), verde (G) e azul (B) foi analisada frame a frame (Figura \ref{fig:fig1}.d). 
+Com base na curva de decaimento da intensidade da cor, foi estimado o valor quantitativo do CRT usando diferentes espaços de cor e modelos quantitativos.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\linewidth]{Figures/FigCap3/Figura12Modificada.png} 
+	\caption {Configuração experimental para aquisição dos vídeos para quantificação do CRT em ambiente controlado. 
+		a) Ilustração esquemática do peso e suporte para o braço, vista frontal; (1) Peso cilíndrico padrão de alumínio; (2) Ponta de teflon termicamente isolante com área de \(4 ~cm^2\), que entra em contato com a pele do participante; (3) Apoio de braço (espuma de poliuretano densa). 
+		b) Imagem do posicionamento de um voluntário na posição real de medição, iluminador e câmera, com polarizadores co-circulares (P1 e P2).
+		c) Peso sobre o antebraço de um voluntário, conforme visto pela câmera de aquisição de vídeo. 
+		A ROI é destacada pelo círculo pontilhado; abaixo uma imagem do antebraço mostrando o branqueamento da ROI após a liberação da compressão. 
+		d) Intensidades médias RGB dos pixels da ROI durante o teste de CRT. 
+		Note que, durante a compressão, o peso cilíndrico bloqueia a câmera, o que causa uma queda brusca nas intensidades observada entre 10 e 16 segundos.
+		Após a liberação do peso, o canal verde exibe um pico pronunciado seguido de um decaimento.
+		Fonte: Autoria Própria.}
+	\label{fig:fig1}
+\end{figure}
+
+
+
+
+
+\subsection{Modelos matemáticos para determinação do CRT}
+\label{sec:moldCRT}
+A quantificação do CRT demanda a aplicação de modelos matemáticos que traduzam a dinâmica da mudança da cor da pele no tempo de perfusão tecidual periférico.  
+Nesta seção, comparamos os valores dos CRT quantitativos adquiridos em quatro modelos matemáticos descritos na literatura:
+o \textit{pCRT} emprega um ajuste adaptativo \cite{Bachour2023};
+o \textit{eCRT} é fundamentado em um ajuste exponencial em toda a curva de decaimento \cite{Kviesis-Kipge2010};
+o \textit{BRT}, definido pelo tempo de decaimento até 10\% da intensidade máxima de um ajuste exponencial dos dados \cite{Shinozaki2018} e o \(CRT_{90-10}\) método analítico que calcula a diferença temporal entre os instantes correspondentes a 10\% e 90\% da recuperação da intensidade luminosa \cite{MasayoshiShinozaki2022}. 
+Cada um dos modelos matemáticos permite a quantificação do CRT a partir da curva extraída da intensidade média dos pixels da ROI.
+Essa curva apresenta uma tendência de decaimento, decorrente da liberação da compressão previamente aplicada à pele. 
+Para fins comparativos, a Figura~\ref{figcap3:fig2} mostra as diferenças entre as abordagens por meio de uma curva de decaimento de um participante típico. 
+
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\linewidth]{Figures/FigCap3/Figura13Modificada.png} 
+	\caption {
+		Curvas de decaimento de um participante típico, mostrando o tempo CRT obtido pelos diferentes modelos estudados.
+		a) \textit{pCRT}: ajuste exponencial adaptativo; 
+		b) \textit{eCRT}: ajuste exponencial completo; 
+		c) \textit{BRT}: tempo para 10\% do pico; 
+		d)  \(CRT_{90-10}\): diferença temporal entre 90\% e 10\%;    
+		Cada modelo apresenta diferenças distintas que resultam em diferentes valores de CRT.
+		Fonte: Autoria Própria.}
+	\label{figcap3:fig2}
+\end{figure}
+
+Embora o decaimento da curva de intensidade seja aproximadamente exponencial, observa-se uma estabilização após um tempo denominado tempo de corte \(t_c\) (como mostra a linha vertical tracejada na Figura \ref{figcap3:fig2}.a).
+A determinação do CRT usando ajuste exponencial até \(t_c\) chamamos de \textit{pCRT} (do inglês \textit{polarized Capillary Refill Time}), pois originalmente usamos polarizadores cruzados para bloquear reflexos na pele durante o desenvolvimento da técnica pCRT \cite{Souza2020,Bachour2023}
+O CRT quantificado por meio dessa técnica também é referida como \textit{pCRT}.
+A Figura \ref{fig:fig1}.d mostra uma região de decaimento exponencial logo após a liberação da compressão (linha vertical tracejada), utilizada para a determinação do \textit{pCRT}.
+Nessa metodologia, o tempo de corte $(t_c)$ é definido como o instante no qual o modelo exponencial começa a divergir significativamente da curva experimental. 
+O tempo de corte ($t_c$) representa o final do regime exponencial, quando os capilares estão totalmente preenchidos e é representado pelo tempo característico $t_0$ no modelo microfluídico da seção \ref{cap2:modelmicro} "Modelo microfluídico para descrever CRT".
+
+Para estimar $t_c$, ajusta-se simultaneamente um polinômio de sexta ordem, selecionado empiricamente para oferecer o melhor equilíbrio entre a suavização do ruído de alta frequência e a fidelidade à curva sem introduzir oscilações artificiais, e um modelo exponencial provisório à curva de intensidade do canal verde ao longo do tempo, após a liberação da compressão.  
+O tempo de corte $(t_c)$ corresponde ao instante de maior diferença entre o polinômio e a função exponencial provisória, um procedimento que demonstrou ser robusto em todos os casos analisados. 
+Por fim, o \textit{pCRT} é obtido a partir da constante de decaimento extraída do ajuste exponencial da curva do canal verde que vai até o $t_c$ como mostra na Equação \ref{eq:pCRT}:
+\begin{equation}
+	I = I_0 \cdot \exp\left( \frac{-t}{pCRT} \right), ~ 0 \leq t \leq t_c,
+	\label{eq:pCRT}
+\end{equation}
+onde $I_0$ é a intensidade máxima do momento da liberação da compressão e \textit{pCRT} é o tempo de enchimento capilar. 
+A razão entre o intervalo de confiança \(\sigma_{CRT}\) do ajuste exponencial (limitado até \(t_c\)) e o valor estimado de \textit{pCRT}, é  chamado de critério de exclusão (\(\sigma_{CRT}/pCRT\)) usado para identificar leituras potencialmente imprecisas ~\cite{Bachour2023}.
+O código \textit{pyCRT} para o cálculo do CRT pela técnica \textit{pCRT} está disponível em \href{https://github.com/Photobiomedical-Instrumentation-Group/pyCRT.git}{https://github.com/Photobiomedical-Instrumentation-Group/pyCRT.git}.
+
+O \textit{pyCRT} determina candidatos para \(t_c\) como os tempos de máxima divergência absoluta entre o polinômio ajustado nos dados e uma exponencial ajustada em todo o intervalo. 
+O método para escolha de \(t_c\) para o cálculo do pCRT é definido pelo usuário dentre três opções:
+\begin{itemize}
+	\item \textit{First that works}: retorna o primeiro pCRT e seu tempo crítico associado que atendam aos critérios de exclusão (\(\leq \sigma_{CRT}/pCRT\)). Por “primeiro” entende-se o menor tempo crítico que atende aos critérios. Falha se nenhum \(t_c\) atender ao critério.
+	
+	\item \textit{Strict}: calcula o pCRT apenas para o primeiro tempo crítico e falha caso os resultados não atendam aos critérios de exclusão.
+	
+	\item \textit{Best fit}: retorna o pCRT e o tempo crítico associado que resultam na menor incerteza no valor de pCRT.
+\end{itemize}
+
+Para as análises realizadas nessa tese, utilizamos o método \textit{First that works} para a aquisição do $t_c$.
+
+
+Um modelo precursor ao \textit{pCRT} e similar ao mesmo, consiste na aplicação direta de um ajuste exponencial à curva de decaimento do sinal, proposto por Kviesis et al. \cite{Kviesis-Kipge2010}.
+Neste trabalho, adotamos o termo \textit{eCRT} (do inglês \textit{exponential Capillary Refill Time}) para representar essa abordagem (como mostra a Figura \ref{figcap3:fig2}).
+
+Outro modelo amplamente utilizado na literatura é o \textit{BRT} (do inglês \textit{Blood Refill Time}), proposto por K. Shinozaki et al. \cite{Shinozaki2018}. 
+Nesse modelo, os autores utilizam a informação extraída por um oxímetro de pulso na ponta do dedo, permitindo a análise das variações na intensidade da luz transmitida. 
+A intensidade da luz refletida durante o enchimento capilar é descrita por um decaimento exponencial, ajustado por meio de uma exponencial. 
+O tempo necessário para que a curva exponencial ajustada caia para 10\% do valor inicial é definido como \textit{BRT}.
+Neste estudo, utilizamos a metodologia de cálculo do \textit{BRT}; no entanto, diferentemente do trabalho proposto por K. Shinozaki et al. \cite{Shinozaki2018}, aplicamos o modelo na curva de intensidade do canal verde extraída da ROI do video durante o teste do CRT, e não usando o sinal extraído do oxímetro. 
+Assim, o modelo \textit{BRT} adquirido utilizando um ajuste exponencial, modelado pela Equação \ref{eqCap3:BRT}:
+\begin{equation}
+	I(t) = I_0 \cdot \exp(-\frac{t}{\tau})  ,
+\label{eqCap3:BRT}
+\end{equation}
+onde \(I_0\) é a intensidade máxima no momento da liberação da compressão, \(\tau\) é o tempo característico de decaimento da curva, e \(t_{10\%}\) é o tempo que leva para a exponencial cair para 10\% do valor inicial. 
+
+Outro modelo chamado de CRT\(_{90-10}\), foi proposto por M. Shinozaki et al. \cite{MasayoshiShinozaki2022}, permite a análise temporal do CRT sem a necessidade de ajuste exponencial.
+Esse modelo baseia-se na determinação da diferença temporal entre os pontos correspondentes a 10\% e 90\% da intensidade do canal verde da curva de decaimento normalizado, conforme mostrado pela Equação \ref{eq:crt90102}:
+\begin{equation}
+CRT_{90-10} = t(G_{(10\%)}) - t(G_{(90\%)}),
+\label{eq:crt90102}
+\end{equation}
+onde \(t(G_{(10\%)})\) representa o instante de tempo em que a intensidade do canal verde diminui para 10\% do seu valor máximo, e \(t(G_{(90\%)})\) corresponde ao tempo em que a intensidade diminui para 90\% do valor máximo. 
+Esse modelo elimina a necessidade de ajustes exponenciais frequentemente utilizados em outras abordagens.
+Por outro lado, é suscetível a ruído na curva de decaimento por usar apenas dois pontos experimentais. 
+Foi desenvolvido originalmente para quantificar o CRT na região distal dos dedos.
+
+\subsection{Análise estatística}
+
+Para comparar os diferentes modelos de quantificação do CRT e os diferentes espaços de cor, 
+adotamos um procedimento de normalização que permite avaliar a variabilidade relativa das medições de cada participante. 
+A normalização foi realizada dividindo cada medição individual pela média das cinco medições do respectivo participante. 
+Esse procedimento possibilita a comparação de maneira igualitária dos diferentes modelos, independentemente das variações individuais absolutas.
+
+A normalização foi expressa por uma variável adimensional $M_{i,j,k}$ onde i = 1 a 4 indica os quatro modelos matemáticos
+(1:~\textit{pCRT}, 2:~\textit{eCRT}, 3:~\textit{BRT} e 4:~\(CRT_{90-10}\)),
+j = 1 a 32 refere-se ao número de participantes do estudo, e k = 1 a 5 é o índice de leituras realizadas para cada participante. 
+Por exemplo, $M_{2,3,4}$ representa a 4ª leitura do 3º participante, usando o 2º modelo, no caso o \textit{eCRT}.
+A normalização de cada leitura é definida pela Equação \ref{eq:MNormalizacao4}:
+\begin{equation}
+M_{i,j,k}=\frac{CRT_{i,j,k}}{CRT_{i,j}},
+\label{eq:MNormalizacao4}
+\end{equation}
+onde $CRT_{i,j,k}$ representa o valor do CRT,em segundos, obtido a partir da curva de decaimento do sinal do canal verde, 
+e $CRT_{i,j}$ representa o valor médio das cinco leituras para um dado $i$,$j$:  
+\begin{equation}
+CRT_{i,j}=\frac{1}{m} \sum_{k=1}^{m} CRT_{i,j,k}, \quad m=5.
+\label{eq:equacaoCRTMEDIO5}
+\end{equation}
+
+Essa normalização permite que todas as medições sejam expressas em relação à média individual (de cinco medições) do participante, facilitando a comparação da robustez da repetibilidade dos diferentes modelos sem que as variações individuais absolutas interfiram na análise.
+Isso pode ser verificado ao substituir a Equação \ref{eq:equacaoCRTMEDIO5} na Equação  \ref{eq:MNormalizacao4}, e observamos que o valor médio para um participante $j$, para um modelo $i$ é unitário: 
+\begin{equation}
+M_{i,j}=\frac{1}{m} \sum_{k=1}^{m} \frac{CRT_{i,j,k}}{\frac{1}{m} \sum_{k=1}^{m} CRT_{i,j,k}}=1, \quad \forall i,j ;  m=5 .
+\label{eq:equacaoM6}
+\end{equation}
+
+Para quantificar a dispersão das medições normalizadas de cada participante, calculamos a variância de $M_{i,j,k}$, que expressa a variabilidade relativa entre as cinco leituras ($k$) realizadas para um mesmo participante ($j$) e modelo ($i$). 
+A variância é definida como:
+\begin{equation}
+\sigma_{i,j}^2 = \frac{1}{m-1} \sum_{k=1}^{m} (M_{i,j,k} -1)^2, \quad m=5 ,
+\label{eq:7}
+\end{equation}
+onde $\sigma_{i,j}^2$ representa a variância das medições normalizadas para o modelo $i$ e participante $j$. 
+Esse cálculo fornece uma medida estatística da consistência das medições realizadas, permitindo avaliar a reprodutibilidade de cada modelo. 
+Valores elevados de $\sigma_{i,j}^2$ indicam uma maior dispersão dos dados em relação à média, sugerindo falta de robustez no modelo matemático de quantificação do CRT.
+
+A normalização adotada neste estudo desempenha um papel essencial na comparação dos diferentes modelos de quantificação do CRT, garantindo que diferenças individuais absolutas não influenciem indevidamente as análises. Além disso, a análise da variância das medições normalizadas possibilita uma avaliação objetiva da reprodutibilidade de cada modelo, identificando quais apresentam menor variabilidade e, consequentemente, maior robustez na quantificação do CRT. 
+Os resultados de CRT, normalização ($M_{i,j,k}$) e variância ($\sigma_{i,j}^2$) foram calculados para os quatro modelos matemáticos. 
+A análise estatística envolveu o uso de testes de comparação de médias para avaliar a variância entre grupos e a análise de valores-$p$ para determinar a significância. 
+Todo o processamento e a análise dos dados foram realizados em Python, com o suporte de bibliotecas como \texttt{NumPy}, \texttt{Pandas}, \texttt{Matplotlib}, \texttt{Seaborn} e \texttt{SciPy}, que possibilitaram uma abordagem eficiente e reprodutível das etapas de manipulação e análise estatística.
+
+
+\subsection{Diferentes espaços de cor}
+Para o modelo \textit{pCRT}, investigamos também espaços de cor alternativos ao RGB com o objetivo de quantificar o CRT de forma mais robusta. 
+Foram avaliados nove espaços de cor: L*a*b*, HSV, HLS, XYZ, YCbCr, LUV, YUV, escala de cinza, além do mapa de hemoglobina proposto por Tsumura et al. \cite{Tsumura1999}.
+Os vídeos utilizados foram originalmente adquiridos no espaço RGB e, em seguida, convertidos para os diferentes espaços de cor mencionados.
+Antes das conversões, os valores dos canais sRGB passaram por um processo de linearização, com a inversão da correção gama, conforme exigido para garantir a precisão colorimétrica nas transformações.
+
+Para cada vídeo, a ROI foi definida manualmente e mantida fixa em todas as análises. 
+As conversões de espaço de cor foram aplicadas individualmente em cada vídeo, e os componentes de cada espaço foram analisados separadamente. 
+Além disso, foram consideradas combinações entre pares de componentes (dois a dois), com o objetivo de explorar possíveis interações cromáticas relevantes. 
+O CRT foi quantificado a partir de cada curva gerada, tanto dos componentes individuais quanto das combinações analisadas.
+O objetivo principal desta etapa é identificar quais espaços ou combinações de componentes apresentam maior sensibilidade às alterações cromáticas da pele decorrentes da compressão mecânica, fornecendo, assim, uma estimativa mais precisa e confiável do CRT.
+
+
+
+\subsection{Aquisição das imagens para o estudo da amplitude do sinal}
+\label{sec:amplitude}
+O objetivo deste experimento é testar a validade do modelo óptico fenomenológico (Seção \ref{cap2:modelACDC}) na quantificação da melanina e hemoglobina total a partir do sinal de CRT. 
+Para modificar a concentração da hemoglobina nos participantes, foram feitas oclusões com manguito de esfigmomanômetro com diferentes pressões de oclusões. 
+Foram adquiridos vídeos de 15 voluntários (fototipos II e III) saudáveis, com idades entre 20 e 70 anos, durante o teste do CRT.
+Os vídeos foram obtidos da face volar do antebraço direito dos participantes, sendo que a ROI foi definida a 9~cm a partir da primeira linha do pulso.
+Todos os participantes assinaram o Termo de Consentimento Livre e Esclarecido (Protocolo nº 2.926.258). 
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\linewidth]{Figures/FigCap3/Figura14Modificada.png} 
+\caption {
+	Modelo esquemático de aquisição dos vídeos de CRT com oclusão. 
+	a) Linha temporal mostrando as etapas do teste do CRT, acima, mostra uma imagem do antebraço de um participante típico no estado de sem oclusão, com oclusão de 20 mmHg e 40 mmHg por 60 segundos. 
+	Os gráficos b) e c) mostram as intensidade médias dos canais RGB durante a oclusão de 20 e 40 mmHg no tempo. 
+	O retângulo mostra a tendência de crescimento dos canais RGB após a liberação da oclusão.
+	Note que em 60 segundos tem-se estabilidade da intensidade nos canais RGB tanto para a oclusão de 20 mmHg quanto na oclusão de 40 mmHg.
+	Fonte: Autoria Própria.
+}
+\label{figcap3:fig4}
+\end{figure}
+
+O protocolo de aquisição das imagens para avaliação do CRT consistiu em três rodadas realizadas em duplicata, conforme mostrado na linha temporal da Figura \ref{figcap3:fig4}.a.
+As condições experimentais incluíram estados sem oclusão e com oclusões arteriais de 20 e 40 mmHg.
+Cada medida foi randomizada para cada participante, de modo que o início da sequência nem sempre ocorria em estado sem oclusão ou seguia uma ordem crescente de oclusão; em alguns casos, a aquisição inicial era realizada com 20 ou 40 mmHg de oclusão.
+A randomização das oclusões teve como objetivo minimizar possíveis vieses sistemáticos relacionados à ordem do estado de oclusão. 
+
+
+As oclusões foram realizadas com o uso de um manguito de esfigmomanômetro posicionado no braço dominante do participante.  
+Inicialmente, foi avaliado o comportamento da intensidade dos canais RGB durante a oclusão e a liberação.  
+As Figuras~\ref{figcap3:fig4}.b e~c mostram a tendência temporal das intensidades RGB em uma ROI no antebraço, com oclusões de 20~mmHg e 40~mmHg para um participante típico.  
+Observa-se que o tempo de 60 segundos de oclusão foi suficiente para gerar estabilização na intensidade dos canais RGB em ambas as pressões (Figs.~\ref{figcap3:fig4}.b e~c).  
+Inicialmente, a oclusão causou redução do sinal até um momento de estabilização, comportamento esse consistente para todos os participantes.  
+Dessa forma, as oclusões foram realizadas por 60 segundos antes da aquisição do CRT.
+
+Entre cada aquisição, os participantes mantiveram o braço em repouso por um período de 1 minuto, a fim de garantir a normalização hemodinâmica antes da realização de uma nova medição.
+Os valores de CRT foram quantificados pelo modelo do \textit{pCRT} juntamente com sua incerteza, bem como as amplitudes do sinais \(I_{RLX}\) e \(I_{BSL}\).
+
+
+
+\section{Resultados e Discussão}
+
+\subsection{Avaliação dos diferentes modelos matemáticos para quantificação do CRT}
+
+As análises comparativas entre os diferentes modelos matemáticos de quantificação do CRT estão mostrados na Figura \ref{figcap3:fig8}.
+A Tabela \ref{tab:valores_crt} resume os valores médios e respectivos desvios padrão, obtidos para todas as 160 medições realizadas.
+A Figura \ref{figcap3:fig8}.a mostra os resultados da distribuição dos valores de CRT.
+A Figura \ref{figcap3:fig8}.b apresenta os valores $M_{i,j,k}$ do CRT normalizados pelo valor médio do CRT do j-ésimo participante (Equação \ref{eq:MNormalizacao4}), onde $i$ é o índice referente ao modelo utilizado (1:\textit{pCRT}, 2:\textit{eCRT}, 3:\textit{BRT} e 4:\(CRT_{90-10}\)), $j$ é o índice do participante e $k$ é o índice de cada umas das 5 leituras.
+Por definição, \(M_{i,j} = \langle M_{i,j} \rangle = 1\). 
+A variância ($\sigma_{i,j}^2$) da medida $M_{i,j,k }$ de cada participante esta mostrado na Figura \ref{figcap3:fig8}.c. 
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\linewidth]{Figures/FigCap3/Figura8.png} 
+\caption {Distribuição dos valores de CRT obtidos nos modelos quantitativos \textit{eCRT}, \textit{pCRT}, \textit{BRT} e \(CRT_{90-10}\).
+	a) Valores de CRT, onde cada ponto do Boxplot mostra os valores de cada parâmetro para os 160 vídeos.
+	b) Valores de CRT normalizados ($M_{i,j}$) onde cada valor de CRT é normalizado pela média de 5 leituras com uma total de 160 pontos em cada boxplot.
+	c) Variância ($\sigma_{i,j}^2$) dos valores normalizados ($M_{i,j}$) das 5 leituras de cada participante, com um total de 32 pontos em cada boxplot. 
+	No boxplot, a caixa representa a faixa interquartil (25\%-75\%), a linha interna é a mediana. Fonte: Autoria Própria.}
+\label{figcap3:fig8}
+\end{figure}
+
+
+\begin{table}[H]
+\centering
+\caption{Valores médios e desvio padrão (DP) dos parâmetros CRT, $M_{i,j}$ e $\sigma_{i,j}^2$ dos 160 vídeos, adquiridos pelos modelos: \textit{pCRT}, \textit{eCRT}, \textit{BRT} e $CRT_{90-10}$ do canal verde. Conforme referência na Figura \ref{figcap3:fig8}.}
+\label{tab:valores_crt}
+\begin{tabular}{@{}lcccccc@{}} 
+	\toprule
+	\textbf{Modelo matemático} & \multicolumn{2}{c}{\textbf{CRT (s)}} & \multicolumn{2}{c}{\textbf{Normalização ($M_{i,j}$)}} & \multicolumn{2}{c}{\textbf{Variância (\(\sigma_{i,j}^2\))}} \\
+	\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} % New rule for subheaders
+	& \textbf{Média} & \textbf{DP} & \textbf{Média} & \textbf{DP} & \textbf{Média} & \textbf{DP} \\
+	\midrule
+	\textbf{\textit{pCRT}}      & $2{,}25$ & $1{,}07$ & $1{,}00$ & $0{,}25$ & $0{,}09$ & $0{,}11$ \\
+	\textbf{\textit{eCRT}}      & $1{,}92$ & $0{,}68$ & $1{,}00$ & $0{,}21$ & $0{,}05$ & $0{,}16$ \\
+	\textbf{\textit{BRT}}      & $6{,}71$ & $3{,}60$ & $1{,}00$ & $0{,}32$ & $0{,}12$ & $0{,}22$ \\
+	\textbf{\textit{CRT$_{90-10}$}} & $3{,}64$ & $1{,}08$ & $1{,}00$ & $0{,}16$ & $0{,}03$ & $0{,}06$ \\
+	\bottomrule
+\end{tabular}
+\end{table}
+
+Este estudo visou comparar a repetibilidade dos valores de CRT entre os quatros modelos testados, representados pela variância na distribuição do parâmetro  $M_{i,j,k}$ (Figura \ref{figcap3:fig8}.c). 
+O modelo \textit{BRT} apresenta tendência de variâncias altas ou baixa repetibilidade. 
+Embora o modelo \(CRT_{90-10}\) tenha apresentado o menor valor de variância entre os modelos analisados, 
+não obtemos diferença estatisticamente significante em relação aos outros três modelos.
+Além disso, o modelo \(CRT_{90-10}\) é baseado na subtração de apenas dois pontos individuais da curva de decaimento, limita a capacidade de identificar leituras inadequadas. 
+Essa característica torna o modelo menos adequado para medições únicas, uma vez que não permite a detecção de \textit{outliers} ou erros sistemáticos na aquisição dos dados.
+Dentre os quatro modelos testados, somente o \textit{pCRT} permite identificar leituras inadequadas.
+Assim, o \textit{pCRT} é superior pois do ponto de vista de variância os quatros modelos são equivalentes.
+Porem, os quatro modelos diferem no valor obtido para o CRT (Figura \ref{figcap3:fig8}.a).
+
+
+A diferença entre os modelos de quantificação do CRT torna-se mais evidente na análise mais detalhada do gráfico de \textit{Bland-Altman} 
+(Figura \ref{fig:figBAall}) revela a presença de um viés proporcional a discrepância entre os dois modelos comparados, variando proporcionalmente à magnitude da medida. 
+Observa-se que a diferença entre os modelos aumenta conforme a média dos valores de CRT cresce (Figuras \ref{fig:figBAall}.\(d\)-\(f\)). 
+O maior desvio foi observado na comparação entre os modelos \textit{BRT} e \textit{eCRT} (Fig. \ref{fig:figBAall}.d), que apresentou uma diferença média de 4,8 segundos.
+Isso indica que o modelo \textit{BRT} tende a superestimar o CRT de forma mais acentuada para tempos de enchimento mais longos.
+Entre os modelos comparados, o \textit{pCRT} e o \textit{eCRT} apresentaram valores de CRT mais próximos, com diferença média de apenas 0,3 segundos (Figura \ref{fig:figBAall}.b). 
+Em contrapartida, as demais comparações exibiram diferenças superiores a 1 segundo. 
+
+
+
+\begin{figure}[H]
+\centering 
+\includegraphics[width=0.9\linewidth]{Figures/FigCap3/FiguraBAall.png} 
+\caption{
+	\textit{Bland-Altman} comparando os quatro modelos matemáticos para quantificação do CRT: \textit{pCRT}, \textit{eCRT}, \textit{BRT} e \(CRT_{90-10}\).
+	O gráfico apresenta a média das diferenças entre os modelos, bem como os limites de concordância ($\pm$ 1,96 desvio padrão(DP)).
+	Fonte: Autoria Própria.
+}
+\label{fig:figBAall}
+\end{figure}
+
+A principal diferença entre os modelos \textit{pCRT} e \textit{eCRT} reside na inclusão do \textit{tempo de corte} \((t_c)\) no modelo \textit{pCRT}. 
+No modelo \textit{eCRT}, a regressão exponencial é aplicada em toda a curva de decaimento, enquanto, no modelo \textit{pCRT}, a regressão é realizada até o ponto \( t_c \).
+Essa modificação tem impacto direto na qualidade do ajuste da curva exponencial. 
+A outra diferença é o critério de exclusão de leituras inadequadas que apenas o \textit{pCRT} apresenta. 
+Porem nesse estudo tal critério de exclusão não precisou ser utilizado.
+Para os dados obtidos na região do antebraço, verificou-se que a utilização do tempo de corte no modelo \textit{pCRT} resulta em um ajuste exponencial mais preciso, em comparação ao modelo \textit{eCRT}.
+O valor médio do coeficiente de correlação \(R^2\) para o modelo \textit{pCRT} foi de \(0{,}95 \pm 0{,}06\), enquanto, para o modelo \textit{eCRT}, foi de \(0{,}90 \pm 0{,}14\) (Figura~\ref{figcap3:fig11}).
+A Figura \ref{figcap3:fig11} demonstra que o modelo \textit{pCRT} oferece uma adequação significativamente melhor ao decaimento exponencial dos dados experimentais em comparação ao \textit{eCRT}, reforçando a importância do parâmetro \(t_c\) na quantificação do CRT na região do antebraço.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\linewidth]{Figures/FigCap3/Figura17Modificada.png} 
+\caption {Distribuição dos valores dos coeficientes de correlação $R^2$ do ajuste da exponencial obtidos pelos modelos \textit{eCRT} e \textit{pCRT}. 
+	Note que o \textit{eCRT} entrega valores de $R^2$ menores, enquanto, o modelo \textit{pCRT} possui um critério de corte \(t_c\), e ajusta melhor a curva exponencial na região válida.
+	Fonte: Autoria Própria. }
+\label{figcap3:fig11}
+\end{figure}
+
+Os valores mais elevados do coeficiente de correlação observados para o modelo \textit{pCRT} em comparação ao \textit{eCRT} (Figura~\ref{figcap3:fig11}) podem ser atribuídos à seleção adequada da região válida dentro da curva de decaimento para o cálculo do CRT. 
+Essa diferença é particularmente relevante na quantificação do CRT no antebraço, onde a elasticidade tecidual pode variar significativamente após a remoção da compressão superficial da pele.
+Tal variação biomecânica induz movimentos no arranjo tecidual, alterando os padrões de reflexão da luz na superfície cutânea. Essas alterações geram flutuações ruidosas na curva de decaimento, comprometendo sua conformidade com o comportamento exponencial idealizado.
+Conforme ilustrado na Figura~\ref{fig:fig10}, observa-se que o perfil de decaimento varia entre os participantes, apresentando desvios da tendência exponencial em segmentos específicos da curva. Essa não linearidade ressalta a importância da delimitação precisa da região válida para análises quantitativas confiáveis, estratégia adotada pelo modelo \textit{pCRT} para minimizar interferências causadas por artefatos fisiológicos ou instrumentais.
+Porém, precisamos lembrar que modelar o decaimento da curva de CRT com uma exponencial é apenas uma aproximação plausível, como foi discutido no modelo microfluídico na Seção \ref{cap2:modelmicro}.
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{Figures/FigCap3/Figura10.png} 
+\caption {Curvas de decaimento da intensidade média dos pixels do canal verde na ROI, após a retirada da compressão do antebraço de quatro participantes típicos. Observa-se que, dependendo do participante, o decaimento não segue uma tendência exponencial em toda a curva, indicando a presença de uma região onde a modelagem exponencial não é válida. 
+	A falta de estabilização da intensidade basal pode estar relacionada à elasticidade do tecido. A quantificação do CRT foi realizada por meio dos quatro modelos: \textit{pCRT}, \textit{eCRT}, \textit{BRT} e \(CRT_{90-10}\). Para alguns participantes (curvas superiores), o decaimento se aproxima de uma exponencial, enquanto, para outros (curvas inferiores), o sinal apresenta um comportamento ruidoso após aproximadamente 8 segundos.
+	Fonte: Autoria Própria.}
+\label{fig:fig10}
+\end{figure}
+
+A principal diferença entre modelos \textit{BRT} e \textit{pCRT}, é a região da curva de decaimento usada na regressão exponencial. 
+Enquanto, o \textit{BRT} é o tempo onde a regressão exponencial (que é aplicada na extensão completa dos dados) cai para 10\% do valor máximo, o \textit{pCRT} faz regressão exponencial somente entre o início do decaimento e o tempo de corte \((t_c)\). 
+Dessa forma, o \textit{pCRT} se adapta de acordo com a resposta fisiológica ou hiperemia de cada participante. 
+Nas medidas de CRT realizadas no antebraço, observa-se que a curva de decaimento
+pode divergir de um comportamento exponencial, especialmente após algumas constantes de tempo.
+Fatores relacionados com a reorganização da elasticidade da pele e o retorno da coloração após a compressão podem introduzir flutuações na curva.
+Quando a curva de decaimento se comporta de forma exponencial por vários constantes de tempo, então \(t_c > pCRT\) e a exponencial obtida na regressão para \textit{pCRT} e para \textit{BRT} é essencialmente a mesma. 
+Podemos, nesse caso, calcular a relação entre \textit{BRT} e \textit{pCRT}.
+
+
+O \textit{BRT} é definido como o instante \( t_{10\%} \) em que a intensidade atinge 10\% do valor máximo, enquanto o \textit{pCRT} é interpretado como a constante de tempo (\(\tau\)) associada à queda para 37\% do valor máximo.
+Considerando o modelo de decaimento exponencial, como mostra a Equação \ref{eq:decay}:
+\begin{equation}
+I(t) = I_0 \cdot \exp\left(-\frac{t}{\tau}\right),
+\label{eq:decay}
+\end{equation}
+em que \(I_0\) representa a intensidade máxima e \(\tau\) a constante de decaimento, o \textit{BRT} corresponde ao instante \(t_{10\%}\) tal que:
+\begin{equation}
+I(t_{10\%}) = 0{,}1 \cdot I_0.
+\label{eq:brt_condition}
+\end{equation}
+
+Substituindo a condição da Eq. \ref{eq:brt_condition} na Eq. \ref{eq:decay}, tem-se:
+\begin{equation}
+0{,}1 \cdot I_0 = I_0 \cdot \exp\left(-\frac{t_{10\%}}{\tau}\right).
+\label{eq:brt_substitution}
+\end{equation}
+
+Isolando \(t_{10\%}\) na Equação~\ref{eq:brt_substitution} e considerando que a constante de tempo \(\tau\) equivale ao \textit{pCRT}, é possível expressar o \textit{BRT} em função do \textit{pCRT}:
+\begin{equation}
+BRT = \tau \cdot \ln(10) \approx 2{,}3 \cdot \text{pCRT}.
+\label{eq:brt_pcrt_relation}
+\end{equation}
+
+A relação, apresentada na Equação \ref{eq:brt_pcrt_relation} é válida apenas quando o decaimento observado segue um comportamento exponencial simples em todo o intervalo analisado. 
+O processo de enchimento capilar interrompe-se no momento em que ocorre o preenchimento completo dos capilares.
+Em condições fisiológicas reais, entretanto, fatores como a elasticidade da pele e variações na microcirculação podem introduzir desvios em relação ao modelo exponencial ideal. 
+Esses efeitos podem ocorrer ao longo de todo o processo, mas tendem a se tornar mais importantes para \( t > \tau \), quando o sinal é comparável a ruído fisiológico e mecânico.
+O \textit{pCRT}, ao restringir o ajuste exponencial à região anterior a um tempo de corte \( t_c \), proporciona uma medida mais robusta e adaptada às respostas individuais dos participantes, assim como evita a região onde a dinâmica de enchimento já cessou. 
+
+
+A Figura~\ref{fig:fig9} apresenta a comparação entre os modelos \textit{BRT} e $pCRT \cdot \ln(10)$. 
+Na Figura~\ref{fig:fig9}.a observa-se a dispersão dos dados de \textit{BRT} em relação a $pCRT \cdot \ln(10)$.
+As médias e desvios padrão foram de $6,71 \pm 3,60$ e $5,18 \pm 2,45\,\text{s}$, respectivamente. 
+Se o \textit{BRT} fosse medido com o mesmo tipo de regressão exponencial que foi realizado no \textit{pCRT}, então seria esperado que $BRT = pCRT \cdot \ln(10)$.
+No entanto, apenas uma faixa restrita de valores de \textit{BRT} em que a relação a Equação \ref{eq:brt_pcrt_relation} se mantém válida.
+Como a regressão exponencial de \textit{BRT} é feito em um intervalo temporal diferente do utilizado para o \textit{pCRT}, temos que o \textit{BRT} apresenta mais \textit{outliers} de CRT longo, o que superestima o CRT médio em comparação com modelo \textit{pCRT}. 
+A análise \textit{Bland-Altman} (Figura \ref{fig:fig9}.b), indicam que, para vários participantes, a relação \(BRT= pCRT \cdot \ln(10) \) não se mantém.
+Concluímos que em relação ao \textit{BRT}, o \textit{pCRT} é mais estável e apresenta menor viés nos tempos de enchimento prolongados. 
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[scale=0.4]{Figures/FigCap3/Figura9.png} 
+\caption {Comparação entre os valores de CRT (s) adquiridos pelos modelos \textit{pCRT} e \textit{BRT} 
+	a) Boxplot da distribuição dos valores de CRT extraídos pelos modelos \textit{BRT} e \textit{pCRT} corrigido \((pCRT \cdot ln(10))\).
+	No boxplot, a caixa representa a faixa interquartil (25\%-75\%), a linha interna é a mediana.
+	b) \textit{Bland-Altman} dos valores de CRT obtidos pelos modelos \textit{BRT} e \((pCRT \cdot ln(10))\).
+	Note que existe um pequeno intervalo (nuvem de pontos centrais) de valores de CRT onde existe igualdade na determinação do CRT quantitativo pelos modelos \textit{BRT} e \textit{pCRT} corrigido: $pCRT \cdot \ln(10)$.
+	Fonte: Autoria Própria.}
+\label{fig:fig9}
+\end{figure}
+
+
+
+\subsection{Resultados em diferentes espaços de cor}
+Os vídeos utilizados neste estudo foram inicialmente adquiridos no espaço de cor RGB e, posteriormente, convertidos para diferentes representações, incluindo escala de cinza, L*a*b*, HSV, HLS, XYZ, YCbCr, LUV, YUV e mapa de hemoglobina.
+A Figura~\ref{figcap3:fig12} apresenta a tendência das intensidades de pixel ao longo do tempo para os diferentes espaços de cor avaliados durante o teste CRT.
+O intervalo entre 8 e 14 segundos corresponde ao período de compressão, realizado por um peso cilíndrico de 7 kPa sobre o antebraço. 
+Durante a compressão, o cilíndro bloqueia a câmera o que causa uma queda brusca na intensidade dos pixels. 
+Observa-se que espaços de cor como HSV e HLS apresentaram elevados níveis de ruído, em especial no canal de matiz (\textit{Hue}), dificultando a análise. 
+Em ambos os casos, não foi possível realizar a quantificação precisa do CRT com base nesse canal.
+Tal limitação já havia sido previamente relatada por Sugita et al.~\cite{Sugita2023}, corroborando os achados do presente estudo.
+
+
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{Figures/FigCap3/Figura12.png} 
+\caption{Intensidade dos pixels ao longo do tempo para cada espaço de cor, em um participante representativo. Em todos os gráficos, nota-se uma queda na intensidade entre 8 e 14 segundos, causada pelo bloqueio da câmera durante a compressão.
+	Fonte: Autoria Própria.}
+\label{figcap3:fig12}
+\end{figure}
+
+A Figura~\ref{figcap3:fig13} apresenta a distribuição dos valores do parâmetro $M_{i,j,k}$ e da variância $\sigma_{i,j}$ obtidos para todas as transformações de cor estudadas, bem como a soma combinada desses parâmetros para cada uma das dez escalas analisadas. 
+A Tabela~\ref{tab:tab2} apresenta os valores médios dos parâmetros CRT, $M_{i,j}$ e $\sigma_{i,j}^2$ calculados para um total de 160 pontos (32 participantes, cada um com 5 medições). 
+As escalas Y+Cr, L*+b*, Y+U e Y+V foram as que apresentaram menores valores de variância e, por esse motivo, foram comparadas com os espaços de cor tradicionalmente utilizados na literatura: canal verde, escala de cinza e mapa de hemoglobina. Observa-se que as combinações L*+b* e Y+U resultaram em uma redução da variância em comparação aos canais verde e cinza.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{Figures/FigCap3/Figura21Modificada.png} 
+\caption{ CRT normalizado pela média de 5 leituras do respectivo participante  a) $M_{i,j,k}$ e b) variância $\sigma_{i,j}^2$ como função dos espaços de cor estudados. 
+	As linhas dentro das caixas do boxplot representa a mediana. 
+	Fonte: Autoria Própria.
+}
+\label{figcap3:fig13}
+\end{figure}
+
+
+O parâmetro $M_{i,j,k}$ representa os CRTs normalizados pela média das cinco leituras do respectivo participante. 
+A Tabela \ref{tab:tab2} apresenta a distribuição dos valores do parâmetro $M_{i,j}$ para os quatro espaços de cor com menor variância (L*+b*, Y+Cr, Y+U e Y+V), comparados com os espaços de cor comumente referenciados na literatura (canal verde, cinza e hemoglobina). 
+Observamos que os valores de CRT calculados a partir da curva de hemoglobina (Tabela \ref{tab:tab2}), conforme descrito por Tsumura et al. \cite{Tsumura2003}, apresentaram alta variabilidade. 
+Isso pode ser atribuído à diversidade dos fototipos presentes na amostra, visto que esse método demonstrou sensibilidade reduzida em participantes com fototipos elevados.
+
+
+
+\begin{table}[h]
+\centering
+\caption{
+	Valores de CRT calculados pelo modelo \textit{pCRT}, normalização $M_{i,j}$ (média $\pm$ DP) e variância da normalização ($\sigma_{i,j}^2$) dos espaços de cor que apresentaram menores valores de variância, comparadas com as escalas tradicionais utilizadas, canal verde, escala de cor cinza e mapa de hemoglobina.}
+\resizebox{\textwidth}{!}{%
+	\begin{tabular}{lccccccc}
+		\toprule
+		\textbf{Parâmetros} & \textbf{Verde} & \textbf{Cinza} & \textbf{Hemoglobina} & \textbf{Y+Cr} & \textbf{L*+b*} & \textbf{Y+U} & \textbf{Y+V} \\
+		\midrule
+		CRT (s) & 2{,}39 & 2{,}31 & 2{,}32 & 2{,}38 & 2{,}33 & 2{,}26 & 2{,}37 \\
+		$M_{i,j}$ & 1{,}00 $\pm$ 0{,}22 & 1{,}00 $\pm$ 0{,}22 & 1{,}02 $\pm$ 0{,}39 & 1{,}00 $\pm$ 0{,}23 & 1{,}00 $\pm$ 0,20 & 1{,}00 $\pm$ 0{,}19 & 1,0$\pm$0,23 \\
+		$\sigma_{i,j}^2$ & 0,06 & 0,06 & 0,18 & 0,06 & 0,05 & 0,04 & 0,06 \\
+		\bottomrule
+	\end{tabular}%
+}
+\label{tab:tab2}
+\end{table}
+
+A variância relativa associada à repetibilidade das leituras de CRT nos canais verde, cinza, Y+Cr, L*+b*, Y+U e Y+V foram as mais baixas entre os espaços de cor analisados, embora sem diferença estatisticamente significativa (Tabela \ref{tab:tab2}). 
+Contudo, os tempos de CRT obtidos nesses diferentes espaços de cor não coincidem e podem refletir distintas informações fisiológicas, o que sugere a necessidade de investigações adicionais.
+
+\subsection{Análises das amplitudes da curva característica do CRT}
+\label{cap3:sec333}
+
+
+\subsubsection{Avaliação da amplitude em diferentes fototipos}
+\label{cap3:sec:ACDC}
+
+A hipótese apresentada na Seção~\ref{cap2:modelACDC} sugere que a amplitude de máxima intensidade é predominantemente influenciada pela densidade óptica relativa da melanina, enquanto a componente \(I_{BSL}\) (intensidade basal) resulta da contribuição combinada da densidade óptica relativa da melanina e da hemoglobina total.
+Fototipos mais altos (com maior concentração de melanina) refletem menos luz, resultando em menores valores as amplitudes de relaxação e basal (Figura~\ref{fig:fig14}).
+Para a componente de relaxação \(I_{RLX}\) (escala de 0 a 255), observa-se uma redução progressiva nas amplitudes médias:
+$9 \pm 3 $ (fototipo I–II), $10 \pm 3$ (fototipo III–IV) e $5 \pm 3$ (fototipo V–VI). 
+Essa tendência é ainda mais pronunciada na componente \(I_{BSL}\), com valores médios decrescendo de $136 \pm 11$ (fototipo I–II) para $93 \pm 26$ (fototipo III–IV) e $40 \pm 20$ (fototipo V–VI). 
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{Figures/FigCap3/Figura22Modificada.png} 
+\caption{
+	Intensidade das amplitudes  \(I_{RLX}\) e \(I_{BSL}\) por grupos de fototipos, adquiridas no canal verde.
+	a) amplitude \(I_{RLX}\) e b) amplitude \(I_{BSL}\). 
+	 Média \(\pm\) DP no topo. 
+	 Dados de cinco participantes por par de grupos de fototipos, com um total de 15 participantes. 
+	Note que a amplitude do sinal, tanto para a componente de relaxação \(I_{RLX}\) quanto para a \(I_{BSL}\), é menor nos grupos correspondentes aos fototipos V e VI.
+	Fonte: Autoria Própria.}
+\label{fig:fig14}
+\end{figure}
+
+
+A diferença no comportamento das componentes \(I_{RLX}\) e \(I_{BSL}\) em relação ao fototipo deve-se ao fato de que a amplitude \(I_{RLX}\) 
+é uma diferença entre uma curva que dependa da melanina, enquanto a amplitude \(I_{BSL}\) é influenciada tanto pela melanina quanto pela hemoglobina total. 
+No sinal \(I_{BSL}\), observa-se um aumento do desvio padrão com o incremento do fototipo (Fig. \ref{fig:fig14}.b), evidenciando uma maior variabilidade interindividual em peles mais pigmentadas.
+Este comportamento é muito observado na literatura \cite{DelBino2006,Goon2021},
+uma vez que a heterogeneidade nos tons de pele é consideravelmente superior em indivíduos de fototipos V-VI em comparação aos fototipos I-IV. 
+Tal variabilidade é atribuída a diferenças na quantidade total de melanina presente na pele \cite{Goon2021}.
+
+
+
+\subsubsection{Efeito da oclusão nos valores de CRT}
+
+Calculamos o CRT médio na região do antebraço de quinze participantes para oclusões: zero, 20 mmHg e 40 mmHg (com manguito),
+conforme mostrado na Seção \ref{sec:amplitude}.
+A Figura \ref{figcap3:fig15oclussion} mostra os valores de CRT médios obtidos, respectivamente, 2,6 ± 0,8 s (sem oclusão), 2,9 ± 0,9 s (20 mmHg) e 2,6 ± 1,7 s (40 mmHg).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{Figures/FigCap3/Figura23.png} 
+\caption{
+	Valores de CRT calculados pelo modelo \textit{pCRT} quando o antebraço estava sem oclusão e submetido à duas oclusões de 20 mmHg e 40 mmHg.
+	Dados de 15 participantes com fototipo II e III adquiridos em duplicata. 
+	Acima de cada boxplot mostra os valores médios e o desvio padrão em segundos de cada uma das distribuições. 
+	No boxplot, a caixa representa a faixa interquartil (25\%-75\%), a linha interna é a mediana.
+	Fonte: Autoria Própria. }
+\label{figcap3:fig15oclussion}
+\end{figure}
+
+A pressão externa positiva, causada pela oclusão, aumenta a perfusão do antebraço (eritema).
+Se houvesse um estado de vasodilatação, era de se esperar que ocorresse diminuição no tempo do CRT para oclusões maiores, entretanto, isso não foi observado.
+A pressão nos capilares não se altera significamento com a pressão arterial pois a pressão nos capilares é muito menor que a pressão arterial.
+Pressão arterial baixa ocorre vasodilação e diminui CRT apesar da pressão nos capilares ter potencialmente diminuído.
+
+
+
+\subsubsection{Quantificação da Densidade óptica da Hemoglobina total e Melanina na presença de oclusão}
+
+Estimamos a densidade óptica relativa da melanina (M) e a da hemoglobina total (H) a partir das amplitudes de relaxação e basal da curva do canal verde durante o CRT (como mostrado na Seção \ref{cap2:modelACDC}, a partir das Equações \ref{eq:ACmelanin} e \ref{eq:AChemo}. 
+Para essa análise, adquirimos vídeos com uma \textit{webcam} (modelo \textit{Logitech} C525) com controle de exposição e balanço de branco) de 15 participantes 
+(fototipos II-III) em duplicata durante o teste de CRT. 
+A Figura \ref{figcap3:fig16} mostra a contribuição da melanina e hemoglobina total, em  oclusões de 20 e 40 mmHg comparado com o estado sem oclusão.
+O método utilizado foi o \textit{pCRT} no canal verde, sem linearização (sem correção gama).
+
+O aumento da oclusão leva a um incremento na intensidade da componente de variação da relaxação dinâmica (\(I_{RLX}\)) e a uma redução da intensidade basal (\(I_{BSL}\)) do sinal do canal verde (Figura~\ref{figcap3:fig16}.a e b). 
+Durante a oclusão venosa parcial induzida por manguito pneumático no antebraço, observa-se um estado de hiperemia cutânea, evidenciado pelo aumento do grau de vermelhidão. Simultaneamente, ocorre um aumento transitório na concentração local de hemoglobina total, decorrente da manutenção do fluxo arterial com bloqueio do retorno venoso, o que resulta no acúmulo de sangue na microcirculação da região ocluída e, consequentemente, em um aumento da densidade óptica associada à hemoglobina. 
+Essa resposta fisiológica tem sido amplamente documentada por meio da espectroscopia no infravermelho próximo~\cite{Ferrari2011,VanBeekvelt2001}. 
+Esse comportamento corrobora com os resultados obtidos no presente estudo. 
+A Figura~\ref{figcap3:fig16}.c mostra que a densidade óptica relativa da melanina aumentou com o aumento da oclusão, possivelmente em decorrência do eritema induzido na pele. 
+De forma similar, observou-se um aumento na densidade óptica da hemoglobina total (Figura~\ref{figcap3:fig16}.d). 
+
+Esses achados reforçam a coerência e aplicabilidade do método proposto na Seção~\ref{cap2:modelACDC}, indicando que a modelagem adotada é sensível às alterações hemodinâmicas locais induzidas pela oclusão venosa.
+Embora a densidade de melanina seja constante durante as medidas, em nosso modelo simplificado (Seção \ref{cap2:modelACDC}) diferentes níveis de oclusão afetam claramente as concentrações estimadas de melanina e hemoglobina. 
+O artefato de  variação da melanina com a oclusão é pequeno comparado com o sinal fisiológico da hemoglobina (Figuras \ref{figcap3:fig16}.c e d).
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{Figures/FigCap3/Figura24Modificada.png} 
+\caption{
+	Análise das componentes de amplitude e estimativa da densidade óptica sob oclusão.
+	a) Amplitude da componente de relaxação (\(I_{RLX}\)) e 
+	b) Amplitude da componente basal (\(I_{BSL}\)). 
+	c) Estimativa da densidade óptica relativa da melanina (M) e d) da hemoglobina total (H) aplicando as Equações ~\ref{eq:ACmelanin} e ~\ref{eq:AChemo} respectivamente.
+	Acima de cada boxplot tem o valor médio para cada grupo.
+	Note que a oclusão influencia significativamente nas amplitudes do sinal.
+	Fonte: Autoria Própria. 
+}
+\label{figcap3:fig16}
+\end{figure}
+
+
+\subsection{Quantificação dos fototipos por CRT}
+
+Utilizando o modelo óptico fenomenológico Seção \ref{cap2:modelACDC}, Equações \ref{eq:ACmelanin} e \ref{eq:AChemo},
+estimamos a densidade óptica relativa da melanina e hemoglobina total em participantes com diferentes fototipos (Figura \ref{figcap3:fig17}). 
+Como esperado, os resultados mostram um aumento na quantidade de melanina com o fototipo. 
+Notamos a existência de maior diversidade nos Fototipos V-VI, comparado com os grupos I-II e III-IV.
+Por outro lado, a estimativa de hemoglobina total para os diferentes fototipos apresentou baixa variação comparado com  a variação de melanina entre os grupos. 
+É esperado a hemoglobina ser independente do fototipo. 
+Na Figura \ref{figcap3:fig17}.b é possível observar que alguns pontos são discrepantes para o grupo de fofotipo III-IV. 
+Essas medidas são de um participante em especial que tem a cor da pele, bastante avermelhada(eritema solar). 
+Acreditamos que a alta contribuição da hemoglobina para esse participante em especial ocorra por isso.
+
+A maior faixa de valores para a hemoglobina estimada para os fototipos V -VI é devida a dificuldade de penetração da luz na pele. Como $M$ é grande em relação a $H$ na equação \ref{eq:DC} a determinação de $H$ fica mais suscetível a erros de estimativa. 
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{Figures/FigCap3/Figura25.png} 
+\caption{Estimativa da melanina e hemoglobina total pela amplitude do sinal de relaxação \(I_{RLX}\) e \(I_{BSL}\) aplicando as Equações ~\ref{eq:ACmelanin} e ~\ref{eq:AChemo} para diferentes fototipos em unidades arbitrarias. 
+	Sem alteração da oclusão. Note como ocorre uma discrepância na distribuição dos pontos da melanina para os diferentes fototipos, por outro lado, o comportamento da Hemoglobina total permanece estável, sem grandes variações.
+	Fonte: Autoria Própria.}
+\label{figcap3:fig17}
+\end{figure}
+
+Para a estimativa da densidade óptica relativa da melanina e da hemoglobina total (apresentadas nas Figuras~\ref{figcap3:fig16} e~\ref{figcap3:fig17}), foi utilizado o valor de \( I_0 = 255 \) na Equação~\ref{eq:ACmelanin}.
+Essa escolha se justifica pelas condições experimentais padronizadas adotadas ao longo de todas as aquisições, incluindo a distância fixa entre o iluminador e o antebraço, bem como a utilização do mesmo sistema de iluminação por um LED polarizado em todas as leituras. 
+A ROI foi mantida constante, sendo definida como uma área circular (\( 4~cm^2\)) delimitada pela extremidade da ponteira de teflon utilizada para realizar a compressão sobre o antebraço. 
+Essa uniformidade experimental permite a adoção de um valor arbitrário de \( I_0 \), desde que compreendido entre 1 e 255.
+Por outro lado, em contextos experimentais distintos, onde variáveis como a intensidade da luz incidente, a distância do iluminador ou as características do tecido podem variar, torna-se necessária a utilização de um refletor padrão, como, por exemplo, fita adesiva, esparadrapo ou papel padronizado, para aquisição do valor de \( I_0 \) de forma precisa, garantindo a comparação entre os resultados.
+
+Para garantir a comparação dos sinais, neste experimento foi utilizada uma ROI fixa, cujas dimensões correspondiam à área de contato da ponteira do cilindro de teflon empregado para exercer compressão sobre a superfície da pele (como mostrado na Figura \ref{fig:fig1}).
+Além disso, a distância entre a câmera e o antebraço do participante foi mantida constante (20 cm) ao longo de todas as medições, assegurando que o campo de visão e a resolução espacial da imagem fossem preservados em todas as aquisições.
+
+Nossos resultados sugerem que as contribuições da amplitude da componente de relaxação (\(I_{RLX}\)) e da basal (\(I_{BSL}\)) da curva do canal verde do CRT após a liberação da compressão, podem ser usadas para quantificação tanto da hemoglobina total quanto da quantidade de melanina na pele sem a necessidade de uso de \textit{color chart} ou calibração de cor. 
+Acreditamos que a determinação da melanina por tal método tem aplicações imediatas na área da saúde, substituindo técnicas que requerem comparação com escalas de cores em equipamentos mais sofisticados que câmeras RGB.
+
+Uma das limitações deste estudo é que o modelo adotado assume que a pele é composta exclusivamente por material espalhador não absorvedor, exceto pela melanina e hemoglobina.
+A hipótese de esvaziamento completo da hemoglobina da pele durante a compressão é uma simplificação do modelamento que pode não ser integralmente representativa das condições fisiológicas reais.
+Esse possível esvaziamento incompleto dos capilares não impede a estimativa do tempo de enchimento capilar, principalmente na região linear do enchimento volumétrico no tempo (capítulo 2).
+
+
+\section{Conclusões Parciais}
+
+Neste capítulo foram apresentados três estudos, primeiramente abordamos diferentes modelos matemáticos utilizados na literatura para quantificação do CRT, ademais, verificamos como diferentes espaços de cor podem alterar a quantificação do CRT e por fim,
+mostramos as alterações das amplitudes do sinal da curva característica do CRT.
+
+Entre os modelos testados (\textit{pCRT}, \textit{eCRT}, \textit{BRT} e CRT$_{90-10}$), o \textit{pCRT} destacou-se como o mais robusto para medições no antebraço.
+Uma vez que no antebraço as alterações mecânicas de deslocamento da pele durante a compressão e subsequente liberação da compressão causam ruídos na intensidade de luz refletida em alguns participantes modificando a queda da curva de reflexão o que faz que a região de decaimento não seja exponencial em todo o tempo.
+Diferente dos modelos apresentados, o modelo \textit{pCRT} possui um tempo de corte que define a região valida da exponencial.
+Esse tempo de corte (\( t_c \)) é adaptativo para cada participante, e essencial para melhorar a robustez do modelo \textit{pCRT}.
+
+A investigação de espaços alternativos ao RGB revelou que a combinação das componentes como Y+Cr, L$^*$+b$^*$ e Y+U 
+possuem menores variância, mas não há diferença estatisticamente significante para a variância dos canais verde e cinza. 
+Já, espaços como HSV e HLS introduziram ruído excessivo, comprometendo a qualidade do sinal.
+E o mapa de hemoglobina mostrou sensibilidade limitada em fototipos elevados, reforçando a necessidade de calibração específica para populações diversificadas.
+
+Para o estudo da amplitude, desenvolvemos um modelo que permitiu correlacionar as componentes da amplitude em função dos principais cromóforos da pele (melanina e hemoglobina total).
+A análise das componentes de relaxação (\(I_{RLX}\)) e \(I_{BSL}\) (intensidade basal) permitiu,
+determinar a densidade óptica da melanina e hemoglobina total, além de identificar os fototipos.
+
+
+
+
+

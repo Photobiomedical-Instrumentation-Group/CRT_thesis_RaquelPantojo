@@ -1,0 +1,95 @@
+This is BibTeX, Version 0.99d (TeX Live 2025)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: Main.aux
+The style file: abntex2-num-full.bst
+A level-1 auxiliary file: Capitulo1.aux
+A level-1 auxiliary file: Capitulo2.aux
+A level-1 auxiliary file: Capitulo3.aux
+A level-1 auxiliary file: Capitulo4.aux
+A level-1 auxiliary file: Capitulo7.aux
+A level-1 auxiliary file: Capitulo8.aux
+A level-1 auxiliary file: Apendice1.aux
+A level-1 auxiliary file: Anexo.aux
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated wiz_functions (elt_size=4) to 9000 items from 6000.
+Reallocated field_info (elt_size=4) to 18662 items from 5000.
+Database file #1: abntex2-options.bib
+Database file #2: referencias.bib
+Warning--entry type for "prahl_omlc_personal" isn't style-file defined
+--line 2 of file referencias.bib
+Warning--entry type for "yolov5" isn't style-file defined
+--line 12 of file referencias.bib
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated glb_str_ptr (elt_size=4) to 20 items from 10.
+Reallocated global_strs (elt_size=200001) to 20 items from 10.
+Reallocated glb_str_end (elt_size=4) to 20 items from 10.
+There is no name in "" for entry Chan2006
+while executing---line 2185 of file abntex2-num-full.bst
+There is no name in "" for entry Chan2006
+while executing---line 2185 of file abntex2-num-full.bst
+There is no name in "" for entry Chan2006
+while executing---line 2185 of file abntex2-num-full.bst
+There is no name in "" for entry Chan2006
+while executing---line 2185 of file abntex2-num-full.bst
+There is no name in "" for entry Chan2006
+while executing---line 2185 of file abntex2-num-full.bst
+There is no name in "" for entry Chan2006
+while executing---line 2185 of file abntex2-num-full.bst
+Too many commas in name 8 of "Eric K. Chan and Brian Sorg and Dmitry Protsenko and Michael O'Neil and Massoud Motamedi and Ashley J. Welch and and Ashley J. Welch Eric K. Chan, Brian Sorg, Dmitry Protsenko, Michael O’Neil, Massoud Motamedi" for entry Chan2006
+while executing---line 2185 of file abntex2-num-full.bst
+Too many commas in name 8 of "Eric K. Chan and Brian Sorg and Dmitry Protsenko and Michael O'Neil and Massoud Motamedi and Ashley J. Welch and and Ashley J. Welch Eric K. Chan, Brian Sorg, Dmitry Protsenko, Michael O’Neil, Massoud Motamedi" for entry Chan2006
+while executing---line 2185 of file abntex2-num-full.bst
++---------------------------------------------------------+
+| Estilo bibliográfico abntex2-num.bst versão v-1.9.7           |
+| Em caso de dúvidas ou problemas com este estilo procure |
+| http://www.abntex.net.br/                               |
++---------------------------------------------------------+
+You've used 198 entries,
+            6725 wiz_defined-function locations,
+            2623 strings with 56294 characters,
+and the built_in function-call counts, 184126 in all, are:
+= -- 12460
+> -- 8308
+< -- 584
++ -- 2915
+- -- 2287
+* -- 15128
+:= -- 22720
+add.period$ -- 758
+call.type$ -- 198
+change.case$ -- 2985
+chr.to.int$ -- 680
+cite$ -- 197
+duplicate$ -- 9828
+empty$ -- 11023
+format.name$ -- 12771
+if$ -- 43066
+int.to.chr$ -- 1
+int.to.str$ -- 0
+missing$ -- 3979
+newline$ -- 1138
+num.names$ -- 785
+pop$ -- 5255
+preamble$ -- 1
+purify$ -- 912
+quote$ -- 0
+skip$ -- 9874
+stack$ -- 1
+substring$ -- 5829
+swap$ -- 6004
+text.length$ -- 321
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 19
+warning$ -- 0
+while$ -- 1150
+width$ -- 0
+write$ -- 2949
+(There were 8 error messages)
